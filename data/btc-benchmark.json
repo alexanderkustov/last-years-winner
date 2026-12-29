@@ -1,0 +1,170 @@
+{
+  "ticker": "BTC-USD",
+  "source": "https://finance.yahoo.com/quote/BTC-USD/history/",
+  "method": "Continuous fractional BTC buy-and-hold from matching initial entry date to stock backtest cutoff; USD daily UTC closes, not synchronized US equity closing times. No fees or taxes. Drawdown from all daily closes, including weekends.",
+  "start_usd": 10000,
+  "end_date": "2026-12-28",
+  "daily_close_sha256": "c18ea9ec73a366aecc9b0d5a9e4aa773e6caf3c5d5501ef4b238e4ac6a29652f",
+  "modes": {
+    "next_close": {
+      "entry_date": "2015-01-02",
+      "entry_close": 315.0320129394531,
+      "value": 1554287.48,
+      "max_drawdown_pct": 83.399009,
+      "annual": [
+        {
+          "year": 2015,
+          "date": "2015-12-31",
+          "close": 430.5669860839844,
+          "value": 13667.4
+        },
+        {
+          "year": 2016,
+          "date": "2016-12-30",
+          "close": 961.2379760742188,
+          "value": 30512.39
+        },
+        {
+          "year": 2017,
+          "date": "2017-12-29",
+          "close": 14656.2001953125,
+          "value": 465228.92
+        },
+        {
+          "year": 2018,
+          "date": "2018-12-31",
+          "close": 3742.700439453125,
+          "value": 118803.81
+        },
+        {
+          "year": 2019,
+          "date": "2019-12-31",
+          "close": 7193.59912109375,
+          "value": 228345.02
+        },
+        {
+          "year": 2020,
+          "date": "2020-12-31",
+          "close": 29001.720703125,
+          "value": 920595.99
+        },
+        {
+          "year": 2021,
+          "date": "2021-12-31",
+          "close": 46306.4453125,
+          "value": 1469896.5
+        },
+        {
+          "year": 2022,
+          "date": "2022-12-30",
+          "close": 16602.5859375,
+          "value": 527012.66
+        },
+        {
+          "year": 2023,
+          "date": "2023-12-29",
+          "close": 42099.40234375,
+          "value": 1336353.15
+        },
+        {
+          "year": 2024,
+          "date": "2024-12-31",
+          "close": 93429.203125,
+          "value": 2965705.05
+        },
+        {
+          "year": 2025,
+          "date": "2025-12-31",
+          "close": 87508.828125,
+          "value": 2777775.73
+        },
+        {
+          "year": 2026,
+          "date": "2026-12-28",
+          "close": 48965.03125,
+          "value": 1554287.48
+        }
+      ]
+    },
+    "same_close": {
+      "entry_date": "2014-12-31",
+      "entry_close": 320.1929931640625,
+      "value": 1529234.94,
+      "max_drawdown_pct": 83.399009,
+      "annual": [
+        {
+          "year": 2015,
+          "date": "2015-12-31",
+          "close": 430.5669860839844,
+          "value": 13447.11
+        },
+        {
+          "year": 2016,
+          "date": "2016-12-30",
+          "close": 961.2379760742188,
+          "value": 30020.58
+        },
+        {
+          "year": 2017,
+          "date": "2017-12-29",
+          "close": 14656.2001953125,
+          "value": 457730.2
+        },
+        {
+          "year": 2018,
+          "date": "2018-12-31",
+          "close": 3742.700439453125,
+          "value": 116888.89
+        },
+        {
+          "year": 2019,
+          "date": "2019-12-31",
+          "close": 7193.59912109375,
+          "value": 224664.48
+        },
+        {
+          "year": 2020,
+          "date": "2020-12-31",
+          "close": 29001.720703125,
+          "value": 905757.51
+        },
+        {
+          "year": 2021,
+          "date": "2021-12-31",
+          "close": 46306.4453125,
+          "value": 1446204.2
+        },
+        {
+          "year": 2022,
+          "date": "2022-12-30",
+          "close": 16602.5859375,
+          "value": 518518.09
+        },
+        {
+          "year": 2023,
+          "date": "2023-12-29",
+          "close": 42099.40234375,
+          "value": 1314813.35
+        },
+        {
+          "year": 2024,
+          "date": "2024-12-31",
+          "close": 93429.203125,
+          "value": 2917902.8
+        },
+        {
+          "year": 2025,
+          "date": "2025-12-31",
+          "close": 87508.828125,
+          "value": 2733002.6
+        },
+        {
+          "year": 2026,
+          "date": "2026-12-28",
+          "close": 48965.03125,
+          "value": 1529234.94
+        }
+      ]
+    }
+  }
+}

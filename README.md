@@ -49,3 +49,9 @@ Recomputed from the public [point-in-time S&P 500 price and membership dataset](
 Default next-close results: Winner $3,596,502; Champions $337,423; Silver $133,276; Monkey $41,759; SPY $44,136. Same-close results differ. This reconstructed, retrospectively selected sample is not an independently audited investment result. 2026 is partial. The fixed forward test is unchanged.
 
 Reproduce with Python and pandas/pyarrow: download the five named assets from the release above and run `python backtest.py --source /path/to/assets --out data/backtest.json`. The release tag is mutable, so the script verifies the original digests and refuses a silently changed snapshot. The derived audit is frozen here for checking the arithmetic independently of future release revisions. Run `python -m unittest discover -s tests`.
+
+### Optional Bitcoin comparison
+
+The historical charts share an optional **BTC/USD** overlay (off by default). This is a separate, continuous $10,000 buy-and-hold benchmark, not an extra 2027 contestant. Buy at the daily UTC close on 2 January 2015 for Next close, or 31 December 2014 for Same close, and sample the same annual end dates as the stock backtests through 28 December 2026. Bitcoin trades continuously; its UTC daily closes do not coincide exactly with US equity closes, and it has no annual cash gaps. Drawdown is calculated from all daily BTC closes, including weekends. Fees and taxes excluded.
+
+Source: [Yahoo Finance BTC-USD historical prices](https://finance.yahoo.com/quote/BTC-USD/history/). The frozen derived values and endpoint prices are in [data/btc-benchmark.json](data/btc-benchmark.json), including the fingerprint of the underlying filtered daily price series. Reproduce with `python btc_benchmark.py`; source revisions may change results. The live paper portfolios and price updater are unchanged.
