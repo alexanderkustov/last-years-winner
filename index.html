@@ -29,10 +29,27 @@
   .table-wrap{overflow-x:auto}
   @media(max-width:480px){body{margin:1rem auto}th,td{padding:.35rem .3rem;font-size:.78rem}.chart-card{padding:.65rem}.chart-wrap{height:255px}}
   @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+  .experiment-nav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.4rem;margin:1rem 0}
+  .experiment-nav a{display:flex;align-items:center;justify-content:center;text-align:center;padding:.65rem .4rem;min-height:44px;box-sizing:border-box;color:#333;text-decoration:none;border:1px solid #d2d7d2;border-radius:8px;font-size:.86rem;font-weight:650}
+  .experiment-nav a[aria-current="page"]{background:#153c20;color:white;border-color:#153c20}
+  .scoreboard table{font-size:.84rem}
+  .scoreboard td:first-child{font-weight:600}
+  .scoreboard td{white-space:nowrap}
+  .scoreboard .table-wrap{margin-top:.4rem}
+  .holdings td:first-child{text-align:left}
+  .holdings td:nth-child(2){text-align:left}
+  .holdings th:nth-child(2){text-align:left}
+  .holdings td:last-child,.holdings td:nth-last-child(2){white-space:nowrap}
+  .experiment-panel h2{margin:1rem 0 .4rem}
+  .new-empty{min-height:80px}
+  .tab-details{font-size:.88rem;color:#555}
+  .tab-details summary{cursor:pointer;color:#173f24}
+  .tab-details a{overflow-wrap:anywhere}
+  @media(max-width:540px){.experiment-nav{grid-template-columns:repeat(2,minmax(0,1fr))}.scoreboard table{font-size:.8rem}.scoreboard th,.scoreboard td{padding:.4rem .15rem}}
 </style>
 </head>
 <body>
-<h1>Last Year's Winner</h1>
+<h1>Last Year's Winner</h1><nav class="experiment-nav" aria-label="Paper experiments"><a href="#winner" data-experiment="winner" aria-current="page">Last Year&#x27;s Winner</a><a href="#champions" data-experiment="champions">Champions League</a><a href="#silver" data-experiment="silver">Silver Medal</a><a href="#monkey" data-experiment="monkey">Monkey</a></nav><section class="chart-card scoreboard" aria-labelledby="score-title"><h3 id="score-title">2027 leaderboard</h3><p class="muted" id="score-status" role="status">Waiting for the common entry close on 31 December 2026.</p><div class="table-wrap"><table><thead><tr><th>Strategy</th><th>Value</th><th>Return</th><th>Max DD</th></tr></thead><tbody id="score-body"><tr data-score="winner"><td>Last Year&#x27;s Winner</td><td>—</td><td>—</td><td>—</td></tr><tr data-score="champions"><td>Champions League</td><td>—</td><td>—</td><td>—</td></tr><tr data-score="silver"><td>Silver Medal</td><td>—</td><td>—</td><td>—</td></tr><tr data-score="monkey"><td>Monkey</td><td>—</td><td>—</td><td>—</td></tr><tr data-score="spy"><td>SPY</td><td>—</td><td>—</td><td>—</td></tr></tbody></table></div><p class="muted">All start at $10,000. Leaderboard values share one complete observation date; drawdown uses the common observed dates.</p></section><noscript><p>JavaScript is required for the live comparison. <a href="data/strategies.json">Read the frozen experiment rules.</a></p></noscript><section id="winner" class="experiment-panel">
 <p>Buy the S&amp;P 500's best-performing stock of the previous year, every January.
 A viral claim says $10,000 since 2015 became $5.14 million. The supplied backtest based on
 dividend-adjusted prices reports <b>$4.03 million</b> vs $43,753 for SPY
@@ -89,11 +106,53 @@ opinions, prices refreshed by GitHub Actions.</p>
 January, so a taxable account realises the full gain every year. Past performance
 does not guarantee future results. Not financial advice.</p>
 
+</section>
+<section id="champions" class="experiment-panel" hidden aria-labelledby="champions-title">
+ <h2 id="champions-title">Champions League</h2>
+ <p>Five winners in the 28 December 2026 ranking, with $2,000 initially allocated to each. Hold throughout 2027; weights drift naturally.</p>
+ <section class="chart-card">
+ <h3>2027 performance</h3><p id="champions-status" role="status" class="muted">Waiting for the 31 Dec 2026 entry close.</p>
+ <div class="chart-summary"><div><small>Portfolio</small><span id="champions-value" class="big">—</span></div><div><small>SPY</small><span id="champions-spy" class="big">—</span></div><div><small>Max drawdown</small><span id="champions-dd" class="big">—</span></div></div>
+ <div id="champions-empty" class="chart-empty new-empty">Awaiting complete entry prices.</div>
+ <div id="champions-area" hidden><div class="chart-legend"><span><i class="swatch" style="--color:#0a7d2c"></i>Champions League</span><span><i class="swatch" style="--color:#697384"></i>SPY</span></div><div class="chart-wrap" id="champions-wrap"><svg id="champions-chart" role="img" aria-label="Champions League portfolio value versus SPY"></svg></div></div>
+ </section>
+ <h3>Frozen holdings</h3><div class="table-wrap"><table class="holdings"><thead><tr><th>Ticker</th><th>Company</th><th>Initial weight</th><th>Entry close*</th></tr></thead><tbody><tr><td>MRNA</td><td>Moderna</td><td>20%</td><td id="champions-entry-MRNA">—</td></tr><tr><td>SNDK</td><td>Sandisk</td><td>20%</td><td id="champions-entry-SNDK">—</td></tr><tr><td>DELL</td><td>Dell Technologies</td><td>20%</td><td id="champions-entry-DELL">—</td></tr><tr><td>PANW</td><td>Palo Alto Networks</td><td>20%</td><td id="champions-entry-PANW">—</td></tr><tr><td>OKTA</td><td>Okta</td><td>20%</td><td id="champions-entry-OKTA">—</td></tr></tbody></table></div>
+ <p class="muted">*Adjusted closes at 31 December 2026, subject to provider restatements. Initial fractional allocations, no rebalancing. No real trades.</p>
+ <details class="tab-details"><summary>Selection methodology and source</summary><p>Selections fixed on 29 December from the <a href="https://redstonemarkets.com/learn/best-performing-sp-500-stocks-ytd">28 December YTD ranking</a>, corroborated by <a href="https://tickerterminal.com/lists/best-performing-sp500-stocks-2026">TickerTerminal</a>. This is not the final 2026 ranking.</p><p><a href="data/strategies.json">Frozen rules and allocations</a>. Missing prices are never replaced; portfolios use dates where every holding and SPY have valid data. Paper experiment, not investment advice.</p></details>
+ </section>
+<section id="silver" class="experiment-panel" hidden aria-labelledby="silver-title">
+ <h2 id="silver-title">Silver Medal</h2>
+ <p>The runner-up in the same pre-year-end ranking. Put the entire $10,000 paper portfolio in Sandisk (SNDK) and hold.</p>
+ <section class="chart-card">
+ <h3>2027 performance</h3><p id="silver-status" role="status" class="muted">Waiting for the 31 Dec 2026 entry close.</p>
+ <div class="chart-summary"><div><small>Portfolio</small><span id="silver-value" class="big">—</span></div><div><small>SPY</small><span id="silver-spy" class="big">—</span></div><div><small>Max drawdown</small><span id="silver-dd" class="big">—</span></div></div>
+ <div id="silver-empty" class="chart-empty new-empty">Awaiting complete entry prices.</div>
+ <div id="silver-area" hidden><div class="chart-legend"><span><i class="swatch" style="--color:#0a7d2c"></i>Silver Medal</span><span><i class="swatch" style="--color:#697384"></i>SPY</span></div><div class="chart-wrap" id="silver-wrap"><svg id="silver-chart" role="img" aria-label="Silver Medal portfolio value versus SPY"></svg></div></div>
+ </section>
+ <h3>Frozen holdings</h3><div class="table-wrap"><table class="holdings"><thead><tr><th>Ticker</th><th>Company</th><th>Initial weight</th><th>Entry close*</th></tr></thead><tbody><tr><td>SNDK</td><td>Sandisk</td><td>100%</td><td id="silver-entry-SNDK">—</td></tr></tbody></table></div>
+ <p class="muted">*Adjusted closes at 31 December 2026, subject to provider restatements. Initial fractional allocations, no rebalancing. No real trades.</p>
+ <details class="tab-details"><summary>Selection methodology and source</summary><p>Selections fixed on 29 December from the <a href="https://redstonemarkets.com/learn/best-performing-sp-500-stocks-ytd">28 December YTD ranking</a>, corroborated by <a href="https://tickerterminal.com/lists/best-performing-sp500-stocks-2026">TickerTerminal</a>. This is not the final 2026 ranking.</p><p><a href="data/strategies.json">Frozen rules and allocations</a>. Missing prices are never replaced; portfolios use dates where every holding and SPY have valid data. Paper experiment, not investment advice.</p></details>
+ </section>
+<section id="monkey" class="experiment-panel" hidden aria-labelledby="monkey-title">
+ <h2 id="monkey-title">Monkey</h2>
+ <p>Five stocks selected once by a deterministic, seeded random draw, with $2,000 initially allocated to each. No cherry-picking or redraws.</p>
+ <section class="chart-card">
+ <h3>2027 performance</h3><p id="monkey-status" role="status" class="muted">Waiting for the 31 Dec 2026 entry close.</p>
+ <div class="chart-summary"><div><small>Portfolio</small><span id="monkey-value" class="big">—</span></div><div><small>SPY</small><span id="monkey-spy" class="big">—</span></div><div><small>Max drawdown</small><span id="monkey-dd" class="big">—</span></div></div>
+ <div id="monkey-empty" class="chart-empty new-empty">Awaiting complete entry prices.</div>
+ <div id="monkey-area" hidden><div class="chart-legend"><span><i class="swatch" style="--color:#0a7d2c"></i>Monkey</span><span><i class="swatch" style="--color:#697384"></i>SPY</span></div><div class="chart-wrap" id="monkey-wrap"><svg id="monkey-chart" role="img" aria-label="Monkey portfolio value versus SPY"></svg></div></div>
+ </section>
+ <h3>Frozen holdings</h3><div class="table-wrap"><table class="holdings"><thead><tr><th>Ticker</th><th>Company</th><th>Initial weight</th><th>Entry close*</th></tr></thead><tbody><tr><td>PLD</td><td>Prologis</td><td>20%</td><td id="monkey-entry-PLD">—</td></tr><tr><td>KMB</td><td>Kimberly-Clark</td><td>20%</td><td id="monkey-entry-KMB">—</td></tr><tr><td>HUBB</td><td>Hubbell Incorporated</td><td>20%</td><td id="monkey-entry-HUBB">—</td></tr><tr><td>KMI</td><td>Kinder Morgan</td><td>20%</td><td id="monkey-entry-KMI">—</td></tr><tr><td>HUM</td><td>Humana</td><td>20%</td><td id="monkey-entry-HUM">—</td></tr></tbody></table></div>
+ <p class="muted">*Adjusted closes at 31 December 2026, subject to provider restatements. Initial fractional allocations, no rebalancing. No real trades.</p>
+ <details class="tab-details"><summary>Selection methodology and source</summary><p>500 company universe: <a href="https://github.com/datasets/s-and-p-500-companies/blob/328d40321202751ccb1ebdd5b906eb0830959b4f/data/constituents.csv">pinned 26 December source</a> and <a href="data/monkey-universe.txt">frozen ticker list</a>. Alphabetically first ticker per CIK; sort SHA-256(seed + ":" + ticker), take five lowest hashes.</p><p>Seed: original pre-registration commit <code style="overflow-wrap:anywhere">90c8c81ecc3bf6f14e67442ba0ac8900970c28fa</code>. No redraws. Dataset derived from Wikipedia; attributed under CC BY-SA 4.0.</p><p><a href="data/strategies.json">Frozen rules and allocations</a>. Missing prices are never replaced; portfolios use dates where every holding and SPY have valid data. Paper experiment, not investment advice.</p></details>
+ </section>
+<script id="experiment-config" type="application/json">{"registered_on":"2026-12-29","entry_date":"2026-12-31","end_date":"2027-12-31","start_usd":10000,"benchmark":"SPY","price_method":"Provider-adjusted closes (dividends/splits); historical adjusted prices may be restated.","ranking":{"as_of":"2026-12-28","description":"Published year-to-date ranking at the December 28 close, not the final 2026 ranking. Source uses a December 18 SPY holdings universe and excludes incomplete-history or price-pinned stocks.","source":"https://redstonemarkets.com/learn/best-performing-sp-500-stocks-ytd","cross_check":"https://tickerterminal.com/lists/best-performing-sp500-stocks-2026","top_five":[{"rank":1,"ticker":"MRNA","name":"Moderna"},{"rank":2,"ticker":"SNDK","name":"Sandisk"},{"rank":3,"ticker":"DELL","name":"Dell Technologies"},{"rank":4,"ticker":"PANW","name":"Palo Alto Networks"},{"rank":5,"ticker":"OKTA","name":"Okta"}]},"monkey":{"seed":"90c8c81ecc3bf6f14e67442ba0ac8900970c28fa","seed_reason":"Original public pre-registration commit SHA, predating these new strategies; no redraws.","universe_file":"data/monkey-universe.txt","source":"https://github.com/datasets/s-and-p-500-companies/blob/328d40321202751ccb1ebdd5b906eb0830959b4f/data/constituents.csv","source_commit_date":"2026-12-26","universe_sha256":"bdefa9cb949ea0b81d301dda55b3fc74aeef37903dc85c1e084244bfa6a22040","company_count":500,"method":"One ticker per CIK (alphabetically first share class); sort by SHA-256(seed + \":\" + ticker), break ties by ticker, take first five. No screening or substitutions.","attribution":"datasets/s-and-p-500-companies contributors; source based on Wikipedia List of S&P 500 companies, CC BY-SA 4.0; ticker-only derived list attributed under CC BY-SA 4.0."},"strategies":[{"id":"winner","name":"Last Year's Winner","holdings":[{"ticker":"MRNA","name":"Moderna","weight":1.0}],"rule":"Original pre-registered fixed selection, preserved."},{"id":"champions","name":"Champions League","holdings":[{"ticker":"MRNA","name":"Moderna","weight":0.2,"rank":1},{"ticker":"SNDK","name":"Sandisk","weight":0.2,"rank":2},{"ticker":"DELL","name":"Dell Technologies","weight":0.2,"rank":3},{"ticker":"PANW","name":"Palo Alto Networks","weight":0.2,"rank":4},{"ticker":"OKTA","name":"Okta","weight":0.2,"rank":5}],"rule":"Five highest-ranked stocks in the chosen December 28 snapshot; equal initial dollars, then buy and hold."},{"id":"silver","name":"Silver Medal","holdings":[{"ticker":"SNDK","name":"Sandisk","weight":1.0,"rank":2}],"rule":"Second-ranked stock in the same December 28 snapshot; buy and hold."},{"id":"monkey","name":"Monkey","holdings":[{"ticker":"PLD","name":"Prologis","weight":0.2},{"ticker":"KMB","name":"Kimberly-Clark","weight":0.2},{"ticker":"HUBB","name":"Hubbell Incorporated","weight":0.2},{"ticker":"KMI","name":"Kinder Morgan","weight":0.2},{"ticker":"HUM","name":"Humana","weight":0.2}],"rule":"Five deterministic random picks from the frozen 500-company snapshot; equal initial dollars, then buy and hold."}],"rules":"Each portfolio enters at exactly the 2026-12-31 adjusted close and holds through 2027-12-31. No rebalancing, replacements, leverage, or trading. Initial weights only; fractional shares simulated. No taxes, commissions or slippage. Never invent missing prices. A missing entry or later quote pauses that series at its last complete common date; no substitution. Returns calculated from adjusted-price ratios. Scoreboard uses a common date for all contestants and SPY. Maximum drawdown calculated over observed synchronized dates."}</script>
 <script>
 "use strict";
 const ENTRY_DATE = "2026-12-31", END_DATE = "2027-12-31", START = 10000;
 const DATA_URL = "https://raw.githubusercontent.com/alexanderkustov/last-years-winner/main/data/prices.json";
 const NS = "http://www.w3.org/2000/svg";
+const config = JSON.parse(document.getElementById("experiment-config").textContent);
 const fmt = v => "$" + Math.round(v).toLocaleString("en-US");
 const shortMoney = v => v >= 1000000 ? "$" + (v / 1000000).toFixed(v % 1000000 ? 1 : 0) + "m" : v >= 1000 ? "$" + (v / 1000).toFixed(v % 1000 ? 1 : 0) + "k" : fmt(v);
 const el = id => document.getElementById(id);
@@ -188,6 +247,7 @@ function renderLive(){
 function validPrice(value){return typeof value==="number"&&Number.isFinite(value)&&value>0;}
 function applyPrices(prices,{fallback=false}={}){
   if(!prices||typeof prices.MRNA!=="object"||typeof prices.SPY!=="object"||!prices.MRNA||!prices.SPY)throw Error("Invalid price data");
+  tournamentPrices=prices; tournamentFallback=fallback; renderTournament();
   const dates=Object.keys(prices.MRNA).filter(d=>/^\d{4}-\d{2}-\d{2}$/.test(d)&&d>=ENTRY_DATE&&d<=END_DATE&&validPrice(prices.SPY[d])&&validPrice(prices.MRNA[d])).sort();
   if(!dates.includes(ENTRY_DATE)){
     el("status").textContent="Waiting for the 31 Dec 2026 entry close."+ (fallback?" (Using the last published snapshot.)":"");
@@ -214,15 +274,96 @@ async function loadPrices(){
       el("status").textContent="Price data unavailable. Try refreshing.";
       el("live-empty").querySelector("strong").textContent="Unable to load price data";
       el("live-empty").querySelector("p").textContent="The historical chart below is independent of the live price feed.";
+      el("score-status").textContent="Price data unavailable. Try refreshing.";
+      for(const strategy of config.strategies.slice(1))el(strategy.id+"-status").textContent="Price data unavailable. Try refreshing.";
     }
   }
 }
+// Frozen experiment rules; independent of the availability of quote data.
+let tournamentPrices=null, tournamentFallback=false;
+let activeExperiment="winner";
+const benchmarkStrategy={id:"spy",name:"SPY",holdings:[{ticker:"SPY",weight:1}]};
+const allStrategies=[...config.strategies,benchmarkStrategy];
+const allSymbols=[...new Set(allStrategies.flatMap(s=>s.holdings.map(h=>h.ticker)))];
+const quote=(prices,ticker,date)=>prices[ticker]?.[date];
+function commonDates(prices,symbols){
+  return Object.keys(prices.SPY||{}).filter(d=>/^\d{4}-\d{2}-\d{2}$/.test(d)&&d>=ENTRY_DATE&&d<=END_DATE&&symbols.every(t=>validPrice(quote(prices,t,d)))).sort();
+}
+function portfolioSeries(prices,strategy,dates){
+  if(!dates.includes(ENTRY_DATE))return null;
+  return dates.map(d=>START*strategy.holdings.reduce((sum,h)=>sum+h.weight*quote(prices,h.ticker,d)/quote(prices,h.ticker,ENTRY_DATE),0));
+}
+function maxDrawdown(values){
+  let peak=values[0], worst=0;
+  for(const value of values){peak=Math.max(peak,value);worst=Math.max(worst,1-value/peak);}
+  return worst;
+}
+const signedPercent=v=>(v>=0?"+":"−")+Math.abs(v*100).toFixed(2)+"%";
+const drawdownText=v=>(v>0?"−":"")+(v*100).toFixed(2)+"%";
+function setScore(st,values){
+  const row=document.querySelector('[data-score="'+st.id+'"]');
+  row.cells[1].textContent=values?fmt(values.at(-1)):"—";
+  row.cells[2].textContent=values?signedPercent(values.at(-1)/START-1):"—";
+  row.cells[3].textContent=values?drawdownText(maxDrawdown(values)):"—";
+}
+function renderTournament(){
+  if(!tournamentPrices)return;
+  const prices=tournamentPrices;
+  const suffix=tournamentFallback?" · published snapshot":"";
+  const dates=commonDates(prices,allSymbols);
+  const latest=dates.at(-1);
+  const entryReady=dates.includes(ENTRY_DATE);
+  if(entryReady){
+    const records=allStrategies.map(s=>({strategy:s,values:portfolioSeries(prices,s,dates)})).sort((a,b)=>b.values.at(-1)-a.values.at(-1)||a.strategy.name.localeCompare(b.strategy.name));
+    for(const record of records){setScore(record.strategy,record.values);el("score-body").append(document.querySelector('[data-score="'+record.strategy.id+'"]'));}
+    el("score-status").textContent="Common observation: "+latest+suffix;
+  }else{
+    for(const s of allStrategies)setScore(s,null);
+    el("score-status").textContent="Waiting for every contestant’s exact 31 Dec 2026 entry close."+suffix;
+  }
+  for(const strategy of config.strategies.slice(1)){
+    const id=strategy.id, symbols=[...new Set(["SPY",...strategy.holdings.map(h=>h.ticker)])];
+    const common=commonDates(prices,symbols), vals=portfolioSeries(prices,strategy,common);
+    for(const h of strategy.holdings){const entry=quote(prices,h.ticker,ENTRY_DATE);el(id+"-entry-"+h.ticker).textContent=validPrice(entry)?"$"+entry.toFixed(2):"—";}
+    if(!vals){
+      const missing=symbols.filter(t=>!validPrice(quote(prices,t,ENTRY_DATE)));
+      el(id+"-status").textContent="Waiting for exact entry close: "+missing.join(", ")+suffix;
+      el(id+"-empty").hidden=false;el(id+"-area").hidden=true;
+      continue;
+    }
+    const spy=portfolioSeries(prices,benchmarkStrategy,common);
+    const last=common.at(-1);
+    el(id+"-status").textContent="Entered "+ENTRY_DATE+" · latest "+last+" · "+common.length+" observations"+suffix;
+    el(id+"-value").textContent=fmt(vals.at(-1));el(id+"-spy").textContent=fmt(spy.at(-1));el(id+"-dd").textContent=drawdownText(maxDrawdown(vals));
+    el(id+"-empty").hidden=true;el(id+"-area").hidden=false;
+    if(activeExperiment===id)drawChart(el(id+"-chart"),common,[{name:"SPY",color:colors.spy,values:spy},{name:strategy.name,color:colors.winner,values:vals}]);
+  }
+}
+function renderVisibleCharts(){
+  if(activeExperiment==="winner"){renderHistory();renderLive();}
+  else renderTournament();
+}
+function showExperiment(){
+  const requested=location.hash.slice(1);
+  activeExperiment=config.strategies.some(s=>s.id===requested)?requested:"winner";
+  for(const strategy of config.strategies){
+    const selected=strategy.id===activeExperiment;
+    el(strategy.id).hidden=!selected;
+    const link=document.querySelector('[data-experiment="'+strategy.id+'"]');
+    if(selected)link.setAttribute("aria-current","page");
+    else link.removeAttribute("aria-current");
+  }
+  renderVisibleCharts();
+}
+window.addEventListener("hashchange",showExperiment);
+showExperiment();
 loadPrices();
 if(typeof ResizeObserver!=="undefined"){
   let pending=false;
-  const observer=new ResizeObserver(()=>{if(!pending){pending=true;requestAnimationFrame(()=>{pending=false;renderHistory();renderLive();});}});
-  observer.observe(el("history-wrap"));observer.observe(el("live-wrap"));
-}else window.addEventListener("resize",()=>{renderHistory();renderLive();});
+  const observer=new ResizeObserver(()=>{if(!pending){pending=true;requestAnimationFrame(()=>{pending=false;renderVisibleCharts();});}});
+  observer.observe(el("history-wrap"));observer.observe(el("live-wrap"));for(const strategy of config.strategies.slice(1))observer.observe(el(strategy.id+"-wrap"));
+}else window.addEventListener("resize",()=>{renderVisibleCharts();});
 </script>
 </body>
 </html>
+

@@ -16,3 +16,21 @@ The workflow runs weekdays at 17:30 America/New_York; Pages reads the main branc
 price JSON directly because Actions token commits do not trigger a branch Pages rebuild.
 
 Paper portfolio, before tax. Not financial advice.
+
+
+## Side-by-side 2027 experiment (registered 29 December 2026)
+
+Separate tabs compare four fixed paper portfolios against SPY on the same entry and end dates.
+New selections are frozen before entry: the [28 December ranking](https://redstonemarkets.com/learn/best-performing-sp-500-stocks-ytd) was cross-checked against [TickerTerminal](https://tickerterminal.com/lists/best-performing-sp500-stocks-2026). That is a pre-year-end ranking, not the final annual league table.
+
+| Contestant | Initial allocation |
+|---|---|
+| Last Year's Winner (original) | MRNA 100% |
+| Champions League | MRNA, SNDK, DELL, PANW, OKTA, 20% each |
+| Silver Medal | SNDK 100% |
+| Monkey | PLD, KMB, HUBB, KMI, HUM, 20% each |
+| Benchmark | SPY 100% |
+
+The Monkey universe is derived from the [500-company open dataset snapshot at commit 328d403](https://github.com/datasets/s-and-p-500-companies/blob/328d40321202751ccb1ebdd5b906eb0830959b4f/data/constituents.csv), dated 26 December. Use the alphabetical first ticker per CIK. Credit: datasets/s-and-p-500-companies contributors and Wikipedia List of S&P 500 companies; the ticker-only derived universe is attributed under CC BY-SA 4.0. The pre-existing original experiment commit SHA is the seed; hash seed + ":" + ticker with SHA-256, sort ascending, take five. The universe and seed are stored in Git, with no redraws. [Machine-readable rules](data/strategies.json). Run `python3 -m unittest discover -s tests` to reproduce the selections and check updater safeguards.
+
+All new portfolios buy and hold initial fractional allocations, without rebalancing, fees, tax or leverage. Adjusted price ratios approximate total returns; providers may restate historical adjusted prices. Missing exact entry prices or quotes are never substituted, and the leaderboard uses a common observation date for every strategy and SPY. No inferred daily prices; drawdown is measured on observed complete dates. The original MRNA/SPY registration remains unchanged. The existing GitHub Actions updater fetches all prices, and GitHub Pages renders them; no backend or paid service.

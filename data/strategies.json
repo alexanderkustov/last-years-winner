@@ -1,0 +1,149 @@
+{
+  "registered_on": "2026-12-29",
+  "entry_date": "2026-12-31",
+  "end_date": "2027-12-31",
+  "start_usd": 10000,
+  "benchmark": "SPY",
+  "price_method": "Provider-adjusted closes (dividends/splits); historical adjusted prices may be restated.",
+  "ranking": {
+    "as_of": "2026-12-28",
+    "description": "Published year-to-date ranking at the December 28 close, not the final 2026 ranking. Source uses a December 18 SPY holdings universe and excludes incomplete-history or price-pinned stocks.",
+    "source": "https://redstonemarkets.com/learn/best-performing-sp-500-stocks-ytd",
+    "cross_check": "https://tickerterminal.com/lists/best-performing-sp500-stocks-2026",
+    "top_five": [
+      {
+        "rank": 1,
+        "ticker": "MRNA",
+        "name": "Moderna"
+      },
+      {
+        "rank": 2,
+        "ticker": "SNDK",
+        "name": "Sandisk"
+      },
+      {
+        "rank": 3,
+        "ticker": "DELL",
+        "name": "Dell Technologies"
+      },
+      {
+        "rank": 4,
+        "ticker": "PANW",
+        "name": "Palo Alto Networks"
+      },
+      {
+        "rank": 5,
+        "ticker": "OKTA",
+        "name": "Okta"
+      }
+    ]
+  },
+  "monkey": {
+    "seed": "90c8c81ecc3bf6f14e67442ba0ac8900970c28fa",
+    "seed_reason": "Original public pre-registration commit SHA, predating these new strategies; no redraws.",
+    "universe_file": "data/monkey-universe.txt",
+    "source": "https://github.com/datasets/s-and-p-500-companies/blob/328d40321202751ccb1ebdd5b906eb0830959b4f/data/constituents.csv",
+    "source_commit_date": "2026-12-26",
+    "universe_sha256": "bdefa9cb949ea0b81d301dda55b3fc74aeef37903dc85c1e084244bfa6a22040",
+    "company_count": 500,
+    "method": "One ticker per CIK (alphabetically first share class); sort by SHA-256(seed + \":\" + ticker), break ties by ticker, take first five. No screening or substitutions.",
+    "attribution": "datasets/s-and-p-500-companies contributors; source based on Wikipedia List of S&P 500 companies, CC BY-SA 4.0; ticker-only derived list attributed under CC BY-SA 4.0."
+  },
+  "strategies": [
+    {
+      "id": "winner",
+      "name": "Last Year's Winner",
+      "holdings": [
+        {
+          "ticker": "MRNA",
+          "name": "Moderna",
+          "weight": 1.0
+        }
+      ],
+      "rule": "Original pre-registered fixed selection, preserved."
+    },
+    {
+      "id": "champions",
+      "name": "Champions League",
+      "holdings": [
+        {
+          "ticker": "MRNA",
+          "name": "Moderna",
+          "weight": 0.2,
+          "rank": 1
+        },
+        {
+          "ticker": "SNDK",
+          "name": "Sandisk",
+          "weight": 0.2,
+          "rank": 2
+        },
+        {
+          "ticker": "DELL",
+          "name": "Dell Technologies",
+          "weight": 0.2,
+          "rank": 3
+        },
+        {
+          "ticker": "PANW",
+          "name": "Palo Alto Networks",
+          "weight": 0.2,
+          "rank": 4
+        },
+        {
+          "ticker": "OKTA",
+          "name": "Okta",
+          "weight": 0.2,
+          "rank": 5
+        }
+      ],
+      "rule": "Five highest-ranked stocks in the chosen December 28 snapshot; equal initial dollars, then buy and hold."
+    },
+    {
+      "id": "silver",
+      "name": "Silver Medal",
+      "holdings": [
+        {
+          "ticker": "SNDK",
+          "name": "Sandisk",
+          "weight": 1.0,
+          "rank": 2
+        }
+      ],
+      "rule": "Second-ranked stock in the same December 28 snapshot; buy and hold."
+    },
+    {
+      "id": "monkey",
+      "name": "Monkey",
+      "holdings": [
+        {
+          "ticker": "PLD",
+          "name": "Prologis",
+          "weight": 0.2
+        },
+        {
+          "ticker": "KMB",
+          "name": "Kimberly-Clark",
+          "weight": 0.2
+        },
+        {
+          "ticker": "HUBB",
+          "name": "Hubbell Incorporated",
+          "weight": 0.2
+        },
+        {
+          "ticker": "KMI",
+          "name": "Kinder Morgan",
+          "weight": 0.2
+        },
+        {
+          "ticker": "HUM",
+          "name": "Humana",
+          "weight": 0.2
+        }
+      ],
+      "rule": "Five deterministic random picks from the frozen 500-company snapshot; equal initial dollars, then buy and hold."
+    }
+  ],
+  "rules": "Each portfolio enters at exactly the 2026-12-31 adjusted close and holds through 2027-12-31. No rebalancing, replacements, leverage, or trading. Initial weights only; fractional shares simulated. No taxes, commissions or slippage. Never invent missing prices. A missing entry or later quote pauses that series at its last complete common date; no substitution. Returns calculated from adjusted-price ratios. Scoreboard uses a common date for all contestants and SPY. Maximum drawdown calculated over observed synchronized dates."
+}
