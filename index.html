@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Last Year's Winner — a public experiment</title>
+<style>
+  body{font-family:system-ui,sans-serif;max-width:760px;margin:2rem auto;padding:0 1rem;line-height:1.55;color:#111}
+  h1{font-size:1.6rem} table{border-collapse:collapse;width:100%;font-size:.92rem}
+  th,td{border-bottom:1px solid #ddd;padding:.35rem .5rem;text-align:right}
+  th:first-child,td:first-child{text-align:left}
+  .big{font-size:1.3rem;font-weight:700} .muted{color:#666;font-size:.9rem}
+  canvas{width:100%;height:280px}
+</style>
+</head>
+<body>
+<h1>Last Year's Winner</h1>
+<p>Buy the S&amp;P 500's best-performing stock of the previous year, every January.
+A viral claim says $10,000 since 2015 became $5.14 million. The supplied backtest based on
+dividend-adjusted prices reports <b>$4.03 million</b> vs $43,753 for SPY
+(to 28 Dec 2026). Historical results are not independently audited. One historical path — buying the
+<i>second</i>-best stock each year underperformed the index.</p>
+
+<h2>The 2027 experiment (pre-registered)</h2>
+<p>Rules fixed in advance, in this repo's git history: $10,000 paper portfolio in
+<b>Moderna (MRNA)</b> — selected before year-end based on the supplied year-to-date ranking — bought at the
+31 Dec 2026 close, held through 2027, against $10,000 in SPY. No trades, no
+opinions, prices refreshed by GitHub Actions.</p>
+<p id="status" class="muted">Loading prices…</p>
+<p><span class="big" id="mrna">—</span> Moderna &nbsp;·&nbsp;
+   <span class="big" id="spy">—</span> SPY</p>
+<canvas id="chart" width="720" height="280"></canvas>
+
+<h2>Historical backtest (supplied figures)</h2>
+<table>
+<tr><th>Year held</th><th>Pick (prior year's best)</th><th>Return</th><th>Running $10k</th></tr>
+<tr><td>2015</td><td>Southwest Airlines</td><td>+2.4%</td><td>$10,240</td></tr>
+<tr><td>2016</td><td>Netflix</td><td>+8.2%</td><td>$11,080</td></tr>
+<tr><td>2017</td><td>Nvidia</td><td>+82.4%</td><td>$20,210</td></tr>
+<tr><td>2018</td><td>NRG Energy</td><td>+39.6%</td><td>$28,210</td></tr>
+<tr><td>2019</td><td>AMD</td><td>+148.4%</td><td>$70,080</td></tr>
+<tr><td>2020</td><td>AMD</td><td>+100.0%</td><td>$140,160</td></tr>
+<tr><td>2021</td><td>Tesla</td><td>+49.8%</td><td>$209,960</td></tr>
+<tr><td>2022</td><td>Devon Energy</td><td>+50.9%</td><td>$316,830</td></tr>
+<tr><td>2023</td><td>Occidental Petroleum</td><td>−4.1%</td><td>$303,840</td></tr>
+<tr><td>2024</td><td>Nvidia</td><td>+171.2%</td><td>$824,010</td></tr>
+<tr><td>2025</td><td>Palantir</td><td>+135.0%</td><td>$1,936,420</td></tr>
+<tr><td>2026</td><td>Western Digital</td><td>+108.4%</td><td>$4,035,470</td></tr>
+</table>
+<p class="muted">Paper portfolio, before tax. The strategy sells everything each
+January, so a taxable account realises the full gain every year. Past performance
+does not guarantee future results. Not financial advice.</p>
+
+<script>
+const ENTRY_DATE = "2026-12-31", END_DATE = "2027-12-31", START = 10000;
+// Bot commits authenticated with GITHUB_TOKEN do not trigger branch-based Pages builds.
+// Read the canonical main branch first so prices remain current.
+const DATA_URL = "https://raw.githubusercontent.com/alexanderkustov/last-years-winner/main/data/prices.json";
+fetch(DATA_URL, {cache: "no-store"}).then(r => { if (!r.ok) throw Error("Price data unavailable"); return r.json(); }).then(prices => {
+  const dates = Object.keys(prices.MRNA).filter(d => d >= ENTRY_DATE && d <= END_DATE && prices.SPY[d] > 0 && prices.MRNA[d] > 0).sort();
+  const status = document.getElementById("status");
+  if (!dates.includes(ENTRY_DATE)) { status.textContent = "Waiting for the 31 Dec 2026 entry close."; return; }
+  const entry = ENTRY_DATE;
+  const series = t => dates.map(d => START * prices[t][d] / prices[t][entry]);
+  const m = series("MRNA"), s = series("SPY");
+  const fmt = v => "$" + Math.round(v).toLocaleString();
+  document.getElementById("mrna").textContent = fmt(m[m.length-1]);
+  document.getElementById("spy").textContent = fmt(s[s.length-1]);
+  status.textContent = `Entered ${entry} · latest ${dates[dates.length-1]} · ${dates.length} trading days`;
+  const c = document.getElementById("chart"), x = c.getContext("2d");
+  const all = m.concat(s), lo = Math.min(...all)*0.98, hi = Math.max(...all)*1.02;
+  const px = i => 10 + i*(c.width-20)/Math.max(1, dates.length-1);
+  const py = v => c.height-10 - (v-lo)/(hi-lo)*(c.height-20);
+  const line = (data, color) => { x.strokeStyle=color; x.lineWidth=2; x.beginPath();
+    data.forEach((v,i)=> i?x.lineTo(px(i),py(v)):x.moveTo(px(i),py(v))); x.stroke(); };
+  line(s, "#888"); line(m, "#0a7d2c");
+}).catch(() => document.getElementById("status").textContent = "No price data yet — run the Update prices workflow.");
+</script>
+</body>
+</html>
