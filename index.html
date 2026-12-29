@@ -10,7 +10,25 @@
   th,td{border-bottom:1px solid #ddd;padding:.35rem .5rem;text-align:right}
   th:first-child,td:first-child{text-align:left}
   .big{font-size:1.3rem;font-weight:700} .muted{color:#666;font-size:.9rem}
-  canvas{width:100%;height:280px}
+  .chart-card{border:1px solid #ddd;border-radius:10px;padding:.85rem;margin:1rem 0 1.6rem;background:#fff}
+  .chart-card h3{margin:0;font-size:1rem}
+  .chart-summary{display:flex;flex-wrap:wrap;gap:.7rem 1.75rem;margin:.6rem 0}
+  .chart-summary div{min-width:110px}.chart-summary small{display:block;color:#555}
+  .chart-legend{display:flex;gap:.8rem 1.2rem;flex-wrap:wrap;font-size:.82rem;color:#444;margin:.35rem 0}
+  .swatch{display:inline-block;width:12px;height:3px;vertical-align:middle;margin-right:5px;border-radius:2px;background:var(--color)}
+  .swatch.dot{width:8px;height:8px;border-radius:50%}
+  .chart-wrap{position:relative;width:100%;height:270px;min-width:0}
+  .chart-wrap svg{display:block;width:100%;height:100%;overflow:visible}
+  .chart-empty{display:grid;place-content:center;text-align:center;min-height:130px;padding:.75rem;background:#f6f8f6;border-radius:8px;color:#4b5c4e}
+  .chart-empty strong{color:#172d1d}.chart-empty p{margin:.4rem 0}
+  [hidden]{display:none!important}
+  .chart-toolbar{display:flex;justify-content:space-between;align-items:center;gap:.5rem;flex-wrap:wrap}
+  .scale-toggle{display:flex;gap:4px}
+  .scale-toggle button{font:inherit;font-size:.8rem;color:#444;background:#fff;border:1px solid #ccc;padding:.4rem .65rem;border-radius:6px;cursor:pointer;min-height:40px}
+  .scale-toggle button[aria-pressed=true]{background:#153c20;color:white;border-color:#153c20}
+  .table-wrap{overflow-x:auto}
+  @media(max-width:480px){body{margin:1rem auto}th,td{padding:.35rem .3rem;font-size:.78rem}.chart-card{padding:.65rem}.chart-wrap{height:255px}}
+  @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
@@ -26,13 +44,33 @@ dividend-adjusted prices reports <b>$4.03 million</b> vs $43,753 for SPY
 <b>Moderna (MRNA)</b> — selected before year-end based on the supplied year-to-date ranking — bought at the
 31 Dec 2026 close, held through 2027, against $10,000 in SPY. No trades, no
 opinions, prices refreshed by GitHub Actions.</p>
-<p id="status" class="muted">Loading prices…</p>
-<p><span class="big" id="mrna">—</span> Moderna &nbsp;·&nbsp;
-   <span class="big" id="spy">—</span> SPY</p>
-<canvas id="chart" width="720" height="280"></canvas>
+<section class="chart-card" aria-labelledby="live-title">
+  <h3 id="live-title">2027 performance</h3>
+  <p id="status" class="muted" role="status">Loading prices…</p>
+  <div class="chart-summary">
+    <div><small>Moderna (MRNA)</small><span class="big" id="mrna">—</span></div>
+    <div><small>SPY</small><span class="big" id="spy">—</span></div>
+  </div>
+  <div id="live-empty" class="chart-empty"><strong>Awaiting entry prices</strong><p>Both paper portfolios start at $10,000 at the 31 December 2026 close. No performance data exists before then.</p></div>
+  <div id="live-chart-area" hidden>
+    <div class="chart-legend"><span><i class="swatch" style="--color:#0a7d2c"></i>Moderna</span><span><i class="swatch" style="--color:#697384"></i>SPY</span></div>
+    <div class="chart-wrap" id="live-wrap"><svg id="chart" role="img" aria-label="Paper portfolio value over time"></svg></div>
+  </div>
+</section>
 
 <h2>Historical backtest (supplied figures)</h2>
-<table>
+<section class="chart-card" aria-labelledby="history-title">
+  <div class="chart-toolbar"><h3 id="history-title">Cumulative value of $10,000</h3><div class="scale-toggle" aria-label="Historical chart scale"><button id="scale-linear" type="button" aria-pressed="true">Linear</button><button id="scale-log" type="button" aria-pressed="false">Log</button></div></div>
+  <div class="chart-summary">
+    <div><small>Last year's winner</small><span class="big" id="history-value">$4,035,470</span></div>
+    <div><small>SPY (final value only)</small><span class="big">$43,753</span></div>
+  </div>
+  <div class="chart-legend"><span><i class="swatch" style="--color:#0a7d2c"></i>Winner strategy</span><span><i class="swatch dot" style="--color:#697384"></i>SPY final value</span></div>
+  <div class="chart-wrap" id="history-wrap"><svg id="history-chart" role="img" aria-label="Cumulative historical winner-strategy portfolio value from 2015 to December 2026; SPY endpoint only"></svg></div>
+  <p class="muted" id="history-scale-note">Linear scale shows dollar growth. Select Log to see early-year changes more clearly.</p>
+  <p class="muted">Plotted directly from the supplied cumulative figures below, with a $10,000 starting point. The SPY marker is its supplied final value, not a reconstructed series. The last 2026 figure is through 28 December; the backtest has not been independently audited.</p>
+</section>
+<div class="table-wrap"><table id="history-table">
 <tr><th>Year held</th><th>Pick (prior year's best)</th><th>Return</th><th>Running $10k</th></tr>
 <tr><td>2015</td><td>Southwest Airlines</td><td>+2.4%</td><td>$10,240</td></tr>
 <tr><td>2016</td><td>Netflix</td><td>+8.2%</td><td>$11,080</td></tr>
@@ -46,35 +84,145 @@ opinions, prices refreshed by GitHub Actions.</p>
 <tr><td>2024</td><td>Nvidia</td><td>+171.2%</td><td>$824,010</td></tr>
 <tr><td>2025</td><td>Palantir</td><td>+135.0%</td><td>$1,936,420</td></tr>
 <tr><td>2026</td><td>Western Digital</td><td>+108.4%</td><td>$4,035,470</td></tr>
-</table>
+</table></div>
 <p class="muted">Paper portfolio, before tax. The strategy sells everything each
 January, so a taxable account realises the full gain every year. Past performance
 does not guarantee future results. Not financial advice.</p>
 
 <script>
+"use strict";
 const ENTRY_DATE = "2026-12-31", END_DATE = "2027-12-31", START = 10000;
-// Bot commits authenticated with GITHUB_TOKEN do not trigger branch-based Pages builds.
-// Read the canonical main branch first so prices remain current.
 const DATA_URL = "https://raw.githubusercontent.com/alexanderkustov/last-years-winner/main/data/prices.json";
-fetch(DATA_URL, {cache: "no-store"}).then(r => { if (!r.ok) throw Error("Price data unavailable"); return r.json(); }).then(prices => {
-  const dates = Object.keys(prices.MRNA).filter(d => d >= ENTRY_DATE && d <= END_DATE && prices.SPY[d] > 0 && prices.MRNA[d] > 0).sort();
-  const status = document.getElementById("status");
-  if (!dates.includes(ENTRY_DATE)) { status.textContent = "Waiting for the 31 Dec 2026 entry close."; return; }
-  const entry = ENTRY_DATE;
-  const series = t => dates.map(d => START * prices[t][d] / prices[t][entry]);
-  const m = series("MRNA"), s = series("SPY");
-  const fmt = v => "$" + Math.round(v).toLocaleString();
-  document.getElementById("mrna").textContent = fmt(m[m.length-1]);
-  document.getElementById("spy").textContent = fmt(s[s.length-1]);
-  status.textContent = `Entered ${entry} · latest ${dates[dates.length-1]} · ${dates.length} trading days`;
-  const c = document.getElementById("chart"), x = c.getContext("2d");
-  const all = m.concat(s), lo = Math.min(...all)*0.98, hi = Math.max(...all)*1.02;
-  const px = i => 10 + i*(c.width-20)/Math.max(1, dates.length-1);
-  const py = v => c.height-10 - (v-lo)/(hi-lo)*(c.height-20);
-  const line = (data, color) => { x.strokeStyle=color; x.lineWidth=2; x.beginPath();
-    data.forEach((v,i)=> i?x.lineTo(px(i),py(v)):x.moveTo(px(i),py(v))); x.stroke(); };
-  line(s, "#888"); line(m, "#0a7d2c");
-}).catch(() => document.getElementById("status").textContent = "No price data yet — run the Update prices workflow.");
+const NS = "http://www.w3.org/2000/svg";
+const fmt = v => "$" + Math.round(v).toLocaleString("en-US");
+const shortMoney = v => v >= 1000000 ? "$" + (v / 1000000).toFixed(v % 1000000 ? 1 : 0) + "m" : v >= 1000 ? "$" + (v / 1000).toFixed(v % 1000 ? 1 : 0) + "k" : fmt(v);
+const el = id => document.getElementById(id);
+const svgNode = (name, attrs, content) => {
+  const n = document.createElementNS(NS, name);
+  for (const [key, value] of Object.entries(attrs)) n.setAttribute(key, String(value));
+  if (content !== undefined) n.textContent = content;
+  return n;
+};
+const add = (root, name, attrs, content) => root.appendChild(svgNode(name, attrs, content));
+const colors = {winner:"#0a7d2c",spy:"#697384"};
+// Generate axes and paths using the measured container, so mobile labels keep their size.
+function drawChart(svg, labels, series, {log=false, history=false, benchmark=null}={}) {
+  const w = Math.max(230, Math.round(svg.parentElement.getBoundingClientRect().width));
+  const h = Math.max(230, Math.round(svg.parentElement.getBoundingClientRect().height));
+  const pad = {left: w < 400 ? 49 : 62, right: 12, top: 12, bottom: 32};
+  const plotW=w-pad.left-pad.right, plotH=h-pad.top-pad.bottom;
+  const values = series.flatMap(s => s.values).filter(Number.isFinite);
+  if (benchmark !== null) values.push(benchmark);
+  let lo, hi, ticks;
+  if (log) {
+    lo = Math.pow(10, Math.floor(Math.log10(Math.min(...values))));
+    hi = Math.pow(10, Math.ceil(Math.log10(Math.max(...values))));
+    if (lo === hi) hi *= 10;
+    ticks=[]; for(let t=lo;t<=hi;t*=10)ticks.push(t);
+  } else {
+    const min=Math.min(...values), max=Math.max(...values);
+    const spread = history ? max : Math.max(max-min, max*.06, 1);
+    const approx = spread/4;
+    const magnitude=Math.pow(10,Math.floor(Math.log10(approx)));
+    const units=approx/magnitude;
+    const step=(units<=1?1:units<=2?2:units<=5?5:10)*magnitude;
+    lo=history?0:Math.max(0,Math.floor((min-spread*.1)/step)*step);
+    hi=Math.ceil((max+(history?0:spread*.1))/step)*step;
+    if(hi<=lo)hi=lo+step;
+    ticks=[];for(let v=lo;v<=hi+step*.01;v+=step)ticks.push(v);
+  }
+  const px=i=>pad.left+(labels.length===1?plotW/2:plotW*i/(labels.length-1));
+  const transform=v=>log?Math.log10(v):v;
+  const py=v=>pad.top+plotH*(transform(hi)-transform(v))/(transform(hi)-transform(lo));
+  svg.replaceChildren();svg.setAttribute("viewBox",`0 0 ${w} ${h}`);
+  for(const t of ticks) {
+    const y=py(t);
+    add(svg,"line",{x1:pad.left,y1:y,x2:w-pad.right,y2:y,stroke:"#e5e7e5","stroke-width":1});
+    add(svg,"text",{x:pad.left-7,y:y+4,"text-anchor":"end",fill:"#59615b","font-size":11},shortMoney(t));
+  }
+  const maxLabelCount=w<400?4:7;
+  const indices=labels.length===1?[0]:[...new Set(Array.from({length:Math.min(maxLabelCount,labels.length)},(_,i)=>Math.round(i*(labels.length-1)/(Math.min(maxLabelCount,labels.length)-1))))];
+  for(const i of indices) {
+    const x=px(i);
+    const label=history?labels[i]:(labels[i].slice(5).replace("-","/"));
+    add(svg,"text",{x,y:h-8,"text-anchor":labels.length===1?"middle":i===0?"start":i===labels.length-1?"end":"middle",fill:"#59615b","font-size":11},label);
+  }
+  for(const s of series) {
+    const coords=s.values.map((v,i)=>[px(i),py(v)]);
+    if(coords.length>1) add(svg,"path",{d:coords.map(([x,y],i)=>(i?"L":"M")+x.toFixed(2)+" "+y.toFixed(2)).join(" "),fill:"none",stroke:s.color,"stroke-width":2.5,"stroke-linejoin":"round","stroke-linecap":"round"});
+    // Always render one-point datasets, including the actual entry day.
+    coords.forEach(([x,y],i)=>{
+      if(history||i===coords.length-1||coords.length===1){
+        const dot=add(svg,"circle",{cx:x,cy:y,r:history?3.5:4,fill:s.color,stroke:"#fff","stroke-width":1});
+        add(dot,"title",{},`${labels[i]} — ${s.name}: ${fmt(s.values[i])}`);
+      }
+    });
+  }
+  if(benchmark!==null) {
+    // Only the terminal benchmark is known. Do not fabricate a historical SPY path.
+    const dot=add(svg,"circle",{cx:px(labels.length-1),cy:py(benchmark),r:5,fill:colors.spy,stroke:"#fff","stroke-width":1.5});
+    add(dot,"title",{},`SPY final value: ${fmt(benchmark)} (28 Dec 2026)`);
+  }
+}
+const historyRows = Array.from(document.querySelectorAll("#history-table tr")).slice(1);
+const histLabels=["Start",...historyRows.map(r=>r.cells[0].textContent.trim())];
+const histValues=[START,...historyRows.map(r=>Number(r.cells[3].textContent.replace(/[^\d.]/g,"")))];
+let useLog=false;
+function renderHistory(){
+  drawChart(el("history-chart"),histLabels,[{name:"Winner strategy",color:colors.winner,values:histValues}],{history:true,log:useLog,benchmark:43753});
+  el("history-value").textContent=fmt(histValues[histValues.length-1]);
+}
+function setScale(log){
+  useLog=log;el("scale-linear").setAttribute("aria-pressed",String(!log));el("scale-log").setAttribute("aria-pressed",String(log));
+  el("history-scale-note").textContent=log?"Log scale: equal vertical distances represent equal proportional growth.":"Linear scale shows dollar growth. Select Log to see early-year changes more clearly.";
+  renderHistory();
+}
+el("scale-linear").addEventListener("click",()=>setScale(false));
+el("scale-log").addEventListener("click",()=>setScale(true));
+renderHistory();
+let liveData=null;
+function renderLive(){
+  if(!liveData)return;
+  drawChart(el("chart"),liveData.dates,[{name:"SPY",color:colors.spy,values:liveData.s},{name:"Moderna",color:colors.winner,values:liveData.m}]);
+}
+function validPrice(value){return typeof value==="number"&&Number.isFinite(value)&&value>0;}
+function applyPrices(prices,{fallback=false}={}){
+  if(!prices||typeof prices.MRNA!=="object"||typeof prices.SPY!=="object"||!prices.MRNA||!prices.SPY)throw Error("Invalid price data");
+  const dates=Object.keys(prices.MRNA).filter(d=>/^\d{4}-\d{2}-\d{2}$/.test(d)&&d>=ENTRY_DATE&&d<=END_DATE&&validPrice(prices.SPY[d])&&validPrice(prices.MRNA[d])).sort();
+  if(!dates.includes(ENTRY_DATE)){
+    el("status").textContent="Waiting for the 31 Dec 2026 entry close."+ (fallback?" (Using the last published snapshot.)":"");
+    return;
+  }
+  const series=t=>dates.map(d=>START*prices[t][d]/prices[t][ENTRY_DATE]);
+  const m=series("MRNA"),s=series("SPY");
+  el("mrna").textContent=fmt(m[m.length-1]);el("spy").textContent=fmt(s[s.length-1]);
+  el("status").textContent=`Entered ${ENTRY_DATE} · latest ${dates[dates.length-1]} · ${dates.length} observations`+(fallback?" · last published snapshot":"");
+  el("live-empty").hidden=true; el("live-chart-area").hidden=false;liveData={dates,m,s};renderLive();
+}
+async function getPrices(url){
+  const response=await fetch(url,{cache:"no-store"});
+  if(!response.ok)throw Error("Price data unavailable");
+  return response.json();
+}
+async function loadPrices(){
+  // Actions commits may not trigger a Pages rebuild: read the canonical branch first.
+  // If that origin is blocked, use only the same-origin published data, clearly labeled.
+  try{applyPrices(await getPrices(DATA_URL));}
+  catch{
+    try{applyPrices(await getPrices("data/prices.json"),{fallback:true});}
+    catch{
+      el("status").textContent="Price data unavailable. Try refreshing.";
+      el("live-empty").querySelector("strong").textContent="Unable to load price data";
+      el("live-empty").querySelector("p").textContent="The historical chart below is independent of the live price feed.";
+    }
+  }
+}
+loadPrices();
+if(typeof ResizeObserver!=="undefined"){
+  let pending=false;
+  const observer=new ResizeObserver(()=>{if(!pending){pending=true;requestAnimationFrame(()=>{pending=false;renderHistory();renderLive();});}});
+  observer.observe(el("history-wrap"));observer.observe(el("live-wrap"));
+}else window.addEventListener("resize",()=>{renderHistory();renderLive();});
 </script>
 </body>
 </html>
