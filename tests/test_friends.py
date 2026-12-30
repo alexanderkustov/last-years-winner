@@ -9,15 +9,23 @@ FRIENDS=json.loads((ROOT/"data/friends.json").read_text())
 class FriendsRecs(unittest.TestCase):
     def test_separate_manifest(self):
         original=json.loads((ROOT/"data/strategies.json").read_text())
-        self.assertEqual([p["ticker"] for p in FRIENDS["picks"]], ["APH","NVT","ETN"])
+        self.assertEqual([p["ticker"] for p in FRIENDS["picks"]], ["APH","NVT","ETN","LAES","QUBT","QBTS","APLD"])
         self.assertEqual([s["id"] for s in original["strategies"]],["winner","champions","silver","monkey"])
         for field in ("entry_date","end_date","start_usd","benchmark"):
             self.assertEqual(FRIENDS[field],original[field])
-        self.assertEqual(fp.friends_tickers(),["APH","NVT","ETN"])
+        self.assertEqual(fp.friends_tickers(),["APH","NVT","ETN","LAES","QUBT","QBTS","APLD"])
         self.assertFalse(set(fp.friends_tickers()) & set(fp.extra_tickers()))
         page=(ROOT/"index.html").read_text()
         embedded=re.search(r'<script id="friends-config" type="application/json">(.*?)</script>',page).group(1)
         self.assertEqual(json.loads(embedded),FRIENDS)
+        self.assertEqual(re.findall(r'data-friend="([A-Z]+)"',page),fp.friends_tickers()+["SPY"])
+        self.assertEqual(re.findall(r'data-friend-series="([A-Z]+)"',page),fp.friends_tickers())
+        self.assertEqual(re.findall(r'data-opinion="([A-Z]+)"',page),fp.friends_tickers())
+        for pick in FRIENDS["picks"]:
+            opinion=pick["opinion"]
+            self.assertEqual(opinion["as_of"],"2026-12-30")
+            self.assertTrue(opinion["summary"] and opinion["bull"] and opinion["risk"])
+            self.assertTrue(all(s["url"].startswith("https://") for s in opinion["sources"]))
 
     def test_fetch_new_tickers_after_tournament(self):
         with tempfile.TemporaryDirectory() as temp:

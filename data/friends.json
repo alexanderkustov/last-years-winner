@@ -5,9 +5,149 @@
   "start_usd": 10000,
   "benchmark": "SPY",
   "picks": [
-    {"ticker": "APH", "name": "Amphenol", "color": "#0a7d2c"},
-    {"ticker": "NVT", "name": "nVent", "color": "#245dc1"},
-    {"ticker": "ETN", "name": "Eaton", "color": "#a04b15"}
+    {
+      "ticker": "APH",
+      "name": "Amphenol",
+      "color": "#0a7d2c",
+      "opinion": {
+        "as_of": "2026-12-30",
+        "summary": "Proven growth, premium valuation",
+        "bull": "Connectors, fibre and cabling for data infrastructure. Q3 organic sales grew 37%.",
+        "risk": "A high earnings multiple, acquisition integration and tough growth comparisons raise the bar.",
+        "sources": [
+          {
+            "label": "Q3 2026 results",
+            "url": "https://investors.amphenol.com/news-and-events/news-details/2026/Amphenol-Reports-Record-Third-Quarter-2026-Results-and-Announces-Dividend-Increase-and-New-Stock-Repurchase-Program/default.aspx"
+          }
+        ]
+      }
+    },
+    {
+      "ticker": "NVT",
+      "name": "nVent",
+      "color": "#245dc1",
+      "opinion": {
+        "as_of": "2026-12-30",
+        "summary": "Most interesting growth-to-valuation of original picks",
+        "bull": "Power distribution, racks, cooling and enclosures. Q3 organic sales grew 44%; Maverick Power adds exposure.",
+        "risk": "High growth and acquisitions need to turn into durable cash flow; integration and debt matter.",
+        "sources": [
+          {
+            "label": "Q3 2026 results",
+            "url": "https://www.sec.gov/Archives/edgar/data/1720635/000162828026068391/q32026nvtpressrelease.htm"
+          }
+        ]
+      }
+    },
+    {
+      "ticker": "ETN",
+      "name": "Eaton",
+      "color": "#a04b15",
+      "opinion": {
+        "as_of": "2026-12-30",
+        "summary": "Best balanced infrastructure case",
+        "bull": "Power management and distribution across data centres, utilities and other industries. Electrical backlog rose 46%.",
+        "risk": "Capacity investment, acquisitions and customer project timing could pressure returns.",
+        "sources": [
+          {
+            "label": "Q3 2026 results",
+            "url": "https://www.sec.gov/Archives/edgar/data/1551182/000155118226000037/etn09302026exhibit99.htm"
+          }
+        ]
+      }
+    },
+    {
+      "ticker": "LAES",
+      "name": "SEALSQ",
+      "color": "#8154a9",
+      "opinion": {
+        "as_of": "2026-12-30",
+        "summary": "Post-quantum security, high dilution risk",
+        "bull": "SEALSQ sells secure chips and identity technology, rather than quantum computers. H1 2026 sales rose 131% to $11.2m; management forecasts $45–55m revenue in 2027.",
+        "risk": "H1 operating loss was $32.2m. Repeated equity and warrant issuance, including a $150m December offering, means revenue growth may not become shareholder value. Watch actual PQC sales per share.",
+        "sources": [
+          {
+            "label": "H1 results",
+            "url": "https://www.sealsq.com/investors/news-releases/sealsq-reports-h1-2026-financial-and-operational-results-revenue-increases-131-to-11.2-million-fy2026-guidance-reaffirmed"
+          },
+          {
+            "label": "CEO letter and guidance",
+            "url": "https://www.sealsq.com/investors/news-releases/sealsq-issues-ceo-letter-to-shareholders-2"
+          },
+          {
+            "label": "Offering prospectus",
+            "url": "https://www.sec.gov/Archives/edgar/data/1951222/000121390026130325/ea0315689-424b5_sealsq.htm"
+          }
+        ]
+      }
+    },
+    {
+      "ticker": "QUBT",
+      "name": "Quantum Computing Inc.",
+      "color": "#b11d60",
+      "opinion": {
+        "as_of": "2026-12-30",
+        "summary": "Cash-rich photonics business, economics unproven",
+        "bull": "Quantum Computing Inc. has expanded into photonics manufacturing and advanced packaging, reaching $9.5m quarterly revenue in Q3 with about $1.3bn in cash and investments.",
+        "risk": "Most recent revenue growth came from acquisitions; Q3 gross margin was just 4.5% and net loss $15.1m. Cash alone does not prove quantum demand or justify the valuation. Watch recurring revenue, margins and dilution.",
+        "sources": [
+          {
+            "label": "Q3 results",
+            "url": "https://quantumcomputinginc.com/news/press-releases/2026/quantum-computing-inc.-reports-third-quarter-2026-financial-results"
+          },
+          {
+            "label": "SEC quarterly filing",
+            "url": "https://www.sec.gov/Archives/edgar/data/1758009/000162828026072119/qubt-20260930.htm"
+          }
+        ]
+      }
+    },
+    {
+      "ticker": "QBTS",
+      "name": "D-Wave Quantum",
+      "color": "#087e82",
+      "opinion": {
+        "as_of": "2026-12-30",
+        "summary": "Most tangible quantum-computing use cases here",
+        "bull": "D-Wave sells quantum annealing systems and optimization services, alongside gate-model research. Q3 revenue was $4.5m (+21%); remaining performance obligations were $38.3m. A $15m gate-model system order was announced in December, not booked revenue.",
+        "risk": "Q3 adjusted EBITDA loss was $37.7m. Orders and milestone-contingent funding may take time to turn into cash; annealing uses do not establish general-purpose quantum advantage. Watch delivered systems and operating losses.",
+        "sources": [
+          {
+            "label": "Q3 SEC results",
+            "url": "https://www.sec.gov/Archives/edgar/data/1907982/000190798226000180/qbts-20261110xexx991.htm"
+          },
+          {
+            "label": "December system order",
+            "url": "https://ir.dwavequantum.com/news-releases/news-release-details/quantumct-enters-15m-purchase-agreement-d-wave-gate-model"
+          }
+        ]
+      }
+    },
+    {
+      "ticker": "APLD",
+      "name": "Applied Digital",
+      "color": "#887000",
+      "opinion": {
+        "as_of": "2026-12-30",
+        "summary": "Most concrete new business case, heavily leveraged",
+        "bull": "Applied Digital builds and leases AI data centres. FY2027 Q1 reported $341.9m revenue and $64.4m adjusted EBITDA. Announced long-term leases offer real potential cash-flow visibility as capacity is delivered.",
+        "risk": "Quarter-end debt was $6.4bn, and common shareholders recorded a $221m quarterly net loss. The December $1.49bn secured debt issue at 8.5% illustrates financing costs. Lifetime lease totals are not annual revenue. Watch leased megawatts actually delivered and cash flow per share.",
+        "sources": [
+          {
+            "label": "FY2027 Q1 results",
+            "url": "https://ir.applieddigital.com/news-events/press-releases/detail/163/applied-digital-reports-fiscal-first-quarter-2027-results"
+          },
+          {
+            "label": "New 150MW lease",
+            "url": "https://ir.applieddigital.com/news-events/press-releases/detail/165/applied-digital-secures-new-150-mw-18-year-lease-with"
+          },
+          {
+            "label": "December secured notes",
+            "url": "https://ir.applieddigital.com/news-events/press-releases/detail/168/applied-digital-announces-pricing-of-1-49-billion-of"
+          }
+        ]
+      }
+    }
   ],
-  "rules": "Separate $10,000 paper position in each stock, compared with $10,000 in SPY. Enter at the exact 31 December 2026 adjusted close, hold through 2027. No real trades, fees or taxes. Common observation dates only; no substituted prices. Not part of the registered four-strategy tournament."
+  "rules": "Separate $10,000 paper position in each stock, compared with $10,000 in SPY. Enter at the exact 31 December 2026 adjusted close, hold through 2027. No real trades, fees or taxes. Common observation dates for positions with exact entry quotes; missing-entry positions remain pending, no substituted prices. Not part of the registered four-strategy tournament."
 }
