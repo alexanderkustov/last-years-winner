@@ -4,7 +4,7 @@ ROOT=Path(__file__).resolve().parents[1]
 class BitcoinBenchmark(unittest.TestCase):
     def test_frozen_values(self):
         btc=json.loads((ROOT/"data/btc-benchmark.json").read_text())
-        history=json.loads((ROOT/"data/backtest.json").read_text())
+        history=json.loads((ROOT/"data/backtest-2015.json").read_text())
         self.assertEqual(btc["end_date"],history["end_date"])
         for mode in ("next_close","same_close"):
             a=btc["modes"][mode]

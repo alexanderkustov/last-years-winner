@@ -1,12 +1,12 @@
 {
   "start_usd": 10000,
-  "start_year": 2015,
+  "start_year": 2000,
   "end_date": "2026-12-28",
   "source": {
     "url": "https://github.com/Johnbrick123/sp500-data/releases/tag/data",
-    "assets_published_utc": "2026-12-29T05:41:15Z",
+    "prices_asset_updated_utc": "2026-12-30T03:50:19Z",
     "digests": {
-      "prices.parquet": "b99e82ba903eae4014ba31ba11018fc4062306e07d6a86ba209c9911ed8d789c",
+      "prices.parquet": "07581a70b780ba844f1ef0f440c594d1252d6ea1ea32333629c603d9a64923c6",
       "membership_intervals.parquet": "a68fc79922980db6545d2d23e2e2ad8ac90c0a03072efeeb3dcbe1f73349998b",
       "no_trade_days.csv": "b02752ed51a1fa7b19b0f90771e28cc87a9e546da1e87d8fd559d669da383821",
       "exit_gaps.csv": "7fd978df63316793d0b9c7497ba13aa48789f71c02b2db919e884fb0f215364a",
@@ -20,9 +20,3226 @@
     "monkey": "Five lowest SHA-256 hashes of original commit SHA + ':' + holding year + ':' + historical security label from tradable prior-year-end membership. No redraws.",
     "next_close": "Signal at prior calendar year-end close; enter first trading day close of new year, exit its last trading day close (2026 ends December 28). Cash between years. Same exposure convention for SPY.",
     "same_close": "Hypothetical prior-year-end entry at the same close used for ranking; not executable without look-ahead at that close. Included as sensitivity and comparison to prior supplied backtest.",
-    "price": "Source adjusted prices (split/dividend total return); fractional equal initial holdings, no fees/tax/slippage, no intrayear rebalancing; five verified acquired securities exit at last tradable close and hold cash. Halts as marked-to-last-close valuations, not new trades. Max drawdown over observed daily portfolio values. Source reconstructed and independently unaudited here. Securities with missing ranking endpoints excluded; no prices invented."
+    "price": "Source adjusted prices (split/dividend total return); fractional equal initial holdings, no fees/tax/slippage, no intrayear rebalancing; verified acquired securities exit at last tradable close and hold cash. Halts as marked-to-last-close valuations, not new trades. Max drawdown over observed daily portfolio values. Source reconstructed and independently unaudited here. Securities with missing ranking endpoints excluded; no prices invented."
   },
   "periods": [
+    {
+      "year": 2000,
+      "signal": "1999-12-31",
+      "prior_start": "1998-12-31",
+      "entry": "2000-01-03",
+      "end": "2000-12-29",
+      "partial": false,
+      "member_count": 500,
+      "universe_count": 500,
+      "ranked_count": 497,
+      "unranked": [
+        "COC-B-200208",
+        "DPHIQ-200910",
+        "PTV-201011"
+      ],
+      "unavailable_at_signal": [],
+      "deduplicated_share_classes": [],
+      "top_five": [
+        {
+          "ticker": "QCOM",
+          "prior_return_pct": 2619.421189
+        },
+        {
+          "ticker": "PCS-200404",
+          "prior_return_pct": 343.243243
+        },
+        {
+          "ticker": "NXTL-200508",
+          "prior_return_pct": 336.507937
+        },
+        {
+          "ticker": "LSI-201405",
+          "prior_return_pct": 318.604651
+        },
+        {
+          "ticker": "NRTLQ-201510",
+          "prior_return_pct": 305.504527
+        }
+      ],
+      "monkey": [
+        "IPG",
+        "CNP",
+        "SCHW",
+        "OK-200104",
+        "SIAL-201511"
+      ],
+      "portfolios": {
+        "winner": {
+          "holdings": [
+            {
+              "ticker": "QCOM",
+              "entry": "2000-01-03",
+              "exit": "2000-12-29",
+              "return_pct": -54.165214,
+              "valuation_halt_days": 0,
+              "same_close_return_pct": -53.335699
+            }
+          ],
+          "next_close": {
+            "return_pct": -54.165214,
+            "value": 4583.48
+          },
+          "same_close": {
+            "return_pct": -53.335699,
+            "value": 4666.43
+          }
+        },
+        "champions": {
+          "holdings": [
+            {
+              "ticker": "QCOM",
+              "entry": "2000-01-03",
+              "exit": "2000-12-29",
+              "return_pct": -54.165214,
+              "valuation_halt_days": 0,
+              "same_close_return_pct": -53.335699
+            },
+            {
+              "ticker": "PCS-200404",
+              "entry": "2000-01-03",
+              "exit": "2000-12-29",
+              "return_pct": -59.328358,
+              "valuation_halt_days": 0,
+              "same_close_return_pct": -60.121951
+            },
+            {
+              "ticker": "NXTL-200508",
+              "entry": "2000-01-03",
+              "exit": "2000-12-29",
+              "return_pct": -52.173913,
+              "valuation_halt_days": 0,
+              "same_close_return_pct": -52.0
+            },
+            {
+              "ticker": "LSI-201405",
+              "entry": "2000-01-03",
+              "exit": "2000-12-29",
+              "return_pct": -48.88972,
+              "valuation_halt_days": 0,
+              "same_close_return_pct": -49.362963
+            },
+            {
+              "ticker": "NRTLQ-201510",
+              "entry": "2000-01-03",
+              "exit": "2000-12-29",
+              "return_pct": -36.384121,
+              "valuation_halt_days": 0,
+              "same_close_return_pct": -36.423487
+            }
+          ],
+          "next_close": {
+            "return_pct": -50.188265,
+            "value": 4981.17
+          },
+          "same_close": {
+            "return_pct": -50.24882,
+            "value": 4975.12
+          }
+        },
+        "silver": {
+          "holdings": [
+            {
+              "ticker": "PCS-200404",
+              "entry": "2000-01-03",
+              "exit": "2000-12-29",
+              "return_pct": -59.328358,
+              "valuation_halt_days": 0,
+              "same_close_return_pct": -60.121951
+            }
+          ],
+          "next_close": {
+            "return_pct": -59.328358,
+            "value": 4067.16
+          },
+          "same_close": {
+            "return_pct": -60.121951,
+            "value": 3987.8
+          }
+        },
+        "monkey": {
+          "holdings": [
+            {
+              "ticker": "IPG",
+              "entry": "2000-01-03",
+              "exit": "2000-12-29",
+              "return_pct": -20.916996,
+              "valuation_halt_days": 0,
+              "same_close_return_pct": -25.550391
+            },
+            {
+              "ticker": "CNP",
+              "entry": "2000-01-03",
+              "exit": "2000-12-29",
+              "return_pct": 104.654131,
+              "valuation_halt_days": 0,
+              "same_close_return_pct": 99.062493
+            },
+            {
+              "ticker": "SCHW",
+              "entry": "2000-01-03",
+              "exit": "2000-12-29",
+              "return_pct": 15.181788,
+              "valuation_halt_days": 0,
+              "same_close_return_pct": 11.417683
+            },
+            {
+              "ticker": "OK-200104",
+              "entry": "2000-01-03",
+              "exit": "2000-12-29",
+              "return_pct": 43.082084,
+              "valuation_halt_days": 0,
+              "same_close_return_pct": 33.981457
+            },
+            {
+              "ticker": "SIAL-201511",
+              "entry": "2000-01-03",
+              "exit": "2000-12-29",
+              "return_pct": 33.787475,
+              "valuation_halt_days": 0,
+              "same_close_return_pct": 32.140723
+            }
+          ],
+          "next_close": {
+            "return_pct": 35.157696,
+            "value": 13515.77
+          },
+          "same_close": {
+            "return_pct": 30.210393,
+            "value": 13021.04
+          }
+        },
+        "spy": {
+          "holdings": [
+            {
+              "ticker": "SPY",
+              "entry": "2000-01-03",
+              "exit": "2000-12-29",
+              "return_pct": -8.837596,
+              "valuation_halt_days": 0,
+              "same_close_return_pct": -9.729824
+            }
+          ],
+          "next_close": {
+            "return_pct": -8.837596,
+            "value": 9116.24
+          },
+          "same_close": {
+            "return_pct": -9.729824,
+            "value": 9027.02
+          }
+        }
+      }
+    },
+    {
+      "year": 2001,
+      "signal": "2000-12-29",
+      "prior_start": "1999-12-31",
+      "entry": "2001-01-02",
+      "end": "2001-12-31",
+      "partial": false,
+      "member_count": 500,
+      "universe_count": 500,
+      "ranked_count": 493,
+      "unranked": [
+        "AV-200710",
+        "DYN-201804",
+        "FLR",
+        "JNS-201705",
+        "MET",
+        "PALM-201006",
+        "VSTNQ-201010"
+      ],
+      "unavailable_at_signal": [],
+      "deduplicated_share_classes": [],
+      "top_five": [
+        {
+          "ticker": "RBK-200601",
+          "prior_return_pct": 233.923664
+        },
+        {
+          "ticker": "EOG",
+          "prior_return_pct": 212.59127
+        },
+        {
+          "ticker": "EHC",
+          "prior_return_pct": 203.488379
+        },
+        {
+          "ticker": "CPNLQ-200802",
+          "prior_return_pct": 181.640625
+        },
+        {
+          "ticker": "KMI-200705",
+          "prior_return_pct": 160.14369
+        }
+      ],
+      "monkey": [
+        "DG-200707",
+        "XOM",
+        "BRCM-201601",
+        "PGL-200702",
+        "TWX-200101"
+      ],
+      "portfolios": {
+        "winner": {
+          "holdings": [
+            {
+              "ticker": "RBK-200601",
+              "entry": "2001-01-02",
+              "exit": "2001-12-31",
+              "return_pct": 2.356122,
+              "valuation_halt_days": 0,
+              "same_close_return_pct": -3.072421
+            }
+          ],
+          "next_close": {
+            "return_pct": 2.356122,
+            "value": 4691.47
+          },
+          "same_close": {
+            "return_pct": -3.072421,
+            "value": 4523.06
+          }
+        },
+        "champions": {
+          "holdings": [
+            {
+              "ticker": "RBK-200601",
+              "entry": "2001-01-02",
+              "exit": "2001-12-31",
+              "return_pct": 2.356122,
+              "valuation_halt_days": 0,
+              "same_close_return_pct": -3.072421
+            },
+            {
+              "ticker": "EOG",
+              "entry": "2001-01-02",
+              "exit": "2001-12-31",
+              "return_pct": -26.684253,
+              "valuation_halt_days": 0,
+              "same_close_return_pct": -28.110303
+            },
+            {
+              "ticker": "EHC",
+              "entry": "2001-01-02",
+              "exit": "2001-12-31",
+              "return_pct": -3.999995,
+              "valuation_halt_days": 0,
+              "same_close_return_pct": -9.149422
+            },
+            {
+              "ticker": "CPNLQ-200802",
+              "entry": "2001-01-02",
+              "exit": "2001-12-31",
+              "return_pct": -59.784431,
+              "valuation_halt_days": 0,
+              "same_close_return_pct": -62.740638
+            },
+            {
+              "ticker": "KMI-200705",
+              "entry": "2001-01-02",
+              "exit": "2001-12-31",
+              "return_pct": 14.077368,
+              "valuation_halt_days": 0,
+              "same_close_return_pct": 7.109769
+            }
+          ],
+          "next_close": {
+            "return_pct": -14.807038,
+            "value": 4243.61
+          },
+          "same_close": {
+            "return_pct": -19.192603,
+            "value": 4020.26
+          }
+        },
+        "silver": {
+          "holdings": [
+            {
+              "ticker": "EOG",
+              "entry": "2001-01-02",
+              "exit": "2001-12-31",
+              "return_pct": -26.684253,
+              "valuation_halt_days": 0,
+              "same_close_return_pct": -28.110303
+            }
+          ],
+          "next_close": {
+            "return_pct": -26.684253,
+            "value": 2981.87
+          },
+          "same_close": {
+            "return_pct": -28.110303,
+            "value": 2866.82
+          }
+        },
+        "monkey": {
+          "holdings": [
+            {
+              "ticker": "DG-200707",
+              "entry": "2001-01-02",
+              "exit": "2001-12-31",
+              "return_pct": -15.99029,
+              "valuation_halt_days": 0,
+              "same_close_return_pct": -20.441135
+            },
+            {
+              "ticker": "XOM",
+              "entry": "2001-01-02",
+              "exit": "2001-12-31",
+              "return_pct": -9.858466,
+              "valuation_halt_days": 0,
+              "same_close_return_pct": -7.590347
+            },
+            {
+              "ticker": "BRCM-201601",
+              "entry": "2001-01-02",
+              "exit": "2001-12-31",
+              "return_pct": -46.315513,
+              "valuation_halt_days": 0,
+              "same_close_return_pct": -51.345238
+            },
+            {
+              "ticker": "PGL-200702",
+              "entry": "2001-01-02",
+              "exit": "2001-12-31",
+              "return_pct": -6.827182,
+              "valuation_halt_days": 0,
+              "same_close_return_pct": -10.731071
+            },
+            {
+              "ticker": "TWX-200101",
+              "entry": "2001-01-02",
+              "exit": "2001-01-11",
+              "return_pct": 42.665331,
+              "valuation_halt_days": 0,
+              "acquisition_date": "2001-01-11",
+              "source": "https://www.sec.gov/Archives/edgar/data/1105705/000095014405002361/g93505e10vk.htm",
+              "exit_rule": "Last tradable close, cash thereafter (no merger consideration reinvestment).",
+              "same_close_return_pct": 36.274885
+            }
+          ],
+          "next_close": {
+            "return_pct": -7.265224,
+            "value": 12533.82
+          },
+          "same_close": {
+            "return_pct": -10.766581,
+            "value": 11619.12
+          }
+        },
+        "spy": {
+          "holdings": [
+            {
+              "ticker": "SPY",
+              "entry": "2001-01-02",
+              "exit": "2001-12-31",
+              "return_pct": -10.125224,
+              "valuation_halt_days": 0,
+              "same_close_return_pct": -11.752304
+            }
+          ],
+          "next_close": {
+            "return_pct": -10.125224,
+            "value": 8193.2
+          },
+          "same_close": {
+            "return_pct": -11.752304,
+            "value": 7966.14
+          }
+        }
+      }
+    },
+    {
+      "year": 2002,
+      "signal": "2001-12-31",
+      "prior_start": "2000-12-29",
+      "entry": "2002-01-02",
+      "end": "2002-12-31",
+      "partial": false,
+      "member_count": 500,
+      "universe_count": 500,
+      "ranked_count": 495,
+      "unranked": [
+        "AMCC-201701",
+        "AWE-200410",
+        "COL-201811",
+        "PBG-201002",
+        "ZBH"
+      ],
+      "unavailable_at_signal": [],
+      "deduplicated_share_classes": [],
+      "top_five": [
+        {
+          "ticker": "NVDA",
+          "prior_return_pct": 308.356124
+        },
+        {
+          "ticker": "ODP",
+          "prior_return_pct": 160.210526
+        },
+        {
+          "ticker": "JCP",
+          "prior_return_pct": 154.529383
+        },
+        {
+          "ticker": "BBY",
+          "prior_return_pct": 151.940797
+        },
+        {
+          "ticker": "AZO",
+          "prior_return_pct": 151.929835
+        }
+      ],
+      "monkey": [
+        "EMC-201609",
+        "GAP",
+        "JAVA-201001",
+        "FE",
+        "KMI-200705"
+      ],
+      "portfolios": {
+        "winner": {
+          "holdings": [
+            {
+              "ticker": "NVDA",
+              "entry": "2002-01-02",
+              "exit": "2002-12-31",
+              "return_pct": -82.897403,
+              "valuation_halt_days": 0,
+              "same_close_return_pct": -82.795157
+            }
+          ],
+          "next_close": {
+            "return_pct": -82.897403,
+            "value": 802.36
+          },
+          "same_close": {
+            "return_pct": -82.795157,
+            "value": 778.18
+          }
+        },
+        "champions": {
+          "holdings": [
+            {
+              "ticker": "NVDA",
+              "entry": "2002-01-02",
+              "exit": "2002-12-31",
+              "return_pct": -82.897403,
+              "valuation_halt_days": 0,
+              "same_close_return_pct": -82.795157
+            },
+            {
+              "ticker": "ODP",
+              "entry": "2002-01-02",
+              "exit": "2002-12-31",
+              "return_pct": -17.078652,
+              "valuation_halt_days": 0,
+              "same_close_return_pct": -20.38835
+            },
+            {
+              "ticker": "JCP",
+              "entry": "2002-01-02",
+              "exit": "2002-12-31",
+              "return_pct": -9.976613,
+              "valuation_halt_days": 0,
+              "same_close_return_pct": -12.319229
+            },
+            {
+              "ticker": "BBY",
+              "entry": "2002-01-02",
+              "exit": "2002-12-31",
+              "return_pct": -49.687499,
+              "valuation_halt_days": 0,
+              "same_close_return_pct": -51.362781
+            },
+            {
+              "ticker": "AZO",
+              "entry": "2002-01-02",
+              "exit": "2002-12-31",
+              "return_pct": 0.928574,
+              "valuation_halt_days": 0,
+              "same_close_return_pct": -1.601673
+            }
+          ],
+          "next_close": {
+            "return_pct": -31.742319,
+            "value": 2896.59
+          },
+          "same_close": {
+            "return_pct": -33.693438,
+            "value": 2665.7
+          }
+        },
+        "silver": {
+          "holdings": [
+            {
+              "ticker": "ODP",
+              "entry": "2002-01-02",
+              "exit": "2002-12-31",
+              "return_pct": -17.078652,
+              "valuation_halt_days": 0,
+              "same_close_return_pct": -20.38835
+            }
+          ],
+          "next_close": {
+            "return_pct": -17.078652,
+            "value": 2472.61
+          },
+          "same_close": {
+            "return_pct": -20.38835,
+            "value": 2282.32
+          }
+        },
+        "monkey": {
+          "holdings": [
+            {
+              "ticker": "EMC-201609",
+              "entry": "2002-01-02",
+              "exit": "2002-12-31",
+              "return_pct": -58.513514,
+              "valuation_halt_days": 0,
+              "same_close_return_pct": -54.315476
+            },
+            {
+              "ticker": "GAP",
+              "entry": "2002-01-02",
+              "exit": "2002-12-31",
+              "return_pct": 10.772219,
+              "valuation_halt_days": 0,
+              "same_close_return_pct": 12.043642
+            },
+            {
+              "ticker": "JAVA-201001",
+              "entry": "2002-01-02",
+              "exit": "2002-12-31",
+              "return_pct": -76.150307,
+              "valuation_halt_days": 0,
+              "same_close_return_pct": -74.715447
+            },
+            {
+              "ticker": "FE",
+              "entry": "2002-01-02",
+              "exit": "2002-12-31",
+              "return_pct": -1.855313,
+              "valuation_halt_days": 0,
+              "same_close_return_pct": -1.462512
+            },
+            {
+              "ticker": "KMI-200705",
+              "entry": "2002-01-02",
+              "exit": "2002-12-31",
+              "return_pct": -23.756483,
+              "valuation_halt_days": 0,
+              "same_close_return_pct": -23.537431
+            }
+          ],
+          "next_close": {
+            "return_pct": -29.90068,
+            "value": 8786.12
+          },
+          "same_close": {
+            "return_pct": -28.397445,
+            "value": 8319.59
+          }
+        },
+        "spy": {
+          "holdings": [
+            {
+              "ticker": "SPY",
+              "entry": "2002-01-02",
+              "exit": "2002-12-31",
+              "return_pct": -22.422731,
+              "valuation_halt_days": 0,
+              "same_close_return_pct": -21.587913
+            }
+          ],
+          "next_close": {
+            "return_pct": -22.422731,
+            "value": 6356.06
+          },
+          "same_close": {
+            "return_pct": -21.587913,
+            "value": 6246.41
+          }
+        }
+      }
+    },
+    {
+      "year": 2003,
+      "signal": "2002-12-31",
+      "prior_start": "2001-12-31",
+      "entry": "2003-01-02",
+      "end": "2003-12-31",
+      "partial": false,
+      "member_count": 500,
+      "universe_count": 500,
+      "ranked_count": 499,
+      "unranked": [
+        "TAP-200404"
+      ],
+      "unavailable_at_signal": [],
+      "deduplicated_share_classes": [],
+      "top_five": [
+        {
+          "ticker": "PVN-200509",
+          "prior_return_pct": 82.816901
+        },
+        {
+          "ticker": "BSX",
+          "prior_return_pct": 76.285236
+        },
+        {
+          "ticker": "NEM",
+          "prior_return_pct": 52.597232
+        },
+        {
+          "ticker": "HAL",
+          "prior_return_pct": 47.226461
+        },
+        {
+          "ticker": "APOL-201702",
+          "prior_return_pct": 46.634081
+        }
+      ],
+      "monkey": [
+        "LLY",
+        "ABS-200606",
+        "STT",
+        "MIL-201007",
+        "JPM"
+      ],
+      "portfolios": {
+        "winner": {
+          "holdings": [
+            {
+              "ticker": "PVN-200509",
+              "entry": "2003-01-02",
+              "exit": "2003-12-31",
+              "return_pct": 76.363636,
+              "valuation_halt_days": 0,
+              "same_close_return_pct": 79.352851
+            }
+          ],
+          "next_close": {
+            "return_pct": 76.363636,
+            "value": 1415.08
+          },
+          "same_close": {
+            "return_pct": 79.352851,
+            "value": 1395.7
+          }
+        },
+        "champions": {
+          "holdings": [
+            {
+              "ticker": "PVN-200509",
+              "entry": "2003-01-02",
+              "exit": "2003-12-31",
+              "return_pct": 76.363636,
+              "valuation_halt_days": 0,
+              "same_close_return_pct": 79.352851
+            },
+            {
+              "ticker": "BSX",
+              "entry": "2003-01-02",
+              "exit": "2003-12-31",
+              "return_pct": 71.016501,
+              "valuation_halt_days": 0,
+              "same_close_return_pct": 72.906858
+            },
+            {
+              "ticker": "NEM",
+              "entry": "2003-01-02",
+              "exit": "2003-12-31",
+              "return_pct": 64.464266,
+              "valuation_halt_days": 0,
+              "same_close_return_pct": 68.260032
+            },
+            {
+              "ticker": "HAL",
+              "entry": "2003-01-02",
+              "exit": "2003-12-31",
+              "return_pct": 38.578636,
+              "valuation_halt_days": 0,
+              "same_close_return_pct": 42.059776
+            },
+            {
+              "ticker": "APOL-201702",
+              "entry": "2003-01-02",
+              "exit": "2003-12-31",
+              "return_pct": 49.823243,
+              "valuation_halt_days": 0,
+              "same_close_return_pct": 54.113636
+            }
+          ],
+          "next_close": {
+            "return_pct": 60.049257,
+            "value": 4635.97
+          },
+          "same_close": {
+            "return_pct": 63.33863,
+            "value": 4354.12
+          }
+        },
+        "silver": {
+          "holdings": [
+            {
+              "ticker": "BSX",
+              "entry": "2003-01-02",
+              "exit": "2003-12-31",
+              "return_pct": 71.016501,
+              "valuation_halt_days": 0,
+              "same_close_return_pct": 72.906858
+            }
+          ],
+          "next_close": {
+            "return_pct": 71.016501,
+            "value": 4228.57
+          },
+          "same_close": {
+            "return_pct": 72.906858,
+            "value": 3946.29
+          }
+        },
+        "monkey": {
+          "holdings": [
+            {
+              "ticker": "LLY",
+              "entry": "2003-01-02",
+              "exit": "2003-12-31",
+              "return_pct": 8.463474,
+              "valuation_halt_days": 0,
+              "same_close_return_pct": 13.143631
+            },
+            {
+              "ticker": "ABS-200606",
+              "entry": "2003-01-02",
+              "exit": "2003-12-31",
+              "return_pct": -0.193503,
+              "valuation_halt_days": 0,
+              "same_close_return_pct": 5.590432
+            },
+            {
+              "ticker": "STT",
+              "entry": "2003-01-02",
+              "exit": "2003-12-31",
+              "return_pct": 29.77286,
+              "valuation_halt_days": 0,
+              "same_close_return_pct": 35.363076
+            },
+            {
+              "ticker": "MIL-201007",
+              "entry": "2003-01-02",
+              "exit": "2003-12-31",
+              "return_pct": 23.920553,
+              "valuation_halt_days": 0,
+              "same_close_return_pct": 26.617647
+            },
+            {
+              "ticker": "JPM",
+              "entry": "2003-01-02",
+              "exit": "2003-12-31",
+              "return_pct": 49.223071,
+              "valuation_halt_days": 0,
+              "same_close_return_pct": 60.290452
+            }
+          ],
+          "next_close": {
+            "return_pct": 22.237291,
+            "value": 10739.92
+          },
+          "same_close": {
+            "return_pct": 28.201048,
+            "value": 10665.8
+          }
+        },
+        "spy": {
+          "holdings": [
+            {
+              "ticker": "SPY",
+              "entry": "2003-01-02",
+              "exit": "2003-12-31",
+              "return_pct": 24.178883,
+              "valuation_halt_days": 0,
+              "same_close_return_pct": 28.176022
+            }
+          ],
+          "next_close": {
+            "return_pct": 24.178883,
+            "value": 7892.89
+          },
+          "same_close": {
+            "return_pct": 28.176022,
+            "value": 8006.4
+          }
+        }
+      }
+    },
+    {
+      "year": 2004,
+      "signal": "2003-12-31",
+      "prior_start": "2002-12-31",
+      "entry": "2004-01-02",
+      "end": "2004-12-31",
+      "partial": false,
+      "member_count": 500,
+      "universe_count": 500,
+      "ranked_count": 499,
+      "unranked": [
+        "MHS-201203"
+      ],
+      "unavailable_at_signal": [],
+      "deduplicated_share_classes": [],
+      "top_five": [
+        {
+          "ticker": "AV-200710",
+          "prior_return_pct": 428.163265
+        },
+        {
+          "ticker": "WMB",
+          "prior_return_pct": 265.921282
+        },
+        {
+          "ticker": "DYN-201804",
+          "prior_return_pct": 262.711864
+        },
+        {
+          "ticker": "PMCS-201601",
+          "prior_return_pct": 261.510791
+        },
+        {
+          "ticker": "NOVL-201104",
+          "prior_return_pct": 215.269461
+        }
+      ],
+      "monkey": [
+        "TXU-200710",
+        "SDS-200508",
+        "PH",
+        "PBI",
+        "GT"
+      ],
+      "portfolios": {
+        "winner": {
+          "holdings": [
+            {
+              "ticker": "AV-200710",
+              "entry": "2004-01-02",
+              "exit": "2004-12-31",
+              "return_pct": 33.333333,
+              "valuation_halt_days": 0,
+              "same_close_return_pct": 32.921175
+            }
+          ],
+          "next_close": {
+            "return_pct": 33.333333,
+            "value": 1886.77
+          },
+          "same_close": {
+            "return_pct": 32.921175,
+            "value": 1855.18
+          }
+        },
+        "champions": {
+          "holdings": [
+            {
+              "ticker": "AV-200710",
+              "entry": "2004-01-02",
+              "exit": "2004-12-31",
+              "return_pct": 33.333333,
+              "valuation_halt_days": 0,
+              "same_close_return_pct": 32.921175
+            },
+            {
+              "ticker": "WMB",
+              "entry": "2004-01-02",
+              "exit": "2004-12-31",
+              "return_pct": 66.554083,
+              "valuation_halt_days": 0,
+              "same_close_return_pct": 66.893297
+            },
+            {
+              "ticker": "DYN-201804",
+              "entry": "2004-01-02",
+              "exit": "2004-12-31",
+              "return_pct": 1.538462,
+              "valuation_halt_days": 0,
+              "same_close_return_pct": 7.943925
+            },
+            {
+              "ticker": "PMCS-201601",
+              "entry": "2004-01-02",
+              "exit": "2004-12-31",
+              "return_pct": -43.181818,
+              "valuation_halt_days": 0,
+              "same_close_return_pct": -44.029851
+            },
+            {
+              "ticker": "NOVL-201104",
+              "entry": "2004-01-02",
+              "exit": "2004-12-31",
+              "return_pct": -36.440678,
+              "valuation_halt_days": 0,
+              "same_close_return_pct": -35.897436
+            }
+          ],
+          "next_close": {
+            "return_pct": 4.360676,
+            "value": 4838.13
+          },
+          "same_close": {
+            "return_pct": 5.566222,
+            "value": 4596.47
+          }
+        },
+        "silver": {
+          "holdings": [
+            {
+              "ticker": "WMB",
+              "entry": "2004-01-02",
+              "exit": "2004-12-31",
+              "return_pct": 66.554083,
+              "valuation_halt_days": 0,
+              "same_close_return_pct": 66.893297
+            }
+          ],
+          "next_close": {
+            "return_pct": 66.554083,
+            "value": 7042.85
+          },
+          "same_close": {
+            "return_pct": 66.893297,
+            "value": 6586.1
+          }
+        },
+        "monkey": {
+          "holdings": [
+            {
+              "ticker": "TXU-200710",
+              "entry": "2004-01-02",
+              "exit": "2004-12-31",
+              "return_pct": 176.850002,
+              "valuation_halt_days": 0,
+              "same_close_return_pct": 177.667013
+            },
+            {
+              "ticker": "SDS-200508",
+              "entry": "2004-01-02",
+              "exit": "2004-12-31",
+              "return_pct": 2.533478,
+              "valuation_halt_days": 0,
+              "same_close_return_pct": 2.237459
+            },
+            {
+              "ticker": "PH",
+              "entry": "2004-01-02",
+              "exit": "2004-12-31",
+              "return_pct": 28.702026,
+              "valuation_halt_days": 0,
+              "same_close_return_pct": 28.939964
+            },
+            {
+              "ticker": "PBI",
+              "entry": "2004-01-02",
+              "exit": "2004-12-31",
+              "return_pct": 17.618398,
+              "valuation_halt_days": 0,
+              "same_close_return_pct": 17.241981
+            },
+            {
+              "ticker": "GT",
+              "entry": "2004-01-02",
+              "exit": "2004-12-31",
+              "return_pct": 86.51399,
+              "valuation_halt_days": 0,
+              "same_close_return_pct": 86.51399
+            }
+          ],
+          "next_close": {
+            "return_pct": 62.443579,
+            "value": 17446.31
+          },
+          "same_close": {
+            "return_pct": 62.520081,
+            "value": 17334.06
+          }
+        },
+        "spy": {
+          "holdings": [
+            {
+              "ticker": "SPY",
+              "entry": "2004-01-02",
+              "exit": "2004-12-31",
+              "return_pct": 10.75331,
+              "valuation_halt_days": 0,
+              "same_close_return_pct": 10.703552
+            }
+          ],
+          "next_close": {
+            "return_pct": 10.75331,
+            "value": 8741.63
+          },
+          "same_close": {
+            "return_pct": 10.703552,
+            "value": 8863.37
+          }
+        }
+      }
+    },
+    {
+      "year": 2005,
+      "signal": "2004-12-31",
+      "prior_start": "2003-12-31",
+      "entry": "2005-01-03",
+      "end": "2005-12-30",
+      "partial": false,
+      "member_count": 500,
+      "universe_count": 500,
+      "ranked_count": 498,
+      "unranked": [
+        "FSL-200612",
+        "HSP-201509"
+      ],
+      "unavailable_at_signal": [],
+      "deduplicated_share_classes": [],
+      "top_five": [
+        {
+          "ticker": "ADSK",
+          "prior_return_pct": 209.615693
+        },
+        {
+          "ticker": "AAPL",
+          "prior_return_pct": 201.357152
+        },
+        {
+          "ticker": "TXU-200710",
+          "prior_return_pct": 177.667013
+        },
+        {
+          "ticker": "VLO",
+          "prior_return_pct": 97.638332
+        },
+        {
+          "ticker": "MON-201806",
+          "prior_return_pct": 96.093109
+        }
+      ],
+      "monkey": [
+        "ALTR-201512",
+        "CAR",
+        "R",
+        "HOG",
+        "AET-201811"
+      ],
+      "portfolios": {
+        "winner": {
+          "holdings": [
+            {
+              "ticker": "ADSK",
+              "entry": "2005-01-03",
+              "exit": "2005-12-30",
+              "return_pct": 14.753604,
+              "valuation_halt_days": 0,
+              "same_close_return_pct": 13.181221
+            }
+          ],
+          "next_close": {
+            "return_pct": 14.753604,
+            "value": 2165.14
+          },
+          "same_close": {
+            "return_pct": 13.181221,
+            "value": 2099.71
+          }
+        },
+        "champions": {
+          "holdings": [
+            {
+              "ticker": "ADSK",
+              "entry": "2005-01-03",
+              "exit": "2005-12-30",
+              "return_pct": 14.753604,
+              "valuation_halt_days": 0,
+              "same_close_return_pct": 13.181221
+            },
+            {
+              "ticker": "AAPL",
+              "entry": "2005-01-03",
+              "exit": "2005-12-30",
+              "return_pct": 127.176404,
+              "valuation_halt_days": 0,
+              "same_close_return_pct": 123.260884
+            },
+            {
+              "ticker": "TXU-200710",
+              "entry": "2005-01-03",
+              "exit": "2005-12-30",
+              "return_pct": 62.774524,
+              "valuation_halt_days": 0,
+              "same_close_return_pct": 59.87504
+            },
+            {
+              "ticker": "VLO",
+              "entry": "2005-01-03",
+              "exit": "2005-12-30",
+              "return_pct": 140.876805,
+              "valuation_halt_days": 0,
+              "same_close_return_pct": 128.461572
+            },
+            {
+              "ticker": "MON-201806",
+              "entry": "2005-01-03",
+              "exit": "2005-12-30",
+              "return_pct": 43.284357,
+              "valuation_halt_days": 0,
+              "same_close_return_pct": 41.220856
+            }
+          ],
+          "next_close": {
+            "return_pct": 77.773139,
+            "value": 8600.89
+          },
+          "same_close": {
+            "return_pct": 73.199915,
+            "value": 7961.09
+          }
+        },
+        "silver": {
+          "holdings": [
+            {
+              "ticker": "AAPL",
+              "entry": "2005-01-03",
+              "exit": "2005-12-30",
+              "return_pct": 127.176404,
+              "valuation_halt_days": 0,
+              "same_close_return_pct": 123.260884
+            }
+          ],
+          "next_close": {
+            "return_pct": 127.176404,
+            "value": 15999.7
+          },
+          "same_close": {
+            "return_pct": 123.260884,
+            "value": 14704.18
+          }
+        },
+        "monkey": {
+          "holdings": [
+            {
+              "ticker": "ALTR-201512",
+              "entry": "2005-01-03",
+              "exit": "2005-12-30",
+              "return_pct": -7.53493,
+              "valuation_halt_days": 0,
+              "same_close_return_pct": -10.483092
+            },
+            {
+              "ticker": "CAR",
+              "entry": "2005-01-03",
+              "exit": "2005-12-30",
+              "return_pct": -20.477047,
+              "valuation_halt_days": 0,
+              "same_close_return_pct": -21.1233
+            },
+            {
+              "ticker": "R",
+              "entry": "2005-01-03",
+              "exit": "2005-12-30",
+              "return_pct": -10.787601,
+              "valuation_halt_days": 0,
+              "same_close_return_pct": -12.748517
+            },
+            {
+              "ticker": "HOG",
+              "entry": "2005-01-03",
+              "exit": "2005-12-30",
+              "return_pct": -12.99725,
+              "valuation_halt_days": 0,
+              "same_close_return_pct": -14.21457
+            },
+            {
+              "ticker": "AET-201811",
+              "entry": "2005-01-03",
+              "exit": "2005-12-30",
+              "return_pct": 53.679677,
+              "valuation_halt_days": 0,
+              "same_close_return_pct": 51.265151
+            }
+          ],
+          "next_close": {
+            "return_pct": 0.37657,
+            "value": 17512.0
+          },
+          "same_close": {
+            "return_pct": -1.460866,
+            "value": 17080.83
+          }
+        },
+        "spy": {
+          "holdings": [
+            {
+              "ticker": "SPY",
+              "entry": "2005-01-03",
+              "exit": "2005-12-30",
+              "return_pct": 5.323265,
+              "valuation_halt_days": 0,
+              "same_close_return_pct": 4.826581
+            }
+          ],
+          "next_close": {
+            "return_pct": 5.323265,
+            "value": 9206.97
+          },
+          "same_close": {
+            "return_pct": 4.826581,
+            "value": 9291.17
+          }
+        }
+      }
+    },
+    {
+      "year": 2006,
+      "signal": "2005-12-30",
+      "prior_start": "2004-12-31",
+      "entry": "2006-01-03",
+      "end": "2006-12-29",
+      "partial": false,
+      "member_count": 500,
+      "universe_count": 500,
+      "ranked_count": 499,
+      "unranked": [
+        "AMP"
+      ],
+      "unavailable_at_signal": [],
+      "deduplicated_share_classes": [],
+      "top_five": [
+        {
+          "ticker": "VLO",
+          "prior_return_pct": 128.461572
+        },
+        {
+          "ticker": "AAPL",
+          "prior_return_pct": 123.260884
+        },
+        {
+          "ticker": "ESRX-201812",
+          "prior_return_pct": 119.256934
+        },
+        {
+          "ticker": "EOG",
+          "prior_return_pct": 106.255832
+        },
+        {
+          "ticker": "BR-200603",
+          "prior_return_pct": 99.346044
+        }
+      ],
+      "monkey": [
+        "GT",
+        "NCC-200812",
+        "AEP",
+        "WBA",
+        "MKC"
+      ],
+      "portfolios": {
+        "winner": {
+          "holdings": [
+            {
+              "ticker": "VLO",
+              "entry": "2006-01-03",
+              "exit": "2006-12-29",
+              "return_pct": -5.386733,
+              "valuation_halt_days": 0,
+              "same_close_return_pct": -0.326027
+            }
+          ],
+          "next_close": {
+            "return_pct": -5.386733,
+            "value": 2048.51
+          },
+          "same_close": {
+            "return_pct": -0.326027,
+            "value": 2092.87
+          }
+        },
+        "champions": {
+          "holdings": [
+            {
+              "ticker": "VLO",
+              "entry": "2006-01-03",
+              "exit": "2006-12-29",
+              "return_pct": -5.386733,
+              "valuation_halt_days": 0,
+              "same_close_return_pct": -0.326027
+            },
+            {
+              "ticker": "AAPL",
+              "entry": "2006-01-03",
+              "exit": "2006-12-29",
+              "return_pct": 13.498324,
+              "valuation_halt_days": 0,
+              "same_close_return_pct": 18.013626
+            },
+            {
+              "ticker": "ESRX-201812",
+              "entry": "2006-01-03",
+              "exit": "2006-12-29",
+              "return_pct": -17.540021,
+              "valuation_halt_days": 0,
+              "same_close_return_pct": -14.558473
+            },
+            {
+              "ticker": "EOG",
+              "entry": "2006-01-03",
+              "exit": "2006-12-29",
+              "return_pct": -20.672203,
+              "valuation_halt_days": 0,
+              "same_close_return_pct": -14.617473
+            },
+            {
+              "ticker": "BR-200603",
+              "entry": "2006-01-03",
+              "exit": "2006-03-31",
+              "return_pct": 4.894474,
+              "valuation_halt_days": 0,
+              "acquisition_date": "2006-03-31",
+              "source": "https://www.sec.gov/Archives/edgar/data/1163165/000095012906003485/h34644e8vk.htm",
+              "exit_rule": "Last tradable close, cash thereafter (no merger consideration reinvestment).",
+              "same_close_return_pct": 6.744121
+            }
+          ],
+          "next_close": {
+            "return_pct": -5.041232,
+            "value": 8167.3
+          },
+          "same_close": {
+            "return_pct": -0.948845,
+            "value": 7885.55
+          }
+        },
+        "silver": {
+          "holdings": [
+            {
+              "ticker": "AAPL",
+              "entry": "2006-01-03",
+              "exit": "2006-12-29",
+              "return_pct": 13.498324,
+              "valuation_halt_days": 0,
+              "same_close_return_pct": 18.013626
+            }
+          ],
+          "next_close": {
+            "return_pct": 13.498324,
+            "value": 18159.39
+          },
+          "same_close": {
+            "return_pct": 18.013626,
+            "value": 17352.94
+          }
+        },
+        "monkey": {
+          "holdings": [
+            {
+              "ticker": "GT",
+              "entry": "2006-01-03",
+              "exit": "2006-12-29",
+              "return_pct": 17.525191,
+              "valuation_halt_days": 0,
+              "same_close_return_pct": 20.771006
+            },
+            {
+              "ticker": "NCC-200812",
+              "entry": "2006-01-03",
+              "exit": "2006-12-29",
+              "return_pct": 12.197618,
+              "valuation_halt_days": 0,
+              "same_close_return_pct": 13.668185
+            },
+            {
+              "ticker": "AEP",
+              "entry": "2006-01-03",
+              "exit": "2006-12-29",
+              "return_pct": 18.718756,
+              "valuation_halt_days": 0,
+              "same_close_return_pct": 19.582981
+            },
+            {
+              "ticker": "WBA",
+              "entry": "2006-01-03",
+              "exit": "2006-12-29",
+              "return_pct": 1.756647,
+              "valuation_halt_days": 0,
+              "same_close_return_pct": 4.354592
+            },
+            {
+              "ticker": "MKC",
+              "entry": "2006-01-03",
+              "exit": "2006-12-29",
+              "return_pct": 26.112212,
+              "valuation_halt_days": 0,
+              "same_close_return_pct": 27.29502
+            }
+          ],
+          "next_close": {
+            "return_pct": 15.262085,
+            "value": 20184.7
+          },
+          "same_close": {
+            "return_pct": 17.134357,
+            "value": 20007.52
+          }
+        },
+        "spy": {
+          "holdings": [
+            {
+              "ticker": "SPY",
+              "entry": "2006-01-03",
+              "exit": "2006-12-29",
+              "return_pct": 13.844943,
+              "valuation_halt_days": 0,
+              "same_close_return_pct": 15.847351
+            }
+          ],
+          "next_close": {
+            "return_pct": 13.844943,
+            "value": 10481.67
+          },
+          "same_close": {
+            "return_pct": 15.847351,
+            "value": 10763.58
+          }
+        }
+      }
+    },
+    {
+      "year": 2007,
+      "signal": "2006-12-29",
+      "prior_start": "2005-12-30",
+      "entry": "2007-01-03",
+      "end": "2007-12-31",
+      "partial": false,
+      "member_count": 500,
+      "universe_count": 500,
+      "ranked_count": 495,
+      "unranked": [
+        "EQ-200906",
+        "H-200704",
+        "VIAB",
+        "WU",
+        "WYND"
+      ],
+      "unavailable_at_signal": [],
+      "deduplicated_share_classes": [],
+      "top_five": [
+        {
+          "ticker": "ATI",
+          "prior_return_pct": 152.946802
+        },
+        {
+          "ticker": "TEX",
+          "prior_return_pct": 117.441078
+        },
+        {
+          "ticker": "NVDA",
+          "prior_return_pct": 102.461369
+        },
+        {
+          "ticker": "OMX-201311",
+          "prior_return_pct": 98.806192
+        },
+        {
+          "ticker": "BIG",
+          "prior_return_pct": 90.840966
+        }
+      ],
+      "monkey": [
+        "XOM",
+        "TER",
+        "RAI-201707",
+        "BXP",
+        "GENZ-201104"
+      ],
+      "portfolios": {
+        "winner": {
+          "holdings": [
+            {
+              "ticker": "ATI",
+              "entry": "2007-01-03",
+              "exit": "2007-12-31",
+              "return_pct": -1.768816,
+              "valuation_halt_days": 0,
+              "same_close_return_pct": -4.184518
+            }
+          ],
+          "next_close": {
+            "return_pct": -1.768816,
+            "value": 2012.27
+          },
+          "same_close": {
+            "return_pct": -4.184518,
+            "value": 2005.29
+          }
+        },
+        "champions": {
+          "holdings": [
+            {
+              "ticker": "ATI",
+              "entry": "2007-01-03",
+              "exit": "2007-12-31",
+              "return_pct": -1.768816,
+              "valuation_halt_days": 0,
+              "same_close_return_pct": -4.184518
+            },
+            {
+              "ticker": "TEX",
+              "entry": "2007-01-03",
+              "exit": "2007-12-31",
+              "return_pct": 11.022686,
+              "valuation_halt_days": 0,
+              "same_close_return_pct": 1.532979
+            },
+            {
+              "ticker": "NVDA",
+              "entry": "2007-01-03",
+              "exit": "2007-12-31",
+              "return_pct": 41.43577,
+              "valuation_halt_days": 0,
+              "same_close_return_pct": 37.881732
+            },
+            {
+              "ticker": "OMX-201311",
+              "entry": "2007-01-03",
+              "exit": "2007-12-31",
+              "return_pct": -57.755927,
+              "valuation_halt_days": 0,
+              "same_close_return_pct": -57.611284
+            },
+            {
+              "ticker": "BIG",
+              "entry": "2007-01-03",
+              "exit": "2007-12-31",
+              "return_pct": -29.991243,
+              "valuation_halt_days": 0,
+              "same_close_return_pct": -30.235602
+            }
+          ],
+          "next_close": {
+            "return_pct": -7.411506,
+            "value": 7561.98
+          },
+          "same_close": {
+            "return_pct": -10.523339,
+            "value": 7055.73
+          }
+        },
+        "silver": {
+          "holdings": [
+            {
+              "ticker": "TEX",
+              "entry": "2007-01-03",
+              "exit": "2007-12-31",
+              "return_pct": 11.022686,
+              "valuation_halt_days": 0,
+              "same_close_return_pct": 1.532979
+            }
+          ],
+          "next_close": {
+            "return_pct": 11.022686,
+            "value": 20161.04
+          },
+          "same_close": {
+            "return_pct": 1.532979,
+            "value": 17618.96
+          }
+        },
+        "monkey": {
+          "holdings": [
+            {
+              "ticker": "XOM",
+              "entry": "2007-01-03",
+              "exit": "2007-12-31",
+              "return_pct": 28.568679,
+              "valuation_halt_days": 0,
+              "same_close_return_pct": 24.340665
+            },
+            {
+              "ticker": "TER",
+              "entry": "2007-01-03",
+              "exit": "2007-12-31",
+              "return_pct": -30.74347,
+              "valuation_halt_days": 0,
+              "same_close_return_pct": -30.882352
+            },
+            {
+              "ticker": "RAI-201707",
+              "entry": "2007-01-03",
+              "exit": "2007-12-31",
+              "return_pct": 6.091185,
+              "valuation_halt_days": 0,
+              "same_close_return_pct": 5.89673
+            },
+            {
+              "ticker": "BXP",
+              "entry": "2007-01-03",
+              "exit": "2007-12-31",
+              "return_pct": -10.532879,
+              "valuation_halt_days": 0,
+              "same_close_return_pct": -10.364949
+            },
+            {
+              "ticker": "GENZ-201104",
+              "entry": "2007-01-03",
+              "exit": "2007-12-31",
+              "return_pct": 19.774739,
+              "valuation_halt_days": 0,
+              "same_close_return_pct": 20.883404
+            }
+          ],
+          "next_close": {
+            "return_pct": 2.631651,
+            "value": 20715.89
+          },
+          "same_close": {
+            "return_pct": 1.9747,
+            "value": 20402.61
+          }
+        },
+        "spy": {
+          "holdings": [
+            {
+              "ticker": "SPY",
+              "entry": "2007-01-03",
+              "exit": "2007-12-31",
+              "return_pct": 5.321543,
+              "valuation_halt_days": 0,
+              "same_close_return_pct": 5.135621
+            }
+          ],
+          "next_close": {
+            "return_pct": 5.321543,
+            "value": 11039.46
+          },
+          "same_close": {
+            "return_pct": 5.135621,
+            "value": 11316.35
+          }
+        }
+      }
+    },
+    {
+      "year": 2008,
+      "signal": "2007-12-31",
+      "prior_start": "2006-12-29",
+      "entry": "2008-01-02",
+      "end": "2008-12-31",
+      "partial": false,
+      "member_count": 500,
+      "universe_count": 500,
+      "ranked_count": 494,
+      "unranked": [
+        "COV-201501",
+        "DFS",
+        "NYX-201311",
+        "SE-201702",
+        "TDC",
+        "TEL"
+      ],
+      "unavailable_at_signal": [],
+      "deduplicated_share_classes": [],
+      "top_five": [
+        {
+          "ticker": "NOV",
+          "prior_return_pct": 140.143829
+        },
+        {
+          "ticker": "AMZN",
+          "prior_return_pct": 134.769379
+        },
+        {
+          "ticker": "J",
+          "prior_return_pct": 134.510678
+        },
+        {
+          "ticker": "AAPL",
+          "prior_return_pct": 133.474787
+        },
+        {
+          "ticker": "SUNEQ-201712",
+          "prior_return_pct": 126.085846
+        }
+      ],
+      "monkey": [
+        "JCI",
+        "OXY",
+        "CNX",
+        "AMZN",
+        "NOV"
+      ],
+      "portfolios": {
+        "winner": {
+          "holdings": [
+            {
+              "ticker": "NOV",
+              "entry": "2008-01-02",
+              "exit": "2008-12-31",
+              "return_pct": -67.569001,
+              "valuation_halt_days": 0,
+              "same_close_return_pct": -66.730191
+            }
+          ],
+          "next_close": {
+            "return_pct": -67.569001,
+            "value": 652.6
+          },
+          "same_close": {
+            "return_pct": -66.730191,
+            "value": 667.16
+          }
+        },
+        "champions": {
+          "holdings": [
+            {
+              "ticker": "NOV",
+              "entry": "2008-01-02",
+              "exit": "2008-12-31",
+              "return_pct": -67.569001,
+              "valuation_halt_days": 0,
+              "same_close_return_pct": -66.730191
+            },
+            {
+              "ticker": "AMZN",
+              "entry": "2008-01-02",
+              "exit": "2008-12-31",
+              "return_pct": -46.72208,
+              "valuation_halt_days": 0,
+              "same_close_return_pct": -44.645943
+            },
+            {
+              "ticker": "J",
+              "entry": "2008-01-02",
+              "exit": "2008-12-31",
+              "return_pct": -50.217347,
+              "valuation_halt_days": 0,
+              "same_close_return_pct": -49.691453
+            },
+            {
+              "ticker": "AAPL",
+              "entry": "2008-01-02",
+              "exit": "2008-12-31",
+              "return_pct": -56.194828,
+              "valuation_halt_days": 0,
+              "same_close_return_pct": -56.911355
+            },
+            {
+              "ticker": "SUNEQ-201712",
+              "entry": "2008-01-02",
+              "exit": "2008-12-31",
+              "return_pct": -83.715361,
+              "valuation_halt_days": 0,
+              "same_close_return_pct": -83.862583
+            }
+          ],
+          "next_close": {
+            "return_pct": -60.883724,
+            "value": 2957.97
+          },
+          "same_close": {
+            "return_pct": -60.368305,
+            "value": 2796.3
+          }
+        },
+        "silver": {
+          "holdings": [
+            {
+              "ticker": "AMZN",
+              "entry": "2008-01-02",
+              "exit": "2008-12-31",
+              "return_pct": -46.72208,
+              "valuation_halt_days": 0,
+              "same_close_return_pct": -44.645943
+            }
+          ],
+          "next_close": {
+            "return_pct": -46.72208,
+            "value": 10741.38
+          },
+          "same_close": {
+            "return_pct": -44.645943,
+            "value": 9752.81
+          }
+        },
+        "monkey": {
+          "holdings": [
+            {
+              "ticker": "JCI",
+              "entry": "2008-01-02",
+              "exit": "2008-12-31",
+              "return_pct": -43.648792,
+              "valuation_halt_days": 0,
+              "same_close_return_pct": -44.302552
+            },
+            {
+              "ticker": "OXY",
+              "entry": "2008-01-02",
+              "exit": "2008-12-31",
+              "return_pct": -22.087404,
+              "valuation_halt_days": 0,
+              "same_close_return_pct": -20.711107
+            },
+            {
+              "ticker": "CNX",
+              "entry": "2008-01-02",
+              "exit": "2008-12-31",
+              "return_pct": -60.10167,
+              "valuation_halt_days": 0,
+              "same_close_return_pct": -59.750216
+            },
+            {
+              "ticker": "AMZN",
+              "entry": "2008-01-02",
+              "exit": "2008-12-31",
+              "return_pct": -46.72208,
+              "valuation_halt_days": 0,
+              "same_close_return_pct": -44.645943
+            },
+            {
+              "ticker": "NOV",
+              "entry": "2008-01-02",
+              "exit": "2008-12-31",
+              "return_pct": -67.569001,
+              "valuation_halt_days": 0,
+              "same_close_return_pct": -66.730191
+            }
+          ],
+          "next_close": {
+            "return_pct": -48.02579,
+            "value": 10766.92
+          },
+          "same_close": {
+            "return_pct": -47.228002,
+            "value": 10766.87
+          }
+        },
+        "spy": {
+          "holdings": [
+            {
+              "ticker": "SPY",
+              "entry": "2008-01-02",
+              "exit": "2008-12-31",
+              "return_pct": -36.249051,
+              "valuation_halt_days": 0,
+              "same_close_return_pct": -36.807166
+            }
+          ],
+          "next_close": {
+            "return_pct": -36.249051,
+            "value": 7037.76
+          },
+          "same_close": {
+            "return_pct": -36.807166,
+            "value": 7151.12
+          }
+        }
+      }
+    },
+    {
+      "year": 2009,
+      "signal": "2008-12-31",
+      "prior_start": "2007-12-31",
+      "entry": "2009-01-02",
+      "end": "2009-12-31",
+      "partial": false,
+      "member_count": 500,
+      "universe_count": 500,
+      "ranked_count": 496,
+      "unranked": [
+        "KDP",
+        "LIFE-201402",
+        "PM",
+        "SNI-201803"
+      ],
+      "unavailable_at_signal": [],
+      "deduplicated_share_classes": [],
+      "top_five": [
+        {
+          "ticker": "FDO-201507",
+          "prior_return_pct": 38.624893
+        },
+        {
+          "ticker": "UST-200901",
+          "prior_return_pct": 31.963024
+        },
+        {
+          "ticker": "HRB",
+          "prior_return_pct": 25.779622
+        },
+        {
+          "ticker": "AMGN",
+          "prior_return_pct": 24.354009
+        },
+        {
+          "ticker": "WMT",
+          "prior_return_pct": 20.004003
+        }
+      ],
+      "monkey": [
+        "HON",
+        "EXC",
+        "FISV",
+        "KIM",
+        "ADI"
+      ],
+      "portfolios": {
+        "winner": {
+          "holdings": [
+            {
+              "ticker": "FDO-201507",
+              "entry": "2009-01-02",
+              "exit": "2009-12-31",
+              "return_pct": 9.096255,
+              "valuation_halt_days": 0,
+              "same_close_return_pct": 8.761476
+            }
+          ],
+          "next_close": {
+            "return_pct": 9.096255,
+            "value": 711.96
+          },
+          "same_close": {
+            "return_pct": 8.761476,
+            "value": 725.61
+          }
+        },
+        "champions": {
+          "holdings": [
+            {
+              "ticker": "FDO-201507",
+              "entry": "2009-01-02",
+              "exit": "2009-12-31",
+              "return_pct": 9.096255,
+              "valuation_halt_days": 0,
+              "same_close_return_pct": 8.761476
+            },
+            {
+              "ticker": "UST-200901",
+              "entry": "2009-01-02",
+              "exit": "2009-01-05",
+              "return_pct": 0.0,
+              "valuation_halt_days": 0,
+              "acquisition_date": "2009-01-06",
+              "source": "https://www.sec.gov/Archives/edgar/data/764180/000119312509001739/dex991.htm",
+              "exit_rule": "Last tradable close, cash thereafter (no merger consideration reinvestment).",
+              "same_close_return_pct": 0.115307
+            },
+            {
+              "ticker": "HRB",
+              "entry": "2009-01-02",
+              "exit": "2009-12-31",
+              "return_pct": 4.005238,
+              "valuation_halt_days": 0,
+              "same_close_return_pct": 3.043926
+            },
+            {
+              "ticker": "AMGN",
+              "entry": "2009-01-02",
+              "exit": "2009-12-31",
+              "return_pct": -4.102393,
+              "valuation_halt_days": 0,
+              "same_close_return_pct": -2.043291
+            },
+            {
+              "ticker": "WMT",
+              "entry": "2009-01-02",
+              "exit": "2009-12-31",
+              "return_pct": -4.481785,
+              "valuation_halt_days": 0,
+              "same_close_return_pct": -2.573467
+            }
+          ],
+          "next_close": {
+            "return_pct": 0.903463,
+            "value": 2984.69
+          },
+          "same_close": {
+            "return_pct": 1.46079,
+            "value": 2837.15
+          }
+        },
+        "silver": {
+          "holdings": [
+            {
+              "ticker": "UST-200901",
+              "entry": "2009-01-02",
+              "exit": "2009-01-05",
+              "return_pct": 0.0,
+              "valuation_halt_days": 0,
+              "acquisition_date": "2009-01-06",
+              "source": "https://www.sec.gov/Archives/edgar/data/764180/000119312509001739/dex991.htm",
+              "exit_rule": "Last tradable close, cash thereafter (no merger consideration reinvestment).",
+              "same_close_return_pct": 0.115307
+            }
+          ],
+          "next_close": {
+            "return_pct": 0.0,
+            "value": 10741.38
+          },
+          "same_close": {
+            "return_pct": 0.115307,
+            "value": 9764.05
+          }
+        },
+        "monkey": {
+          "holdings": [
+            {
+              "ticker": "HON",
+              "entry": "2009-01-02",
+              "exit": "2009-12-31",
+              "return_pct": 17.174592,
+              "valuation_halt_days": 0,
+              "same_close_return_pct": 23.706111
+            },
+            {
+              "ticker": "EXC",
+              "entry": "2009-01-02",
+              "exit": "2009-12-31",
+              "return_pct": -10.895475,
+              "valuation_halt_days": 0,
+              "same_close_return_pct": -8.395866
+            },
+            {
+              "ticker": "FISV",
+              "entry": "2009-01-02",
+              "exit": "2009-12-31",
+              "return_pct": 26.94423,
+              "valuation_halt_days": 0,
+              "same_close_return_pct": 33.296676
+            },
+            {
+              "ticker": "KIM",
+              "entry": "2009-01-02",
+              "exit": "2009-12-31",
+              "return_pct": -19.520127,
+              "valuation_halt_days": 0,
+              "same_close_return_pct": -19.872336
+            },
+            {
+              "ticker": "ADI",
+              "entry": "2009-01-02",
+              "exit": "2009-12-31",
+              "return_pct": 65.839248,
+              "valuation_halt_days": 0,
+              "same_close_return_pct": 71.506727
+            }
+          ],
+          "next_close": {
+            "return_pct": 15.908494,
+            "value": 12479.78
+          },
+          "same_close": {
+            "return_pct": 20.048262,
+            "value": 12925.44
+          }
+        },
+        "spy": {
+          "holdings": [
+            {
+              "ticker": "SPY",
+              "entry": "2009-01-02",
+              "exit": "2009-12-31",
+              "return_pct": 22.667087,
+              "valuation_halt_days": 0,
+              "same_close_return_pct": 26.364501
+            }
+          ],
+          "next_close": {
+            "return_pct": 22.667087,
+            "value": 8633.02
+          },
+          "same_close": {
+            "return_pct": 26.364501,
+            "value": 9036.48
+          }
+        }
+      }
+    },
+    {
+      "year": 2010,
+      "signal": "2009-12-31",
+      "prior_start": "2008-12-31",
+      "entry": "2010-01-04",
+      "end": "2010-12-31",
+      "partial": false,
+      "member_count": 500,
+      "universe_count": 500,
+      "ranked_count": 498,
+      "unranked": [
+        "CFN-201503",
+        "MJN-201706"
+      ],
+      "unavailable_at_signal": [],
+      "deduplicated_share_classes": [],
+      "top_five": [
+        {
+          "ticker": "XL-201809",
+          "prior_return_pct": 419.831757
+        },
+        {
+          "ticker": "THC",
+          "prior_return_pct": 368.69565
+        },
+        {
+          "ticker": "AMD",
+          "prior_return_pct": 348.148144
+        },
+        {
+          "ticker": "F",
+          "prior_return_pct": 336.68123
+        },
+        {
+          "ticker": "GNW",
+          "prior_return_pct": 301.060095
+        }
+      ],
+      "monkey": [
+        "CAG",
+        "FLR",
+        "SPGI",
+        "FTR",
+        "AMGN"
+      ],
+      "portfolios": {
+        "winner": {
+          "holdings": [
+            {
+              "ticker": "XL-201809",
+              "entry": "2010-01-04",
+              "exit": "2010-12-31",
+              "return_pct": 18.999253,
+              "valuation_halt_days": 0,
+              "same_close_return_pct": 21.531152
+            }
+          ],
+          "next_close": {
+            "return_pct": 18.999253,
+            "value": 847.23
+          },
+          "same_close": {
+            "return_pct": 21.531152,
+            "value": 881.84
+          }
+        },
+        "champions": {
+          "holdings": [
+            {
+              "ticker": "XL-201809",
+              "entry": "2010-01-04",
+              "exit": "2010-12-31",
+              "return_pct": 18.999253,
+              "valuation_halt_days": 0,
+              "same_close_return_pct": 21.531152
+            },
+            {
+              "ticker": "THC",
+              "entry": "2010-01-04",
+              "exit": "2010-12-31",
+              "return_pct": 22.752299,
+              "valuation_halt_days": 0,
+              "same_close_return_pct": 24.118743
+            },
+            {
+              "ticker": "AMD",
+              "entry": "2010-01-04",
+              "exit": "2010-12-31",
+              "return_pct": -15.670098,
+              "valuation_halt_days": 0,
+              "same_close_return_pct": -15.495867
+            },
+            {
+              "ticker": "F",
+              "entry": "2010-01-04",
+              "exit": "2010-12-31",
+              "return_pct": 63.326861,
+              "valuation_halt_days": 0,
+              "same_close_return_pct": 67.900009
+            },
+            {
+              "ticker": "GNW",
+              "entry": "2010-01-04",
+              "exit": "2010-12-31",
+              "return_pct": 9.045644,
+              "valuation_halt_days": 0,
+              "same_close_return_pct": 15.770924
+            }
+          ],
+          "next_close": {
+            "return_pct": 19.690792,
+            "value": 3572.4
+          },
+          "same_close": {
+            "return_pct": 22.764992,
+            "value": 3483.03
+          }
+        },
+        "silver": {
+          "holdings": [
+            {
+              "ticker": "THC",
+              "entry": "2010-01-04",
+              "exit": "2010-12-31",
+              "return_pct": 22.752299,
+              "valuation_halt_days": 0,
+              "same_close_return_pct": 24.118743
+            }
+          ],
+          "next_close": {
+            "return_pct": 22.752299,
+            "value": 13185.3
+          },
+          "same_close": {
+            "return_pct": 24.118743,
+            "value": 12119.02
+          }
+        },
+        "monkey": {
+          "holdings": [
+            {
+              "ticker": "CAG",
+              "entry": "2010-01-04",
+              "exit": "2010-12-31",
+              "return_pct": 1.226351,
+              "valuation_halt_days": 0,
+              "same_close_return_pct": 1.489854
+            },
+            {
+              "ticker": "FLR",
+              "entry": "2010-01-04",
+              "exit": "2010-12-31",
+              "return_pct": 45.517941,
+              "valuation_halt_days": 0,
+              "same_close_return_pct": 48.651867
+            },
+            {
+              "ticker": "SPGI",
+              "entry": "2010-01-04",
+              "exit": "2010-12-31",
+              "return_pct": 11.657274,
+              "valuation_halt_days": 0,
+              "same_close_return_pct": 11.990483
+            },
+            {
+              "ticker": "FTR",
+              "entry": "2010-01-04",
+              "exit": "2010-12-31",
+              "return_pct": 36.402188,
+              "valuation_halt_days": 0,
+              "same_close_return_pct": 39.021949
+            },
+            {
+              "ticker": "AMGN",
+              "entry": "2010-01-04",
+              "exit": "2010-12-31",
+              "return_pct": -4.885654,
+              "valuation_halt_days": 0,
+              "same_close_return_pct": -2.952092
+            }
+          ],
+          "next_close": {
+            "return_pct": 17.98362,
+            "value": 14724.09
+          },
+          "same_close": {
+            "return_pct": 19.640412,
+            "value": 15464.04
+          }
+        },
+        "spy": {
+          "holdings": [
+            {
+              "ticker": "SPY",
+              "entry": "2010-01-04",
+              "exit": "2010-12-31",
+              "return_pct": 13.138279,
+              "valuation_halt_days": 0,
+              "same_close_return_pct": 15.057081
+            }
+          ],
+          "next_close": {
+            "return_pct": 13.138279,
+            "value": 9767.25
+          },
+          "same_close": {
+            "return_pct": 15.057081,
+            "value": 10397.11
+          }
+        }
+      }
+    },
+    {
+      "year": 2011,
+      "signal": "2010-12-31",
+      "prior_start": "2009-12-31",
+      "entry": "2011-01-03",
+      "end": "2011-12-30",
+      "partial": false,
+      "member_count": 500,
+      "universe_count": 500,
+      "ranked_count": 499,
+      "unranked": [
+        "QEP"
+      ],
+      "unavailable_at_signal": [],
+      "deduplicated_share_classes": [],
+      "top_five": [
+        {
+          "ticker": "NFLX",
+          "prior_return_pct": 218.932654
+        },
+        {
+          "ticker": "FFIV",
+          "prior_return_pct": 145.723996
+        },
+        {
+          "ticker": "CMI",
+          "prior_return_pct": 142.700275
+        },
+        {
+          "ticker": "WYNN",
+          "prior_return_pct": 93.28617
+        },
+        {
+          "ticker": "AIG",
+          "prior_return_pct": 92.194796
+        }
+      ],
+      "monkey": [
+        "XOM",
+        "LXK-201611",
+        "SO",
+        "WYND",
+        "WIN"
+      ],
+      "portfolios": {
+        "winner": {
+          "holdings": [
+            {
+              "ticker": "NFLX",
+              "entry": "2011-01-03",
+              "exit": "2011-12-30",
+              "return_pct": -61.16249,
+              "valuation_halt_days": 0,
+              "same_close_return_pct": -60.563465
+            }
+          ],
+          "next_close": {
+            "return_pct": -61.16249,
+            "value": 329.04
+          },
+          "same_close": {
+            "return_pct": -60.563465,
+            "value": 347.77
+          }
+        },
+        "champions": {
+          "holdings": [
+            {
+              "ticker": "NFLX",
+              "entry": "2011-01-03",
+              "exit": "2011-12-30",
+              "return_pct": -61.16249,
+              "valuation_halt_days": 0,
+              "same_close_return_pct": -60.563465
+            },
+            {
+              "ticker": "FFIV",
+              "entry": "2011-01-03",
+              "exit": "2011-12-30",
+              "return_pct": -21.00052,
+              "valuation_halt_days": 0,
+              "same_close_return_pct": -18.469576
+            },
+            {
+              "ticker": "CMI",
+              "entry": "2011-01-03",
+              "exit": "2011-12-30",
+              "return_pct": -20.140865,
+              "valuation_halt_days": 0,
+              "same_close_return_pct": -18.877755
+            },
+            {
+              "ticker": "WYNN",
+              "entry": "2011-01-03",
+              "exit": "2011-12-30",
+              "return_pct": 6.984001,
+              "valuation_halt_days": 0,
+              "same_close_return_pct": 12.289931
+            },
+            {
+              "ticker": "AIG",
+              "entry": "2011-01-03",
+              "exit": "2011-12-30",
+              "return_pct": -51.982106,
+              "valuation_halt_days": 0,
+              "same_close_return_pct": -51.623763
+            }
+          ],
+          "next_close": {
+            "return_pct": -29.460396,
+            "value": 2519.96
+          },
+          "same_close": {
+            "return_pct": -27.448926,
+            "value": 2526.98
+          }
+        },
+        "silver": {
+          "holdings": [
+            {
+              "ticker": "FFIV",
+              "entry": "2011-01-03",
+              "exit": "2011-12-30",
+              "return_pct": -21.00052,
+              "valuation_halt_days": 0,
+              "same_close_return_pct": -18.469576
+            }
+          ],
+          "next_close": {
+            "return_pct": -21.00052,
+            "value": 10416.32
+          },
+          "same_close": {
+            "return_pct": -18.469576,
+            "value": 9880.69
+          }
+        },
+        "monkey": {
+          "holdings": [
+            {
+              "ticker": "XOM",
+              "entry": "2011-01-03",
+              "exit": "2011-12-30",
+              "return_pct": 16.436941,
+              "valuation_halt_days": 0,
+              "same_close_return_pct": 18.714086
+            },
+            {
+              "ticker": "LXK-201611",
+              "entry": "2011-01-03",
+              "exit": "2011-12-30",
+              "return_pct": -5.289664,
+              "valuation_halt_days": 0,
+              "same_close_return_pct": -4.310465
+            },
+            {
+              "ticker": "SO",
+              "entry": "2011-01-03",
+              "exit": "2011-12-30",
+              "return_pct": 26.259197,
+              "valuation_halt_days": 0,
+              "same_close_return_pct": 26.886691
+            },
+            {
+              "ticker": "WYND",
+              "entry": "2011-01-03",
+              "exit": "2011-12-30",
+              "return_pct": 25.69306,
+              "valuation_halt_days": 0,
+              "same_close_return_pct": 28.671767
+            },
+            {
+              "ticker": "WIN",
+              "entry": "2011-01-03",
+              "exit": "2011-12-30",
+              "return_pct": -8.910016,
+              "valuation_halt_days": 0,
+              "same_close_return_pct": -8.713983
+            }
+          ],
+          "next_close": {
+            "return_pct": 10.837904,
+            "value": 16319.87
+          },
+          "same_close": {
+            "return_pct": 12.249619,
+            "value": 17358.33
+          }
+        },
+        "spy": {
+          "holdings": [
+            {
+              "ticker": "SPY",
+              "entry": "2011-01-03",
+              "exit": "2011-12-30",
+              "return_pct": 0.84532,
+              "valuation_halt_days": 0,
+              "same_close_return_pct": 1.887858
+            }
+          ],
+          "next_close": {
+            "return_pct": 0.84532,
+            "value": 9849.81
+          },
+          "same_close": {
+            "return_pct": 1.887858,
+            "value": 10593.39
+          }
+        }
+      }
+    },
+    {
+      "year": 2012,
+      "signal": "2011-12-30",
+      "prior_start": "2010-12-31",
+      "entry": "2012-01-03",
+      "end": "2012-12-31",
+      "partial": false,
+      "member_count": 500,
+      "universe_count": 500,
+      "ranked_count": 496,
+      "unranked": [
+        "MMI-201205",
+        "MPC",
+        "TRIP",
+        "XYL"
+      ],
+      "unavailable_at_signal": [],
+      "deduplicated_share_classes": [],
+      "top_five": [
+        {
+          "ticker": "CTRA",
+          "prior_return_pct": 100.955288
+        },
+        {
+          "ticker": "EP-201205",
+          "prior_return_pct": 93.473531
+        },
+        {
+          "ticker": "ISRG",
+          "prior_return_pct": 79.635307
+        },
+        {
+          "ticker": "MA",
+          "prior_return_pct": 66.717461
+        },
+        {
+          "ticker": "BIIB",
+          "prior_return_pct": 64.131242
+        }
+      ],
+      "monkey": [
+        "DIS",
+        "EIX",
+        "XYL",
+        "BALL",
+        "APH"
+      ],
+      "portfolios": {
+        "winner": {
+          "holdings": [
+            {
+              "ticker": "CTRA",
+              "entry": "2012-01-03",
+              "exit": "2012-12-31",
+              "return_pct": 29.796067,
+              "valuation_halt_days": 0,
+              "same_close_return_pct": 31.335151
+            }
+          ],
+          "next_close": {
+            "return_pct": 29.796067,
+            "value": 427.08
+          },
+          "same_close": {
+            "return_pct": 31.335151,
+            "value": 456.74
+          }
+        },
+        "champions": {
+          "holdings": [
+            {
+              "ticker": "CTRA",
+              "entry": "2012-01-03",
+              "exit": "2012-12-31",
+              "return_pct": 29.796067,
+              "valuation_halt_days": 0,
+              "same_close_return_pct": 31.335151
+            },
+            {
+              "ticker": "EP-201205",
+              "entry": "2012-01-03",
+              "exit": "2012-05-24",
+              "return_pct": 8.529175,
+              "valuation_halt_days": 0,
+              "acquisition_date": "2012-05-25",
+              "source": "https://www.sec.gov/Archives/edgar/data/1506307/000119312512253766/d361051dex991.htm",
+              "exit_rule": "Last tradable close, cash thereafter (no merger consideration reinvestment).",
+              "same_close_return_pct": 8.243249
+            },
+            {
+              "ticker": "ISRG",
+              "entry": "2012-01-03",
+              "exit": "2012-12-31",
+              "return_pct": 3.955821,
+              "valuation_halt_days": 0,
+              "same_close_return_pct": 5.909161
+            },
+            {
+              "ticker": "MA",
+              "entry": "2012-01-03",
+              "exit": "2012-12-31",
+              "return_pct": 33.690084,
+              "valuation_halt_days": 0,
+              "same_close_return_pct": 32.094353
+            },
+            {
+              "ticker": "BIIB",
+              "entry": "2012-01-03",
+              "exit": "2012-12-31",
+              "return_pct": 28.960348,
+              "valuation_halt_days": 0,
+              "same_close_return_pct": 33.003172
+            }
+          ],
+          "next_close": {
+            "return_pct": 20.986299,
+            "value": 3048.8
+          },
+          "same_close": {
+            "return_pct": 22.117017,
+            "value": 3085.87
+          }
+        },
+        "silver": {
+          "holdings": [
+            {
+              "ticker": "EP-201205",
+              "entry": "2012-01-03",
+              "exit": "2012-05-24",
+              "return_pct": 8.529175,
+              "valuation_halt_days": 0,
+              "acquisition_date": "2012-05-25",
+              "source": "https://www.sec.gov/Archives/edgar/data/1506307/000119312512253766/d361051dex991.htm",
+              "exit_rule": "Last tradable close, cash thereafter (no merger consideration reinvestment).",
+              "same_close_return_pct": 8.243249
+            }
+          ],
+          "next_close": {
+            "return_pct": 8.529175,
+            "value": 11304.74
+          },
+          "same_close": {
+            "return_pct": 8.243249,
+            "value": 10695.18
+          }
+        },
+        "monkey": {
+          "holdings": [
+            {
+              "ticker": "DIS",
+              "entry": "2012-01-03",
+              "exit": "2012-12-31",
+              "return_pct": 31.952908,
+              "valuation_halt_days": 0,
+              "same_close_return_pct": 34.803095
+            },
+            {
+              "ticker": "EIX",
+              "entry": "2012-01-03",
+              "exit": "2012-12-31",
+              "return_pct": 12.508599,
+              "valuation_halt_days": 0,
+              "same_close_return_pct": 12.399893
+            },
+            {
+              "ticker": "XYL",
+              "entry": "2012-01-03",
+              "exit": "2012-12-31",
+              "return_pct": 9.544534,
+              "valuation_halt_days": 0,
+              "same_close_return_pct": 7.199279
+            },
+            {
+              "ticker": "BALL",
+              "entry": "2012-01-03",
+              "exit": "2012-12-31",
+              "return_pct": 24.400232,
+              "valuation_halt_days": 0,
+              "same_close_return_pct": 26.525245
+            },
+            {
+              "ticker": "APH",
+              "entry": "2012-01-03",
+              "exit": "2012-12-31",
+              "return_pct": 41.790796,
+              "valuation_halt_days": 0,
+              "same_close_return_pct": 43.57138
+            }
+          ],
+          "next_close": {
+            "return_pct": 24.039414,
+            "value": 20243.08
+          },
+          "same_close": {
+            "return_pct": 24.899778,
+            "value": 21680.52
+          }
+        },
+        "spy": {
+          "holdings": [
+            {
+              "ticker": "SPY",
+              "entry": "2012-01-03",
+              "exit": "2012-12-31",
+              "return_pct": 14.171848,
+              "valuation_halt_days": 0,
+              "same_close_return_pct": 15.99132
+            }
+          ],
+          "next_close": {
+            "return_pct": 14.171848,
+            "value": 11245.71
+          },
+          "same_close": {
+            "return_pct": 15.99132,
+            "value": 12287.42
+          }
+        }
+      }
+    },
+    {
+      "year": 2013,
+      "signal": "2012-12-31",
+      "prior_start": "2011-12-30",
+      "entry": "2013-01-02",
+      "end": "2013-12-31",
+      "partial": false,
+      "member_count": 500,
+      "universe_count": 500,
+      "ranked_count": 497,
+      "unranked": [
+        "ADT-201604",
+        "KRFT-201507",
+        "PSX"
+      ],
+      "unavailable_at_signal": [],
+      "deduplicated_share_classes": [],
+      "top_five": [
+        {
+          "ticker": "PHM",
+          "prior_return_pct": 187.797148
+        },
+        {
+          "ticker": "S-202004",
+          "prior_return_pct": 142.307692
+        },
+        {
+          "ticker": "WHR",
+          "prior_return_pct": 120.215886
+        },
+        {
+          "ticker": "EXPE",
+          "prior_return_pct": 115.625365
+        },
+        {
+          "ticker": "BAC",
+          "prior_return_pct": 109.829089
+        }
+      ],
+      "monkey": [
+        "WMB",
+        "PNR",
+        "CA-201811",
+        "GL",
+        "STX"
+      ],
+      "portfolios": {
+        "winner": {
+          "holdings": [
+            {
+              "ticker": "PHM",
+              "entry": "2013-01-02",
+              "exit": "2013-12-31",
+              "return_pct": 10.470109,
+              "valuation_halt_days": 0,
+              "same_close_return_pct": 13.146701
+            }
+          ],
+          "next_close": {
+            "return_pct": 10.470109,
+            "value": 471.8
+          },
+          "same_close": {
+            "return_pct": 13.146701,
+            "value": 516.79
+          }
+        },
+        "champions": {
+          "holdings": [
+            {
+              "ticker": "PHM",
+              "entry": "2013-01-02",
+              "exit": "2013-12-31",
+              "return_pct": 10.470109,
+              "valuation_halt_days": 0,
+              "same_close_return_pct": 13.146701
+            },
+            {
+              "ticker": "S-202004",
+              "entry": "2013-01-02",
+              "exit": "2013-12-31",
+              "return_pct": 85.66494,
+              "valuation_halt_days": 0,
+              "same_close_return_pct": 89.594356
+            },
+            {
+              "ticker": "WHR",
+              "entry": "2013-01-02",
+              "exit": "2013-12-31",
+              "return_pct": 49.093154,
+              "valuation_halt_days": 0,
+              "same_close_return_pct": 57.035018
+            },
+            {
+              "ticker": "EXPE",
+              "entry": "2013-01-02",
+              "exit": "2013-12-31",
+              "return_pct": 11.225938,
+              "valuation_halt_days": 0,
+              "same_close_return_pct": 14.502616
+            },
+            {
+              "ticker": "BAC",
+              "entry": "2013-01-02",
+              "exit": "2013-12-31",
+              "return_pct": 29.813464,
+              "valuation_halt_days": 0,
+              "same_close_return_pct": 34.50956
+            }
+          ],
+          "next_close": {
+            "return_pct": 37.253521,
+            "value": 4184.59
+          },
+          "same_close": {
+            "return_pct": 41.75765,
+            "value": 4374.45
+          }
+        },
+        "silver": {
+          "holdings": [
+            {
+              "ticker": "S-202004",
+              "entry": "2013-01-02",
+              "exit": "2013-12-31",
+              "return_pct": 85.66494,
+              "valuation_halt_days": 0,
+              "same_close_return_pct": 89.594356
+            }
+          ],
+          "next_close": {
+            "return_pct": 85.66494,
+            "value": 20988.94
+          },
+          "same_close": {
+            "return_pct": 89.594356,
+            "value": 20277.46
+          }
+        },
+        "monkey": {
+          "holdings": [
+            {
+              "ticker": "WMB",
+              "entry": "2013-01-02",
+              "exit": "2013-12-31",
+              "return_pct": 18.138081,
+              "valuation_halt_days": 0,
+              "same_close_return_pct": 22.79287
+            },
+            {
+              "ticker": "PNR",
+              "entry": "2013-01-02",
+              "exit": "2013-12-31",
+              "return_pct": 56.029646,
+              "valuation_halt_days": 0,
+              "same_close_return_pct": 60.664496
+            },
+            {
+              "ticker": "CA-201811",
+              "entry": "2013-01-02",
+              "exit": "2013-12-31",
+              "return_pct": 53.235678,
+              "valuation_halt_days": 0,
+              "same_close_return_pct": 58.534091
+            },
+            {
+              "ticker": "GL",
+              "entry": "2013-01-02",
+              "exit": "2013-12-31",
+              "return_pct": 50.213992,
+              "valuation_halt_days": 0,
+              "same_close_return_pct": 53.208385
+            },
+            {
+              "ticker": "STX",
+              "entry": "2013-01-02",
+              "exit": "2013-12-31",
+              "return_pct": 80.737837,
+              "valuation_halt_days": 0,
+              "same_close_return_pct": 89.828206
+            }
+          ],
+          "next_close": {
+            "return_pct": 51.671047,
+            "value": 30702.89
+          },
+          "same_close": {
+            "return_pct": 57.00561,
+            "value": 34039.63
+          }
+        },
+        "spy": {
+          "holdings": [
+            {
+              "ticker": "SPY",
+              "entry": "2013-01-02",
+              "exit": "2013-12-31",
+              "return_pct": 29.000394,
+              "valuation_halt_days": 0,
+              "same_close_return_pct": 32.306697
+            }
+          ],
+          "next_close": {
+            "return_pct": 29.000394,
+            "value": 14507.01
+          },
+          "same_close": {
+            "return_pct": 32.306697,
+            "value": 16257.08
+          }
+        }
+      }
+    },
+    {
+      "year": 2014,
+      "signal": "2013-12-31",
+      "prior_start": "2012-12-31",
+      "entry": "2014-01-02",
+      "end": "2014-12-31",
+      "partial": false,
+      "member_count": 500,
+      "universe_count": 500,
+      "ranked_count": 496,
+      "unranked": [
+        "ABBV",
+        "ALLE",
+        "NWSA",
+        "ZTS"
+      ],
+      "unavailable_at_signal": [],
+      "deduplicated_share_classes": [],
+      "top_five": [
+        {
+          "ticker": "NFLX",
+          "prior_return_pct": 297.634802
+        },
+        {
+          "ticker": "BBY",
+          "prior_return_pct": 244.204939
+        },
+        {
+          "ticker": "MU",
+          "prior_return_pct": 243.059929
+        },
+        {
+          "ticker": "DAL",
+          "prior_return_pct": 132.593071
+        },
+        {
+          "ticker": "PBI",
+          "prior_return_pct": 132.022926
+        }
+      ],
+      "monkey": [
+        "BBBY-202305",
+        "WBD",
+        "CELG",
+        "OXY",
+        "LRCX"
+      ],
+      "portfolios": {
+        "winner": {
+          "holdings": [
+            {
+              "ticker": "NFLX",
+              "entry": "2014-01-02",
+              "exit": "2014-12-31",
+              "return_pct": -5.845873,
+              "valuation_halt_days": 0,
+              "same_close_return_pct": -7.214047
+            }
+          ],
+          "next_close": {
+            "return_pct": -5.845873,
+            "value": 444.22
+          },
+          "same_close": {
+            "return_pct": -7.214047,
+            "value": 479.51
+          }
+        },
+        "champions": {
+          "holdings": [
+            {
+              "ticker": "NFLX",
+              "entry": "2014-01-02",
+              "exit": "2014-12-31",
+              "return_pct": -5.845873,
+              "valuation_halt_days": 0,
+              "same_close_return_pct": -7.214047
+            },
+            {
+              "ticker": "BBY",
+              "entry": "2014-01-02",
+              "exit": "2014-12-31",
+              "return_pct": -1.469553,
+              "valuation_halt_days": 0,
+              "same_close_return_pct": 0.062262
+            },
+            {
+              "ticker": "MU",
+              "entry": "2014-01-02",
+              "exit": "2014-12-31",
+              "return_pct": 61.634342,
+              "valuation_halt_days": 0,
+              "same_close_return_pct": 60.96551
+            },
+            {
+              "ticker": "DAL",
+              "entry": "2014-01-02",
+              "exit": "2014-12-31",
+              "return_pct": 79.03823,
+              "valuation_halt_days": 0,
+              "same_close_return_pct": 80.537286
+            },
+            {
+              "ticker": "PBI",
+              "entry": "2014-01-02",
+              "exit": "2014-12-31",
+              "return_pct": 7.072846,
+              "valuation_halt_days": 0,
+              "same_close_return_pct": 7.670253
+            }
+          ],
+          "next_close": {
+            "return_pct": 28.085999,
+            "value": 5359.87
+          },
+          "same_close": {
+            "return_pct": 28.404253,
+            "value": 5616.98
+          }
+        },
+        "silver": {
+          "holdings": [
+            {
+              "ticker": "BBY",
+              "entry": "2014-01-02",
+              "exit": "2014-12-31",
+              "return_pct": -1.469553,
+              "valuation_halt_days": 0,
+              "same_close_return_pct": 0.062262
+            }
+          ],
+          "next_close": {
+            "return_pct": -1.469553,
+            "value": 20680.5
+          },
+          "same_close": {
+            "return_pct": 0.062262,
+            "value": 20290.08
+          }
+        },
+        "monkey": {
+          "holdings": [
+            {
+              "ticker": "BBBY-202305",
+              "entry": "2014-01-02",
+              "exit": "2014-12-31",
+              "return_pct": -4.823191,
+              "valuation_halt_days": 0,
+              "same_close_return_pct": -5.143213
+            },
+            {
+              "ticker": "WBD",
+              "entry": "2014-01-02",
+              "exit": "2014-12-31",
+              "return_pct": -23.808065,
+              "valuation_halt_days": 0,
+              "same_close_return_pct": -24.920359
+            },
+            {
+              "ticker": "CELG",
+              "entry": "2014-01-02",
+              "exit": "2014-12-31",
+              "return_pct": 30.115156,
+              "valuation_halt_days": 0,
+              "same_close_return_pct": 32.403769
+            },
+            {
+              "ticker": "OXY",
+              "entry": "2014-01-02",
+              "exit": "2014-12-31",
+              "return_pct": -8.088918,
+              "valuation_halt_days": 0,
+              "same_close_return_pct": -9.297004
+            },
+            {
+              "ticker": "LRCX",
+              "entry": "2014-01-02",
+              "exit": "2014-12-31",
+              "return_pct": 48.161036,
+              "valuation_halt_days": 0,
+              "same_close_return_pct": 46.800507
+            }
+          ],
+          "next_close": {
+            "return_pct": 8.311204,
+            "value": 33254.66
+          },
+          "same_close": {
+            "return_pct": 7.96874,
+            "value": 36752.16
+          }
+        },
+        "spy": {
+          "holdings": [
+            {
+              "ticker": "SPY",
+              "entry": "2014-01-02",
+              "exit": "2014-12-31",
+              "return_pct": 14.560382,
+              "valuation_halt_days": 0,
+              "same_close_return_pct": 13.462476
+            }
+          ],
+          "next_close": {
+            "return_pct": 14.560382,
+            "value": 16619.29
+          },
+          "same_close": {
+            "return_pct": 13.462476,
+            "value": 18445.68
+          }
+        }
+      }
+    },
     {
       "year": 2015,
       "signal": "2014-12-31",
@@ -83,11 +3300,11 @@
           ],
           "next_close": {
             "return_pct": 1.562232,
-            "value": 10156.22
+            "value": 451.16
           },
           "same_close": {
             "return_pct": 2.450179,
-            "value": 10245.02
+            "value": 491.25
           }
         },
         "champions": {
@@ -138,11 +3355,11 @@
           ],
           "next_close": {
             "return_pct": 26.317489,
-            "value": 12631.75
+            "value": 6770.46
           },
           "same_close": {
             "return_pct": 26.341759,
-            "value": 12634.18
+            "value": 7096.6
           }
         },
         "silver": {
@@ -158,11 +3375,11 @@
           ],
           "next_close": {
             "return_pct": 46.618306,
-            "value": 14661.83
+            "value": 30321.4
           },
           "same_close": {
             "return_pct": 46.166117,
-            "value": 14616.61
+            "value": 29657.22
           }
         },
         "monkey": {
@@ -210,11 +3427,11 @@
           ],
           "next_close": {
             "return_pct": -7.83628,
-            "value": 9216.37
+            "value": 30648.74
           },
           "same_close": {
             "return_pct": -7.904098,
-            "value": 9209.59
+            "value": 33847.23
           }
         },
         "spy": {
@@ -230,11 +3447,11 @@
           ],
           "next_close": {
             "return_pct": 1.306318,
-            "value": 10130.63
+            "value": 16836.39
           },
           "same_close": {
             "return_pct": 1.252101,
-            "value": 10125.21
+            "value": 18676.64
           }
         }
       }
@@ -308,11 +3525,11 @@
           ],
           "next_close": {
             "return_pct": 12.586393,
-            "value": 11434.53
+            "value": 507.94
           },
           "same_close": {
             "return_pct": 8.235709,
-            "value": 11088.77
+            "value": 531.71
           }
         },
         "champions": {
@@ -363,11 +3580,11 @@
           ],
           "next_close": {
             "return_pct": 54.049604,
-            "value": 19459.16
+            "value": 10429.86
           },
           "same_close": {
             "return_pct": 49.894077,
-            "value": 18937.88
+            "value": 10637.38
           }
         },
         "silver": {
@@ -383,11 +3600,11 @@
           ],
           "next_close": {
             "return_pct": 17.72084,
-            "value": 17260.03
+            "value": 35694.6
           },
           "same_close": {
             "return_pct": 10.945572,
-            "value": 16216.48
+            "value": 32903.38
           }
         },
         "monkey": {
@@ -435,11 +3652,11 @@
           ],
           "next_close": {
             "return_pct": 13.0363,
-            "value": 10417.85
+            "value": 34644.2
           },
           "same_close": {
             "return_pct": 11.158604,
-            "value": 10237.25
+            "value": 37624.11
           }
         },
         "spy": {
@@ -455,11 +3672,11 @@
           ],
           "next_close": {
             "return_pct": 13.589198,
-            "value": 11507.3
+            "value": 19124.32
           },
           "same_close": {
             "return_pct": 12.001284,
-            "value": 11340.37
+            "value": 20918.08
           }
         }
       }
@@ -528,11 +3745,11 @@
           ],
           "next_close": {
             "return_pct": 90.419111,
-            "value": 21773.52
+            "value": 967.22
           },
           "same_close": {
             "return_pct": 81.981022,
-            "value": 20179.45
+            "value": 967.62
           }
         },
         "champions": {
@@ -583,11 +3800,11 @@
           ],
           "next_close": {
             "return_pct": 26.36543,
-            "value": 24589.65
+            "value": 13179.74
           },
           "same_close": {
             "return_pct": 26.916512,
-            "value": 24035.3
+            "value": 13500.59
           }
         },
         "silver": {
@@ -603,11 +3820,11 @@
           ],
           "next_close": {
             "return_pct": -4.312745,
-            "value": 16515.65
+            "value": 34155.19
           },
           "same_close": {
             "return_pct": -2.07932,
-            "value": 15879.29
+            "value": 32219.21
           }
         },
         "monkey": {
@@ -655,11 +3872,11 @@
           ],
           "next_close": {
             "return_pct": 28.90316,
-            "value": 13428.93
+            "value": 44657.46
           },
           "same_close": {
             "return_pct": 31.601121,
-            "value": 13472.34
+            "value": 49513.75
           }
         },
         "spy": {
@@ -675,11 +3892,11 @@
           ],
           "next_close": {
             "return_pct": 20.776332,
-            "value": 13898.1
+            "value": 23097.65
           },
           "same_close": {
             "return_pct": 21.700272,
-            "value": 13801.26
+            "value": 25457.36
           }
         }
       }
@@ -749,11 +3966,11 @@
           ],
           "next_close": {
             "return_pct": 37.55903,
-            "value": 29951.44
+            "value": 1330.5
           },
           "same_close": {
             "return_pct": 39.587639,
-            "value": 28168.02
+            "value": 1350.67
           }
         },
         "champions": {
@@ -801,11 +4018,11 @@
           ],
           "next_close": {
             "return_pct": 2.274832,
-            "value": 25149.02
+            "value": 13479.55
           },
           "same_close": {
             "return_pct": 3.158156,
-            "value": 24794.37
+            "value": 13926.96
           }
         },
         "silver": {
@@ -821,11 +4038,11 @@
           ],
           "next_close": {
             "return_pct": -6.762534,
-            "value": 15398.77
+            "value": 31845.43
           },
           "same_close": {
             "return_pct": -5.742837,
-            "value": 14967.37
+            "value": 30368.91
           }
         },
         "monkey": {
@@ -873,11 +4090,11 @@
           ],
           "next_close": {
             "return_pct": 2.729759,
-            "value": 13795.51
+            "value": 45876.51
           },
           "same_close": {
             "return_pct": 3.170032,
-            "value": 13899.42
+            "value": 51083.35
           }
         },
         "spy": {
@@ -893,11 +4110,11 @@
           ],
           "next_close": {
             "return_pct": -5.23514,
-            "value": 13170.51
+            "value": 21888.45
           },
           "same_close": {
             "return_pct": -4.556877,
-            "value": 13172.35
+            "value": 24297.3
           }
         }
       }
@@ -963,11 +4180,11 @@
           ],
           "next_close": {
             "return_pct": 143.547535,
-            "value": 72946.01
+            "value": 3240.41
           },
           "same_close": {
             "return_pct": 148.429051,
-            "value": 69977.55
+            "value": 3355.47
           }
         },
         "champions": {
@@ -1015,11 +4232,11 @@
           ],
           "next_close": {
             "return_pct": 23.262474,
-            "value": 30999.31
+            "value": 16615.23
           },
           "same_close": {
             "return_pct": 23.526482,
-            "value": 30627.61
+            "value": 17203.48
           }
         },
         "silver": {
@@ -1035,11 +4252,11 @@
           ],
           "next_close": {
             "return_pct": -44.963866,
-            "value": 8474.89
+            "value": 17526.49
           },
           "same_close": {
             "return_pct": -47.517229,
-            "value": 7855.29
+            "value": 15938.45
           }
         },
         "monkey": {
@@ -1087,11 +4304,11 @@
           ],
           "next_close": {
             "return_pct": 14.496084,
-            "value": 15795.32
+            "value": 52526.8
           },
           "same_close": {
             "return_pct": 15.52045,
-            "value": 16056.67
+            "value": 59011.72
           }
         },
         "spy": {
@@ -1107,11 +4324,11 @@
           ],
           "next_close": {
             "return_pct": 31.085651,
-            "value": 17264.65
+            "value": 28692.62
           },
           "same_close": {
             "return_pct": 31.222021,
-            "value": 17285.02
+            "value": 31883.4
           }
         }
       }
@@ -1181,11 +4398,11 @@
           ],
           "next_close": {
             "return_pct": 86.782081,
-            "value": 136250.07
+            "value": 6052.5
           },
           "same_close": {
             "return_pct": 99.97819,
-            "value": 139939.84
+            "value": 6710.2
           }
         },
         "champions": {
@@ -1233,11 +4450,11 @@
           ],
           "next_close": {
             "return_pct": 59.319346,
-            "value": 49387.9
+            "value": 26471.28
           },
           "same_close": {
             "return_pct": 63.613143,
-            "value": 50110.8
+            "value": 28147.16
           }
         },
         "silver": {
@@ -1253,11 +4470,11 @@
           ],
           "next_close": {
             "return_pct": 60.952231,
-            "value": 13640.52
+            "value": 28209.28
           },
           "same_close": {
             "return_pct": 63.974213,
-            "value": 12880.65
+            "value": 26134.94
           }
         },
         "monkey": {
@@ -1305,11 +4522,11 @@
           ],
           "next_close": {
             "return_pct": 3.584637,
-            "value": 16361.52
+            "value": 54409.7
           },
           "same_close": {
             "return_pct": 3.403314,
-            "value": 16603.13
+            "value": 61020.07
           }
         },
         "spy": {
@@ -1325,11 +4542,11 @@
           ],
           "next_close": {
             "return_pct": 17.276507,
-            "value": 20247.38
+            "value": 33649.71
           },
           "same_close": {
             "return_pct": 18.373267,
-            "value": 20460.85
+            "value": 37741.43
           }
         }
       }
@@ -1399,11 +4616,11 @@
           ],
           "next_close": {
             "return_pct": 44.810012,
-            "value": 197303.74
+            "value": 8764.63
           },
           "same_close": {
             "return_pct": 49.755559,
-            "value": 209567.69
+            "value": 10048.9
           }
         },
         "champions": {
@@ -1451,11 +4668,11 @@
           ],
           "next_close": {
             "return_pct": 61.474644,
-            "value": 79748.93
+            "value": 42744.4
           },
           "same_close": {
             "return_pct": 64.647783,
-            "value": 82506.32
+            "value": 46343.68
           }
         },
         "silver": {
@@ -1471,11 +4688,11 @@
           ],
           "next_close": {
             "return_pct": 27.23152,
-            "value": 17355.05
+            "value": 35891.1
           },
           "same_close": {
             "return_pct": 23.062221,
-            "value": 15851.21
+            "value": 32162.24
           }
         },
         "monkey": {
@@ -1526,11 +4743,11 @@
           ],
           "next_close": {
             "return_pct": 24.345006,
-            "value": 20344.74
+            "value": 67655.74
           },
           "same_close": {
             "return_pct": 22.075623,
-            "value": 20268.37
+            "value": 74490.63
           }
         },
         "spy": {
@@ -1546,11 +4763,11 @@
           ],
           "next_close": {
             "return_pct": 30.521081,
-            "value": 26427.1
+            "value": 43919.96
           },
           "same_close": {
             "return_pct": 28.744169,
-            "value": 26342.15
+            "value": 48589.88
           }
         }
       }
@@ -1618,11 +4835,11 @@
           ],
           "next_close": {
             "return_pct": 46.027621,
-            "value": 288117.96
+            "value": 12798.77
           },
           "same_close": {
             "return_pct": 51.066488,
-            "value": 316586.54
+            "value": 15180.51
           }
         },
         "champions": {
@@ -1670,11 +4887,11 @@
           ],
           "next_close": {
             "return_pct": 3.99656,
-            "value": 82936.14
+            "value": 44452.71
           },
           "same_close": {
             "return_pct": 3.652479,
-            "value": 85519.85
+            "value": 48036.37
           }
         },
         "silver": {
@@ -1690,11 +4907,11 @@
           ],
           "next_close": {
             "return_pct": 62.466481,
-            "value": 28196.13
+            "value": 58311.0
           },
           "same_close": {
             "return_pct": 66.918973,
-            "value": 26458.68
+            "value": 53684.88
           }
         },
         "monkey": {
@@ -1742,11 +4959,11 @@
           ],
           "next_close": {
             "return_pct": -8.35869,
-            "value": 18644.18
+            "value": 62000.61
           },
           "same_close": {
             "return_pct": -7.637317,
-            "value": 18720.41
+            "value": 68801.55
           }
         },
         "spy": {
@@ -1762,11 +4979,11 @@
           ],
           "next_close": {
             "return_pct": -18.642881,
-            "value": 21500.33
+            "value": 35732.01
           },
           "same_close": {
             "return_pct": -18.171827,
-            "value": 21555.3
+            "value": 39760.21
           }
         }
       }
@@ -1833,11 +5050,11 @@
           ],
           "next_close": {
             "return_pct": -1.01933,
-            "value": 285181.08
+            "value": 12668.31
           },
           "same_close": {
             "return_pct": -4.067794,
-            "value": 303708.45
+            "value": 14563.0
           }
         },
         "champions": {
@@ -1885,11 +5102,11 @@
           ],
           "next_close": {
             "return_pct": 8.902054,
-            "value": 90319.16
+            "value": 48409.91
           },
           "same_close": {
             "return_pct": 4.465734,
-            "value": 89338.94
+            "value": 50181.55
           }
         },
         "silver": {
@@ -1905,11 +5122,11 @@
           ],
           "next_close": {
             "return_pct": 8.5005,
-            "value": 30592.94
+            "value": 63267.73
           },
           "same_close": {
             "return_pct": 2.915578,
-            "value": 27230.11
+            "value": 55250.11
           }
         },
         "monkey": {
@@ -1957,11 +5174,11 @@
           ],
           "next_close": {
             "return_pct": 23.701703,
-            "value": 23063.17
+            "value": 76695.81
           },
           "same_close": {
             "return_pct": 23.778289,
-            "value": 23171.8
+            "value": 85161.38
           }
         },
         "spy": {
@@ -1977,11 +5194,11 @@
           ],
           "next_close": {
             "return_pct": 26.722802,
-            "value": 27245.82
+            "value": 45280.61
           },
           "same_close": {
             "return_pct": 26.189314,
-            "value": 27200.48
+            "value": 50173.14
           }
         }
       }
@@ -2049,11 +5266,11 @@
           ],
           "next_close": {
             "return_pct": 178.8737,
-            "value": 795295.04
+            "value": 35328.59
           },
           "same_close": {
             "return_pct": 171.248906,
-            "value": 823805.86
+            "value": 39501.98
           }
         },
         "champions": {
@@ -2101,11 +5318,11 @@
           ],
           "next_close": {
             "return_pct": 66.251955,
-            "value": 150157.37
+            "value": 80482.42
           },
           "same_close": {
             "return_pct": 59.973346,
-            "value": 142918.49
+            "value": 80277.1
           }
         },
         "silver": {
@@ -2121,11 +5338,11 @@
           ],
           "next_close": {
             "return_pct": 69.724014,
-            "value": 51923.57
+            "value": 107380.53
           },
           "same_close": {
             "return_pct": 66.046253,
-            "value": 45214.57
+            "value": 91740.73
           }
         },
         "monkey": {
@@ -2173,11 +5390,11 @@
           ],
           "next_close": {
             "return_pct": 8.031947,
-            "value": 24915.6
+            "value": 82855.98
           },
           "same_close": {
             "return_pct": 9.661504,
-            "value": 25410.55
+            "value": 93389.25
           }
         },
         "spy": {
@@ -2193,11 +5410,11 @@
           ],
           "next_close": {
             "return_pct": 25.588198,
-            "value": 34217.54
+            "value": 56867.1
           },
           "same_close": {
             "return_pct": 24.885362,
-            "value": 33969.42
+            "value": 62658.91
           }
         }
       }
@@ -2266,11 +5483,11 @@
           ],
           "next_close": {
             "return_pct": 136.401109,
-            "value": 1880086.3
+            "value": 83517.19
           },
           "same_close": {
             "return_pct": 135.025792,
-            "value": 1936156.25
+            "value": 92839.84
           }
         },
         "champions": {
@@ -2318,11 +5535,11 @@
           ],
           "next_close": {
             "return_pct": 38.409731,
-            "value": 207832.42
+            "value": 111395.5
           },
           "same_close": {
             "return_pct": 40.462341,
-            "value": 200746.66
+            "value": 112759.1
           }
         },
         "silver": {
@@ -2338,11 +5555,11 @@
           ],
           "next_close": {
             "return_pct": 8.382583,
-            "value": 56276.11
+            "value": 116381.79
           },
           "same_close": {
             "return_pct": 17.650963,
-            "value": 53195.38
+            "value": 107933.85
           }
         },
         "monkey": {
@@ -2393,11 +5610,11 @@
           ],
           "next_close": {
             "return_pct": 18.901192,
-            "value": 29624.94
+            "value": 98516.74
           },
           "same_close": {
             "return_pct": 18.636638,
-            "value": 30146.22
+            "value": 110793.86
           }
         },
         "spy": {
@@ -2413,11 +5630,11 @@
           ],
           "next_close": {
             "return_pct": 18.004978,
-            "value": 40378.39
+            "value": 67106.01
           },
           "same_close": {
             "return_pct": 17.715039,
-            "value": 39987.12
+            "value": 73758.96
           }
         }
       }
@@ -2485,11 +5702,11 @@
           ],
           "next_close": {
             "return_pct": 91.294528,
-            "value": 3596502.21
+            "value": 159763.81
           },
           "same_close": {
             "return_pct": 108.428521,
-            "value": 4035501.84
+            "value": 193504.71
           }
         },
         "champions": {
@@ -2537,11 +5754,11 @@
           ],
           "next_close": {
             "return_pct": 62.353468,
-            "value": 337423.13
+            "value": 180854.46
           },
           "same_close": {
             "return_pct": 73.164909,
-            "value": 347622.77
+            "value": 195259.19
           }
         },
         "silver": {
@@ -2557,11 +5774,11 @@
           ],
           "next_close": {
             "return_pct": 136.82525,
-            "value": 133276.03
+            "value": 275621.47
           },
           "same_close": {
             "return_pct": 161.726718,
-            "value": 139226.52
+            "value": 282491.73
           }
         },
         "monkey": {
@@ -2609,11 +5826,11 @@
           ],
           "next_close": {
             "return_pct": 40.960424,
-            "value": 41759.44
+            "value": 138869.62
           },
           "same_close": {
             "return_pct": 42.381488,
-            "value": 42922.64
+            "value": 157749.95
           }
         },
         "spy": {
@@ -2629,11 +5846,11 @@
           ],
           "next_close": {
             "return_pct": 9.306292,
-            "value": 44136.13
+            "value": 73351.09
           },
           "same_close": {
             "return_pct": 9.506657,
-            "value": 43788.55
+            "value": 80770.97
           }
         }
       }
@@ -2642,62 +5859,62 @@
   "summary": {
     "winner": {
       "next_close": {
-        "value": 3596502.21,
-        "total_return_pct": 35865.022124,
-        "max_drawdown_pct": 64.998452
+        "value": 159763.81,
+        "total_return_pct": 1497.638069,
+        "max_drawdown_pct": 97.467262
       },
       "same_close": {
-        "value": 4035501.84,
-        "total_return_pct": 40255.01839,
-        "max_drawdown_pct": 64.998452
+        "value": 193504.71,
+        "total_return_pct": 1835.047122,
+        "max_drawdown_pct": 97.33954
       }
     },
     "champions": {
       "next_close": {
-        "value": 337423.13,
-        "total_return_pct": 3274.231345,
-        "max_drawdown_pct": 52.885439
+        "value": 180854.46,
+        "total_return_pct": 1708.544634,
+        "max_drawdown_pct": 85.951441
       },
       "same_close": {
-        "value": 347622.77,
-        "total_return_pct": 3376.227654,
-        "max_drawdown_pct": 53.111163
+        "value": 195259.19,
+        "total_return_pct": 1852.591854,
+        "max_drawdown_pct": 86.698128
       }
     },
     "silver": {
       "next_close": {
-        "value": 133276.03,
-        "total_return_pct": 1232.760311,
-        "max_drawdown_pct": 81.500326
+        "value": 275621.47,
+        "total_return_pct": 2656.214742,
+        "max_drawdown_pct": 85.888731
       },
       "same_close": {
-        "value": 139226.52,
-        "total_return_pct": 1292.265237,
-        "max_drawdown_pct": 82.027377
+        "value": 282491.73,
+        "total_return_pct": 2724.917322,
+        "max_drawdown_pct": 86.715484
       }
     },
     "monkey": {
       "next_close": {
-        "value": 41759.44,
-        "total_return_pct": 317.594404,
-        "max_drawdown_pct": 47.29304
+        "value": 138869.62,
+        "total_return_pct": 1288.696181,
+        "max_drawdown_pct": 69.440715
       },
       "same_close": {
-        "value": 42922.64,
-        "total_return_pct": 329.226365,
-        "max_drawdown_pct": 47.27705
+        "value": 157749.95,
+        "total_return_pct": 1477.499523,
+        "max_drawdown_pct": 69.417573
       }
     },
     "spy": {
       "next_close": {
-        "value": 44136.13,
-        "total_return_pct": 341.361259,
-        "max_drawdown_pct": 33.699814
+        "value": 73351.09,
+        "total_return_pct": 633.5109,
+        "max_drawdown_pct": 56.128149
       },
       "same_close": {
-        "value": 43788.55,
-        "total_return_pct": 337.885538,
-        "max_drawdown_pct": 33.699814
+        "value": 80770.97,
+        "total_return_pct": 707.70972,
+        "max_drawdown_pct": 55.201428
       }
     }
   }

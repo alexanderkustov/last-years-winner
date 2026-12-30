@@ -48,7 +48,7 @@ def build(history, payload):
             "modes":modes}
 def main():
     parser=argparse.ArgumentParser()
-    parser.add_argument("--history",type=Path,default=BASE/"data/backtest.json")
+    parser.add_argument("--history",type=Path,default=BASE/"data/backtest-2015.json")
     parser.add_argument("--input",type=Path,help="Optional saved Yahoo chart response")
     parser.add_argument("--out",type=Path,default=BASE/"data/btc-benchmark.json")
     args=parser.parse_args()

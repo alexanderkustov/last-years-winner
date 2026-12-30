@@ -1,0 +1,2704 @@
+{
+  "start_usd": 10000,
+  "start_year": 2015,
+  "end_date": "2026-12-28",
+  "source": {
+    "url": "https://github.com/Johnbrick123/sp500-data/releases/tag/data",
+    "prices_asset_updated_utc": "2026-12-30T03:50:19Z",
+    "digests": {
+      "prices.parquet": "07581a70b780ba844f1ef0f440c594d1252d6ea1ea32333629c603d9a64923c6",
+      "membership_intervals.parquet": "a68fc79922980db6545d2d23e2e2ad8ac90c0a03072efeeb3dcbe1f73349998b",
+      "no_trade_days.csv": "b02752ed51a1fa7b19b0f90771e28cc87a9e546da1e87d8fd559d669da383821",
+      "exit_gaps.csv": "7fd978df63316793d0b9c7497ba13aa48789f71c02b2db919e884fb0f215364a",
+      "recycled_tickers.csv": "58cf35bc54c5c7d93c5ea60039965bc4293cf8fdfb29bedef0b8aac369c16375"
+    }
+  },
+  "seed": "90c8c81ecc3bf6f14e67442ba0ac8900970c28fa",
+  "method": {
+    "universe": "Historical membership [start,end) on prior calendar year's final trading day; known duplicate share classes reduced to alphabetically first label; normalized historical security labels; no current membership filter.",
+    "ranking": "Previous calendar-year adjusted-close total return from final trading day two years earlier to signal close. Full endpoint history and tradable prices required; rank descending, ticker tiebreak.",
+    "monkey": "Five lowest SHA-256 hashes of original commit SHA + ':' + holding year + ':' + historical security label from tradable prior-year-end membership. No redraws.",
+    "next_close": "Signal at prior calendar year-end close; enter first trading day close of new year, exit its last trading day close (2026 ends December 28). Cash between years. Same exposure convention for SPY.",
+    "same_close": "Hypothetical prior-year-end entry at the same close used for ranking; not executable without look-ahead at that close. Included as sensitivity and comparison to prior supplied backtest.",
+    "price": "Source adjusted prices (split/dividend total return); fractional equal initial holdings, no fees/tax/slippage, no intrayear rebalancing; verified acquired securities exit at last tradable close and hold cash. Halts as marked-to-last-close valuations, not new trades. Max drawdown over observed daily portfolio values. Source reconstructed and independently unaudited here. Securities with missing ranking endpoints excluded; no prices invented."
+  },
+  "periods": [
+    {
+      "year": 2015,
+      "signal": "2014-12-31",
+      "prior_start": "2013-12-31",
+      "entry": "2015-01-02",
+      "end": "2015-12-31",
+      "partial": false,
+      "member_count": 502,
+      "universe_count": 501,
+      "ranked_count": 500,
+      "unranked": [
+        "NAVI"
+      ],
+      "unavailable_at_signal": [],
+      "deduplicated_share_classes": [
+        "GOOGL"
+      ],
+      "top_five": [
+        {
+          "ticker": "LUV",
+          "prior_return_pct": 126.300422
+        },
+        {
+          "ticker": "EA",
+          "prior_return_pct": 104.94769
+        },
+        {
+          "ticker": "EW",
+          "prior_return_pct": 93.704375
+        },
+        {
+          "ticker": "AVGO",
+          "prior_return_pct": 93.183091
+        },
+        {
+          "ticker": "AGN-201503",
+          "prior_return_pct": 91.625183
+        }
+      ],
+      "monkey": [
+        "NUE",
+        "ATI",
+        "JNPR",
+        "TRV",
+        "HBAN"
+      ],
+      "portfolios": {
+        "winner": {
+          "holdings": [
+            {
+              "ticker": "LUV",
+              "entry": "2015-01-02",
+              "exit": "2015-12-31",
+              "return_pct": 1.562232,
+              "valuation_halt_days": 0,
+              "same_close_return_pct": 2.450179
+            }
+          ],
+          "next_close": {
+            "return_pct": 1.562232,
+            "value": 10156.22
+          },
+          "same_close": {
+            "return_pct": 2.450179,
+            "value": 10245.02
+          }
+        },
+        "champions": {
+          "holdings": [
+            {
+              "ticker": "LUV",
+              "entry": "2015-01-02",
+              "exit": "2015-12-31",
+              "return_pct": 1.562232,
+              "valuation_halt_days": 0,
+              "same_close_return_pct": 2.450179
+            },
+            {
+              "ticker": "EA",
+              "entry": "2015-01-02",
+              "exit": "2015-12-31",
+              "return_pct": 46.618306,
+              "valuation_halt_days": 0,
+              "same_close_return_pct": 46.166117
+            },
+            {
+              "ticker": "EW",
+              "entry": "2015-01-02",
+              "exit": "2015-12-31",
+              "return_pct": 23.676797,
+              "valuation_halt_days": 0,
+              "same_close_return_pct": 24.006916
+            },
+            {
+              "ticker": "AVGO",
+              "entry": "2015-01-02",
+              "exit": "2015-12-31",
+              "return_pct": 46.768824,
+              "valuation_halt_days": 0,
+              "same_close_return_pct": 46.039281
+            },
+            {
+              "ticker": "AGN-201503",
+              "entry": "2015-01-02",
+              "exit": "2015-03-16",
+              "return_pct": 12.961284,
+              "valuation_halt_days": 0,
+              "acquisition_date": "2015-03-17",
+              "source": "https://www.sec.gov/Archives/edgar/data/1578845/000119312515096189/d894451dex991.htm",
+              "exit_rule": "Last tradable close, cash thereafter (no merger consideration reinvestment).",
+              "same_close_return_pct": 13.046301
+            }
+          ],
+          "next_close": {
+            "return_pct": 26.317489,
+            "value": 12631.75
+          },
+          "same_close": {
+            "return_pct": 26.341759,
+            "value": 12634.18
+          }
+        },
+        "silver": {
+          "holdings": [
+            {
+              "ticker": "EA",
+              "entry": "2015-01-02",
+              "exit": "2015-12-31",
+              "return_pct": 46.618306,
+              "valuation_halt_days": 0,
+              "same_close_return_pct": 46.166117
+            }
+          ],
+          "next_close": {
+            "return_pct": 46.618306,
+            "value": 14661.83
+          },
+          "same_close": {
+            "return_pct": 46.166117,
+            "value": 14616.61
+          }
+        },
+        "monkey": {
+          "holdings": [
+            {
+              "ticker": "NUE",
+              "entry": "2015-01-02",
+              "exit": "2015-12-31",
+              "return_pct": -14.821437,
+              "valuation_halt_days": 0,
+              "same_close_return_pct": -14.890901
+            },
+            {
+              "ticker": "ATI",
+              "entry": "2015-01-02",
+              "exit": "2015-12-31",
+              "return_pct": -66.380114,
+              "valuation_halt_days": 0,
+              "same_close_return_pct": -66.747546
+            },
+            {
+              "ticker": "JNPR",
+              "entry": "2015-01-02",
+              "exit": "2015-12-31",
+              "return_pct": 24.785907,
+              "valuation_halt_days": 0,
+              "same_close_return_pct": 25.512706
+            },
+            {
+              "ticker": "TRV",
+              "entry": "2015-01-02",
+              "exit": "2015-12-31",
+              "return_pct": 9.519016,
+              "valuation_halt_days": 0,
+              "same_close_return_pct": 9.094808
+            },
+            {
+              "ticker": "HBAN",
+              "entry": "2015-01-02",
+              "exit": "2015-12-31",
+              "return_pct": 7.71523,
+              "valuation_halt_days": 0,
+              "same_close_return_pct": 7.510443
+            }
+          ],
+          "next_close": {
+            "return_pct": -7.83628,
+            "value": 9216.37
+          },
+          "same_close": {
+            "return_pct": -7.904098,
+            "value": 9209.59
+          }
+        },
+        "spy": {
+          "holdings": [
+            {
+              "ticker": "SPY",
+              "entry": "2015-01-02",
+              "exit": "2015-12-31",
+              "return_pct": 1.306318,
+              "valuation_halt_days": 0,
+              "same_close_return_pct": 1.252101
+            }
+          ],
+          "next_close": {
+            "return_pct": 1.306318,
+            "value": 10130.63
+          },
+          "same_close": {
+            "return_pct": 1.252101,
+            "value": 10125.21
+          }
+        }
+      }
+    },
+    {
+      "year": 2016,
+      "signal": "2015-12-31",
+      "prior_start": "2014-12-31",
+      "entry": "2016-01-04",
+      "end": "2016-12-30",
+      "partial": false,
+      "member_count": 504,
+      "universe_count": 501,
+      "ranked_count": 493,
+      "unranked": [
+        "BXLT-201606",
+        "CPGX-201606",
+        "CSRA-201804",
+        "HPE",
+        "KHC",
+        "PYPL",
+        "QRVO",
+        "WRK"
+      ],
+      "unavailable_at_signal": [],
+      "deduplicated_share_classes": [
+        "FOXA-201903",
+        "GOOGL",
+        "NWSA"
+      ],
+      "top_five": [
+        {
+          "ticker": "NFLX",
+          "prior_return_pct": 134.378364
+        },
+        {
+          "ticker": "AMZN",
+          "prior_return_pct": 117.783139
+        },
+        {
+          "ticker": "ATVI",
+          "prior_return_pct": 94.074711
+        },
+        {
+          "ticker": "NVDA",
+          "prior_return_pct": 67.104894
+        },
+        {
+          "ticker": "CVC-201606",
+          "prior_return_pct": 57.7242
+        }
+      ],
+      "monkey": [
+        "PXD",
+        "WAT",
+        "MPC",
+        "AFL",
+        "AMGN"
+      ],
+      "portfolios": {
+        "winner": {
+          "holdings": [
+            {
+              "ticker": "NFLX",
+              "entry": "2016-01-04",
+              "exit": "2016-12-30",
+              "return_pct": 12.586393,
+              "valuation_halt_days": 0,
+              "same_close_return_pct": 8.235709
+            }
+          ],
+          "next_close": {
+            "return_pct": 12.586393,
+            "value": 11434.53
+          },
+          "same_close": {
+            "return_pct": 8.235709,
+            "value": 11088.77
+          }
+        },
+        "champions": {
+          "holdings": [
+            {
+              "ticker": "NFLX",
+              "entry": "2016-01-04",
+              "exit": "2016-12-30",
+              "return_pct": 12.586393,
+              "valuation_halt_days": 0,
+              "same_close_return_pct": 8.235709
+            },
+            {
+              "ticker": "AMZN",
+              "entry": "2016-01-04",
+              "exit": "2016-12-30",
+              "return_pct": 17.72084,
+              "valuation_halt_days": 0,
+              "same_close_return_pct": 10.945572
+            },
+            {
+              "ticker": "ATVI",
+              "entry": "2016-01-04",
+              "exit": "2016-12-30",
+              "return_pct": -3.237332,
+              "valuation_halt_days": 0,
+              "same_close_return_pct": -5.961985
+            },
+            {
+              "ticker": "NVDA",
+              "entry": "2016-01-04",
+              "exit": "2016-12-30",
+              "return_pct": 232.899815,
+              "valuation_halt_days": 0,
+              "same_close_return_pct": 226.940746
+            },
+            {
+              "ticker": "CVC-201606",
+              "entry": "2016-01-04",
+              "exit": "2016-06-20",
+              "return_pct": 10.278305,
+              "valuation_halt_days": 0,
+              "acquisition_date": "2016-06-21",
+              "source": "https://altice.net/documents-ir/altice-completes-acquisition-cablevision-systems-corporation",
+              "exit_rule": "Last tradable close, cash thereafter (no merger consideration reinvestment).",
+              "same_close_return_pct": 9.310345
+            }
+          ],
+          "next_close": {
+            "return_pct": 54.049604,
+            "value": 19459.16
+          },
+          "same_close": {
+            "return_pct": 49.894077,
+            "value": 18937.88
+          }
+        },
+        "silver": {
+          "holdings": [
+            {
+              "ticker": "AMZN",
+              "entry": "2016-01-04",
+              "exit": "2016-12-30",
+              "return_pct": 17.72084,
+              "valuation_halt_days": 0,
+              "same_close_return_pct": 10.945572
+            }
+          ],
+          "next_close": {
+            "return_pct": 17.72084,
+            "value": 17260.03
+          },
+          "same_close": {
+            "return_pct": 10.945572,
+            "value": 16216.48
+          }
+        },
+        "monkey": {
+          "holdings": [
+            {
+              "ticker": "PXD",
+              "entry": "2016-01-04",
+              "exit": "2016-12-30",
+              "return_pct": 44.882015,
+              "valuation_halt_days": 0,
+              "same_close_return_pct": 43.691806
+            },
+            {
+              "ticker": "WAT",
+              "entry": "2016-01-04",
+              "exit": "2016-12-30",
+              "return_pct": 3.099343,
+              "valuation_halt_days": 0,
+              "same_close_return_pct": -0.141182
+            },
+            {
+              "ticker": "MPC",
+              "entry": "2016-01-04",
+              "exit": "2016-12-30",
+              "return_pct": 1.854631,
+              "valuation_halt_days": 0,
+              "same_close_return_pct": 0.675761
+            },
+            {
+              "ticker": "AFL",
+              "entry": "2016-01-04",
+              "exit": "2016-12-30",
+              "return_pct": 20.563999,
+              "valuation_halt_days": 0,
+              "same_close_return_pct": 19.114813
+            },
+            {
+              "ticker": "AMGN",
+              "entry": "2016-01-04",
+              "exit": "2016-12-30",
+              "return_pct": -5.218488,
+              "valuation_halt_days": 0,
+              "same_close_return_pct": -7.548179
+            }
+          ],
+          "next_close": {
+            "return_pct": 13.0363,
+            "value": 10417.85
+          },
+          "same_close": {
+            "return_pct": 11.158604,
+            "value": 10237.25
+          }
+        },
+        "spy": {
+          "holdings": [
+            {
+              "ticker": "SPY",
+              "entry": "2016-01-04",
+              "exit": "2016-12-30",
+              "return_pct": 13.589198,
+              "valuation_halt_days": 0,
+              "same_close_return_pct": 12.001284
+            }
+          ],
+          "next_close": {
+            "return_pct": 13.589198,
+            "value": 11507.3
+          },
+          "same_close": {
+            "return_pct": 12.001284,
+            "value": 11340.37
+          }
+        }
+      }
+    },
+    {
+      "year": 2017,
+      "signal": "2016-12-30",
+      "prior_start": "2015-12-31",
+      "entry": "2017-01-03",
+      "end": "2017-12-29",
+      "partial": false,
+      "member_count": 505,
+      "universe_count": 501,
+      "ranked_count": 499,
+      "unranked": [
+        "FTV",
+        "UA"
+      ],
+      "unavailable_at_signal": [],
+      "deduplicated_share_classes": [
+        "FOXA-201903",
+        "GOOGL",
+        "NWSA",
+        "UAA"
+      ],
+      "top_five": [
+        {
+          "ticker": "NVDA",
+          "prior_return_pct": 226.940746
+        },
+        {
+          "ticker": "OKE",
+          "prior_return_pct": 149.365953
+        },
+        {
+          "ticker": "FCX",
+          "prior_return_pct": 94.830127
+        },
+        {
+          "ticker": "NEM",
+          "prior_return_pct": 90.110439
+        },
+        {
+          "ticker": "SE-201702",
+          "prior_return_pct": 80.149478
+        }
+      ],
+      "monkey": [
+        "MS",
+        "SPGI",
+        "XRX",
+        "AMAT",
+        "KHC"
+      ],
+      "portfolios": {
+        "winner": {
+          "holdings": [
+            {
+              "ticker": "NVDA",
+              "entry": "2017-01-03",
+              "exit": "2017-12-29",
+              "return_pct": 90.419111,
+              "valuation_halt_days": 0,
+              "same_close_return_pct": 81.981022
+            }
+          ],
+          "next_close": {
+            "return_pct": 90.419111,
+            "value": 21773.52
+          },
+          "same_close": {
+            "return_pct": 81.981022,
+            "value": 20179.45
+          }
+        },
+        "champions": {
+          "holdings": [
+            {
+              "ticker": "NVDA",
+              "entry": "2017-01-03",
+              "exit": "2017-12-29",
+              "return_pct": 90.419111,
+              "valuation_halt_days": 0,
+              "same_close_return_pct": 81.981022
+            },
+            {
+              "ticker": "OKE",
+              "entry": "2017-01-03",
+              "exit": "2017-12-29",
+              "return_pct": -4.312745,
+              "valuation_halt_days": 0,
+              "same_close_return_pct": -2.07932
+            },
+            {
+              "ticker": "FCX",
+              "entry": "2017-01-03",
+              "exit": "2017-12-29",
+              "return_pct": 37.590707,
+              "valuation_halt_days": 0,
+              "same_close_return_pct": 43.745259
+            },
+            {
+              "ticker": "NEM",
+              "entry": "2017-01-03",
+              "exit": "2017-12-29",
+              "return_pct": 9.105365,
+              "valuation_halt_days": 0,
+              "same_close_return_pct": 10.898706
+            },
+            {
+              "ticker": "SE-201702",
+              "entry": "2017-01-03",
+              "exit": "2017-02-24",
+              "return_pct": -0.975285,
+              "valuation_halt_days": 0,
+              "acquisition_date": "2017-02-27",
+              "source": "https://www.sec.gov/Archives/edgar/data/895728/000119312517071994/d356275d6k.htm",
+              "exit_rule": "Last tradable close, cash thereafter (no merger consideration reinvestment).",
+              "same_close_return_pct": 0.036893
+            }
+          ],
+          "next_close": {
+            "return_pct": 26.36543,
+            "value": 24589.65
+          },
+          "same_close": {
+            "return_pct": 26.916512,
+            "value": 24035.3
+          }
+        },
+        "silver": {
+          "holdings": [
+            {
+              "ticker": "OKE",
+              "entry": "2017-01-03",
+              "exit": "2017-12-29",
+              "return_pct": -4.312745,
+              "valuation_halt_days": 0,
+              "same_close_return_pct": -2.07932
+            }
+          ],
+          "next_close": {
+            "return_pct": -4.312745,
+            "value": 16515.65
+          },
+          "same_close": {
+            "return_pct": -2.07932,
+            "value": 15879.29
+          }
+        },
+        "monkey": {
+          "holdings": [
+            {
+              "ticker": "MS",
+              "entry": "2017-01-03",
+              "exit": "2017-12-29",
+              "return_pct": 24.268071,
+              "valuation_halt_days": 0,
+              "same_close_return_pct": 26.621074
+            },
+            {
+              "ticker": "SPGI",
+              "entry": "2017-01-03",
+              "exit": "2017-12-29",
+              "return_pct": 58.057072,
+              "valuation_halt_days": 0,
+              "same_close_return_pct": 59.306358
+            },
+            {
+              "ticker": "XRX",
+              "entry": "2017-01-03",
+              "exit": "2017-12-29",
+              "return_pct": 9.310947,
+              "valuation_halt_days": 0,
+              "same_close_return_pct": 20.630202
+            },
+            {
+              "ticker": "AMAT",
+              "entry": "2017-01-03",
+              "exit": "2017-12-29",
+              "return_pct": 61.497549,
+              "valuation_halt_days": 0,
+              "same_close_return_pct": 59.84604
+            },
+            {
+              "ticker": "KHC",
+              "entry": "2017-01-03",
+              "exit": "2017-12-29",
+              "return_pct": -8.61784,
+              "valuation_halt_days": 0,
+              "same_close_return_pct": -8.398071
+            }
+          ],
+          "next_close": {
+            "return_pct": 28.90316,
+            "value": 13428.93
+          },
+          "same_close": {
+            "return_pct": 31.601121,
+            "value": 13472.34
+          }
+        },
+        "spy": {
+          "holdings": [
+            {
+              "ticker": "SPY",
+              "entry": "2017-01-03",
+              "exit": "2017-12-29",
+              "return_pct": 20.776332,
+              "valuation_halt_days": 0,
+              "same_close_return_pct": 21.700272
+            }
+          ],
+          "next_close": {
+            "return_pct": 20.776332,
+            "value": 13898.1
+          },
+          "same_close": {
+            "return_pct": 21.700272,
+            "value": 13801.26
+          }
+        }
+      }
+    },
+    {
+      "year": 2018,
+      "signal": "2017-12-29",
+      "prior_start": "2016-12-30",
+      "entry": "2018-01-02",
+      "end": "2018-12-31",
+      "partial": false,
+      "member_count": 505,
+      "universe_count": 500,
+      "ranked_count": 499,
+      "unranked": [
+        "BHF"
+      ],
+      "unavailable_at_signal": [
+        "BCR-201712"
+      ],
+      "deduplicated_share_classes": [
+        "FOXA-201903",
+        "GOOGL",
+        "NWSA",
+        "UAA"
+      ],
+      "top_five": [
+        {
+          "ticker": "NRG",
+          "prior_return_pct": 133.701341
+        },
+        {
+          "ticker": "ALGN",
+          "prior_return_pct": 131.134931
+        },
+        {
+          "ticker": "VRTX",
+          "prior_return_pct": 103.420666
+        },
+        {
+          "ticker": "WYNN",
+          "prior_return_pct": 98.064643
+        },
+        {
+          "ticker": "BA",
+          "prior_return_pct": 94.770906
+        }
+      ],
+      "monkey": [
+        "ZBH",
+        "NRG",
+        "KIM",
+        "AEP",
+        "AXP"
+      ],
+      "portfolios": {
+        "winner": {
+          "holdings": [
+            {
+              "ticker": "NRG",
+              "entry": "2018-01-02",
+              "exit": "2018-12-31",
+              "return_pct": 37.55903,
+              "valuation_halt_days": 0,
+              "same_close_return_pct": 39.587639
+            }
+          ],
+          "next_close": {
+            "return_pct": 37.55903,
+            "value": 29951.44
+          },
+          "same_close": {
+            "return_pct": 39.587639,
+            "value": 28168.02
+          }
+        },
+        "champions": {
+          "holdings": [
+            {
+              "ticker": "NRG",
+              "entry": "2018-01-02",
+              "exit": "2018-12-31",
+              "return_pct": 37.55903,
+              "valuation_halt_days": 0,
+              "same_close_return_pct": 39.587639
+            },
+            {
+              "ticker": "ALGN",
+              "entry": "2018-01-02",
+              "exit": "2018-12-31",
+              "return_pct": -6.762534,
+              "valuation_halt_days": 0,
+              "same_close_return_pct": -5.742837
+            },
+            {
+              "ticker": "VRTX",
+              "entry": "2018-01-02",
+              "exit": "2018-12-31",
+              "return_pct": 8.370939,
+              "valuation_halt_days": 0,
+              "same_close_return_pct": 10.576542
+            },
+            {
+              "ticker": "WYNN",
+              "entry": "2018-01-02",
+              "exit": "2018-12-31",
+              "return_pct": -38.598675,
+              "valuation_halt_days": 0,
+              "same_close_return_pct": -40.161112
+            },
+            {
+              "ticker": "BA",
+              "entry": "2018-01-02",
+              "exit": "2018-12-31",
+              "return_pct": 10.805398,
+              "valuation_halt_days": 0,
+              "same_close_return_pct": 11.530547
+            }
+          ],
+          "next_close": {
+            "return_pct": 2.274832,
+            "value": 25149.02
+          },
+          "same_close": {
+            "return_pct": 3.158156,
+            "value": 24794.37
+          }
+        },
+        "silver": {
+          "holdings": [
+            {
+              "ticker": "ALGN",
+              "entry": "2018-01-02",
+              "exit": "2018-12-31",
+              "return_pct": -6.762534,
+              "valuation_halt_days": 0,
+              "same_close_return_pct": -5.742837
+            }
+          ],
+          "next_close": {
+            "return_pct": -6.762534,
+            "value": 15398.77
+          },
+          "same_close": {
+            "return_pct": -5.742837,
+            "value": 14967.37
+          }
+        },
+        "monkey": {
+          "holdings": [
+            {
+              "ticker": "ZBH",
+              "entry": "2018-01-02",
+              "exit": "2018-12-31",
+              "return_pct": -15.675172,
+              "valuation_halt_days": 0,
+              "same_close_return_pct": -13.306224
+            },
+            {
+              "ticker": "NRG",
+              "entry": "2018-01-02",
+              "exit": "2018-12-31",
+              "return_pct": 37.55903,
+              "valuation_halt_days": 0,
+              "same_close_return_pct": 39.587639
+            },
+            {
+              "ticker": "KIM",
+              "entry": "2018-01-02",
+              "exit": "2018-12-31",
+              "return_pct": -13.047172,
+              "valuation_halt_days": 0,
+              "same_close_return_pct": -13.19089
+            },
+            {
+              "ticker": "AEP",
+              "entry": "2018-01-02",
+              "exit": "2018-12-31",
+              "return_pct": 7.080158,
+              "valuation_halt_days": 0,
+              "same_close_return_pct": 5.391799
+            },
+            {
+              "ticker": "AXP",
+              "entry": "2018-01-02",
+              "exit": "2018-12-31",
+              "return_pct": -2.26805,
+              "valuation_halt_days": 0,
+              "same_close_return_pct": -2.632166
+            }
+          ],
+          "next_close": {
+            "return_pct": 2.729759,
+            "value": 13795.51
+          },
+          "same_close": {
+            "return_pct": 3.170032,
+            "value": 13899.42
+          }
+        },
+        "spy": {
+          "holdings": [
+            {
+              "ticker": "SPY",
+              "entry": "2018-01-02",
+              "exit": "2018-12-31",
+              "return_pct": -5.23514,
+              "valuation_halt_days": 0,
+              "same_close_return_pct": -4.556877
+            }
+          ],
+          "next_close": {
+            "return_pct": -5.23514,
+            "value": 13170.51
+          },
+          "same_close": {
+            "return_pct": -4.556877,
+            "value": 13172.35
+          }
+        }
+      }
+    },
+    {
+      "year": 2019,
+      "signal": "2018-12-31",
+      "prior_start": "2017-12-29",
+      "entry": "2019-01-02",
+      "end": "2019-12-31",
+      "partial": false,
+      "member_count": 505,
+      "universe_count": 501,
+      "ranked_count": 501,
+      "unranked": [],
+      "unavailable_at_signal": [],
+      "deduplicated_share_classes": [
+        "FOXA-201903",
+        "GOOGL",
+        "NWSA",
+        "UAA"
+      ],
+      "top_five": [
+        {
+          "ticker": "AMD",
+          "prior_return_pct": 79.57198
+        },
+        {
+          "ticker": "ABMD",
+          "prior_return_pct": 73.437917
+        },
+        {
+          "ticker": "FTNT",
+          "prior_return_pct": 61.203943
+        },
+        {
+          "ticker": "AAP",
+          "prior_return_pct": 58.220629
+        },
+        {
+          "ticker": "TRIP",
+          "prior_return_pct": 56.52931
+        }
+      ],
+      "monkey": [
+        "FFIV",
+        "SPG",
+        "AGN",
+        "PXD",
+        "EA"
+      ],
+      "portfolios": {
+        "winner": {
+          "holdings": [
+            {
+              "ticker": "AMD",
+              "entry": "2019-01-02",
+              "exit": "2019-12-31",
+              "return_pct": 143.547535,
+              "valuation_halt_days": 0,
+              "same_close_return_pct": 148.429051
+            }
+          ],
+          "next_close": {
+            "return_pct": 143.547535,
+            "value": 72946.01
+          },
+          "same_close": {
+            "return_pct": 148.429051,
+            "value": 69977.55
+          }
+        },
+        "champions": {
+          "holdings": [
+            {
+              "ticker": "AMD",
+              "entry": "2019-01-02",
+              "exit": "2019-12-31",
+              "return_pct": 143.547535,
+              "valuation_halt_days": 0,
+              "same_close_return_pct": 148.429051
+            },
+            {
+              "ticker": "ABMD",
+              "entry": "2019-01-02",
+              "exit": "2019-12-31",
+              "return_pct": -44.963866,
+              "valuation_halt_days": 0,
+              "same_close_return_pct": -47.517229
+            },
+            {
+              "ticker": "FTNT",
+              "entry": "2019-01-02",
+              "exit": "2019-12-31",
+              "return_pct": 53.214692,
+              "valuation_halt_days": 0,
+              "same_close_return_pct": 51.583122
+            },
+            {
+              "ticker": "AAP",
+              "entry": "2019-01-02",
+              "exit": "2019-12-31",
+              "return_pct": 1.572936,
+              "valuation_halt_days": 0,
+              "same_close_return_pct": 1.869664
+            },
+            {
+              "ticker": "TRIP",
+              "entry": "2019-01-02",
+              "exit": "2019-12-31",
+              "return_pct": -37.058925,
+              "valuation_halt_days": 0,
+              "same_close_return_pct": -36.732198
+            }
+          ],
+          "next_close": {
+            "return_pct": 23.262474,
+            "value": 30999.31
+          },
+          "same_close": {
+            "return_pct": 23.526482,
+            "value": 30627.61
+          }
+        },
+        "silver": {
+          "holdings": [
+            {
+              "ticker": "ABMD",
+              "entry": "2019-01-02",
+              "exit": "2019-12-31",
+              "return_pct": -44.963866,
+              "valuation_halt_days": 0,
+              "same_close_return_pct": -47.517229
+            }
+          ],
+          "next_close": {
+            "return_pct": -44.963866,
+            "value": 8474.89
+          },
+          "same_close": {
+            "return_pct": -47.517229,
+            "value": 7855.29
+          }
+        },
+        "monkey": {
+          "holdings": [
+            {
+              "ticker": "FFIV",
+              "entry": "2019-01-02",
+              "exit": "2019-12-31",
+              "return_pct": -13.357737,
+              "valuation_halt_days": 0,
+              "same_close_return_pct": -13.81226
+            },
+            {
+              "ticker": "SPG",
+              "entry": "2019-01-02",
+              "exit": "2019-12-31",
+              "return_pct": -5.061512,
+              "valuation_halt_days": 0,
+              "same_close_return_pct": -6.745646
+            },
+            {
+              "ticker": "AGN",
+              "entry": "2019-01-02",
+              "exit": "2019-12-31",
+              "return_pct": 43.46076,
+              "valuation_halt_days": 0,
+              "same_close_return_pct": 45.843544
+            },
+            {
+              "ticker": "PXD",
+              "entry": "2019-01-02",
+              "exit": "2019-12-31",
+              "return_pct": 13.670091,
+              "valuation_halt_days": 0,
+              "same_close_return_pct": 16.072789
+            },
+            {
+              "ticker": "EA",
+              "entry": "2019-01-02",
+              "exit": "2019-12-31",
+              "return_pct": 33.768819,
+              "valuation_halt_days": 0,
+              "same_close_return_pct": 36.243822
+            }
+          ],
+          "next_close": {
+            "return_pct": 14.496084,
+            "value": 15795.32
+          },
+          "same_close": {
+            "return_pct": 15.52045,
+            "value": 16056.67
+          }
+        },
+        "spy": {
+          "holdings": [
+            {
+              "ticker": "SPY",
+              "entry": "2019-01-02",
+              "exit": "2019-12-31",
+              "return_pct": 31.085651,
+              "valuation_halt_days": 0,
+              "same_close_return_pct": 31.222021
+            }
+          ],
+          "next_close": {
+            "return_pct": 31.085651,
+            "value": 17264.65
+          },
+          "same_close": {
+            "return_pct": 31.222021,
+            "value": 17285.02
+          }
+        }
+      }
+    },
+    {
+      "year": 2020,
+      "signal": "2019-12-31",
+      "prior_start": "2018-12-31",
+      "entry": "2020-01-02",
+      "end": "2020-12-31",
+      "partial": false,
+      "member_count": 505,
+      "universe_count": 501,
+      "ranked_count": 498,
+      "unranked": [
+        "CTVA",
+        "DOW",
+        "FOX"
+      ],
+      "unavailable_at_signal": [],
+      "deduplicated_share_classes": [
+        "FOXA",
+        "GOOGL",
+        "NWSA",
+        "UAA"
+      ],
+      "top_five": [
+        {
+          "ticker": "AMD",
+          "prior_return_pct": 148.429051
+        },
+        {
+          "ticker": "LRCX",
+          "prior_return_pct": 119.314845
+        },
+        {
+          "ticker": "KLAC",
+          "prior_return_pct": 103.985832
+        },
+        {
+          "ticker": "TGT",
+          "prior_return_pct": 100.152614
+        },
+        {
+          "ticker": "CMG",
+          "prior_return_pct": 93.869707
+        }
+      ],
+      "monkey": [
+        "ALLE",
+        "HUM",
+        "KIM",
+        "NSC",
+        "TXT"
+      ],
+      "portfolios": {
+        "winner": {
+          "holdings": [
+            {
+              "ticker": "AMD",
+              "entry": "2020-01-02",
+              "exit": "2020-12-31",
+              "return_pct": 86.782081,
+              "valuation_halt_days": 0,
+              "same_close_return_pct": 99.97819
+            }
+          ],
+          "next_close": {
+            "return_pct": 86.782081,
+            "value": 136250.07
+          },
+          "same_close": {
+            "return_pct": 99.97819,
+            "value": 139939.84
+          }
+        },
+        "champions": {
+          "holdings": [
+            {
+              "ticker": "AMD",
+              "entry": "2020-01-02",
+              "exit": "2020-12-31",
+              "return_pct": 86.782081,
+              "valuation_halt_days": 0,
+              "same_close_return_pct": 99.97819
+            },
+            {
+              "ticker": "LRCX",
+              "entry": "2020-01-02",
+              "exit": "2020-12-31",
+              "return_pct": 60.952231,
+              "valuation_halt_days": 0,
+              "same_close_return_pct": 63.974213
+            },
+            {
+              "ticker": "KLAC",
+              "entry": "2020-01-02",
+              "exit": "2020-12-31",
+              "return_pct": 44.416226,
+              "valuation_halt_days": 0,
+              "same_close_return_pct": 47.982664
+            },
+            {
+              "ticker": "TGT",
+              "entry": "2020-01-02",
+              "exit": "2020-12-31",
+              "return_pct": 42.860757,
+              "valuation_halt_days": 0,
+              "same_close_return_pct": 40.476208
+            },
+            {
+              "ticker": "CMG",
+              "entry": "2020-01-02",
+              "exit": "2020-12-31",
+              "return_pct": 61.585434,
+              "valuation_halt_days": 0,
+              "same_close_return_pct": 65.654443
+            }
+          ],
+          "next_close": {
+            "return_pct": 59.319346,
+            "value": 49387.9
+          },
+          "same_close": {
+            "return_pct": 63.613143,
+            "value": 50110.8
+          }
+        },
+        "silver": {
+          "holdings": [
+            {
+              "ticker": "LRCX",
+              "entry": "2020-01-02",
+              "exit": "2020-12-31",
+              "return_pct": 60.952231,
+              "valuation_halt_days": 0,
+              "same_close_return_pct": 63.974213
+            }
+          ],
+          "next_close": {
+            "return_pct": 60.952231,
+            "value": 13640.52
+          },
+          "same_close": {
+            "return_pct": 63.974213,
+            "value": 12880.65
+          }
+        },
+        "monkey": {
+          "holdings": [
+            {
+              "ticker": "ALLE",
+              "entry": "2020-01-02",
+              "exit": "2020-12-31",
+              "return_pct": -6.026699,
+              "valuation_halt_days": 0,
+              "same_close_return_pct": -5.385322
+            },
+            {
+              "ticker": "HUM",
+              "entry": "2020-01-02",
+              "exit": "2020-12-31",
+              "return_pct": 13.711832,
+              "valuation_halt_days": 0,
+              "same_close_return_pct": 12.694221
+            },
+            {
+              "ticker": "KIM",
+              "entry": "2020-01-02",
+              "exit": "2020-12-31",
+              "return_pct": -19.318339,
+              "valuation_halt_days": 0,
+              "same_close_return_pct": -23.642653
+            },
+            {
+              "ticker": "NSC",
+              "entry": "2020-01-02",
+              "exit": "2020-12-31",
+              "return_pct": 23.038251,
+              "valuation_halt_days": 0,
+              "same_close_return_pct": 24.730477
+            },
+            {
+              "ticker": "TXT",
+              "entry": "2020-01-02",
+              "exit": "2020-12-31",
+              "return_pct": 6.518143,
+              "valuation_halt_days": 0,
+              "same_close_return_pct": 8.619849
+            }
+          ],
+          "next_close": {
+            "return_pct": 3.584637,
+            "value": 16361.52
+          },
+          "same_close": {
+            "return_pct": 3.403314,
+            "value": 16603.13
+          }
+        },
+        "spy": {
+          "holdings": [
+            {
+              "ticker": "SPY",
+              "entry": "2020-01-02",
+              "exit": "2020-12-31",
+              "return_pct": 17.276507,
+              "valuation_halt_days": 0,
+              "same_close_return_pct": 18.373267
+            }
+          ],
+          "next_close": {
+            "return_pct": 17.276507,
+            "value": 20247.38
+          },
+          "same_close": {
+            "return_pct": 18.373267,
+            "value": 20460.85
+          }
+        }
+      }
+    },
+    {
+      "year": 2021,
+      "signal": "2020-12-31",
+      "prior_start": "2019-12-31",
+      "entry": "2021-01-04",
+      "end": "2021-12-31",
+      "partial": false,
+      "member_count": 505,
+      "universe_count": 501,
+      "ranked_count": 498,
+      "unranked": [
+        "CARR",
+        "OTIS",
+        "VNT"
+      ],
+      "unavailable_at_signal": [],
+      "deduplicated_share_classes": [
+        "FOXA",
+        "GOOGL",
+        "NWSA",
+        "UAA"
+      ],
+      "top_five": [
+        {
+          "ticker": "TSLA",
+          "prior_return_pct": 743.436995
+        },
+        {
+          "ticker": "ETSY",
+          "prior_return_pct": 301.602724
+        },
+        {
+          "ticker": "NVDA",
+          "prior_return_pct": 122.302008
+        },
+        {
+          "ticker": "PYPL",
+          "prior_return_pct": 116.511048
+        },
+        {
+          "ticker": "BBWI",
+          "prior_return_pct": 107.871889
+        }
+      ],
+      "monkey": [
+        "WU",
+        "MXIM",
+        "IBM",
+        "AON",
+        "SEE"
+      ],
+      "portfolios": {
+        "winner": {
+          "holdings": [
+            {
+              "ticker": "TSLA",
+              "entry": "2021-01-04",
+              "exit": "2021-12-31",
+              "return_pct": 44.810012,
+              "valuation_halt_days": 0,
+              "same_close_return_pct": 49.755559
+            }
+          ],
+          "next_close": {
+            "return_pct": 44.810012,
+            "value": 197303.74
+          },
+          "same_close": {
+            "return_pct": 49.755559,
+            "value": 209567.69
+          }
+        },
+        "champions": {
+          "holdings": [
+            {
+              "ticker": "TSLA",
+              "entry": "2021-01-04",
+              "exit": "2021-12-31",
+              "return_pct": 44.810012,
+              "valuation_halt_days": 0,
+              "same_close_return_pct": 49.755559
+            },
+            {
+              "ticker": "ETSY",
+              "entry": "2021-01-04",
+              "exit": "2021-12-31",
+              "return_pct": 27.23152,
+              "valuation_halt_days": 0,
+              "same_close_return_pct": 23.062221
+            },
+            {
+              "ticker": "NVDA",
+              "entry": "2021-01-04",
+              "exit": "2021-12-31",
+              "return_pct": 124.472334,
+              "valuation_halt_days": 0,
+              "same_close_return_pct": 125.478193
+            },
+            {
+              "ticker": "PYPL",
+              "entry": "2021-01-04",
+              "exit": "2021-12-31",
+              "return_pct": -18.687477,
+              "valuation_halt_days": 0,
+              "same_close_return_pct": -19.479076
+            },
+            {
+              "ticker": "BBWI",
+              "entry": "2021-01-04",
+              "exit": "2021-12-31",
+              "return_pct": 129.546832,
+              "valuation_halt_days": 0,
+              "same_close_return_pct": 144.422019
+            }
+          ],
+          "next_close": {
+            "return_pct": 61.474644,
+            "value": 79748.93
+          },
+          "same_close": {
+            "return_pct": 64.647783,
+            "value": 82506.32
+          }
+        },
+        "silver": {
+          "holdings": [
+            {
+              "ticker": "ETSY",
+              "entry": "2021-01-04",
+              "exit": "2021-12-31",
+              "return_pct": 27.23152,
+              "valuation_halt_days": 0,
+              "same_close_return_pct": 23.062221
+            }
+          ],
+          "next_close": {
+            "return_pct": 27.23152,
+            "value": 17355.05
+          },
+          "same_close": {
+            "return_pct": 23.062221,
+            "value": 15851.21
+          }
+        },
+        "monkey": {
+          "holdings": [
+            {
+              "ticker": "WU",
+              "entry": "2021-01-04",
+              "exit": "2021-12-31",
+              "return_pct": -14.4885,
+              "valuation_halt_days": 0,
+              "same_close_return_pct": -15.151078
+            },
+            {
+              "ticker": "MXIM",
+              "entry": "2021-01-04",
+              "exit": "2021-08-25",
+              "return_pct": 17.874286,
+              "valuation_halt_days": 0,
+              "acquisition_date": "2021-08-26",
+              "source": "https://investor.analog.com/news-releases/news-release-details/analog-devices-completes-acquisition-maxim-integrated",
+              "exit_rule": "Last tradable close, cash thereafter (no merger consideration reinvestment).",
+              "same_close_return_pct": 16.345178
+            },
+            {
+              "ticker": "IBM",
+              "entry": "2021-01-04",
+              "exit": "2021-12-31",
+              "return_pct": 18.2616,
+              "valuation_halt_days": 0,
+              "same_close_return_pct": 16.439012
+            },
+            {
+              "ticker": "AON",
+              "entry": "2021-01-04",
+              "exit": "2021-12-31",
+              "return_pct": 48.093819,
+              "valuation_halt_days": 0,
+              "same_close_return_pct": 43.383304
+            },
+            {
+              "ticker": "SEE",
+              "entry": "2021-01-04",
+              "exit": "2021-12-31",
+              "return_pct": 51.983826,
+              "valuation_halt_days": 0,
+              "same_close_return_pct": 49.361699
+            }
+          ],
+          "next_close": {
+            "return_pct": 24.345006,
+            "value": 20344.74
+          },
+          "same_close": {
+            "return_pct": 22.075623,
+            "value": 20268.37
+          }
+        },
+        "spy": {
+          "holdings": [
+            {
+              "ticker": "SPY",
+              "entry": "2021-01-04",
+              "exit": "2021-12-31",
+              "return_pct": 30.521081,
+              "valuation_halt_days": 0,
+              "same_close_return_pct": 28.744169
+            }
+          ],
+          "next_close": {
+            "return_pct": 30.521081,
+            "value": 26427.1
+          },
+          "same_close": {
+            "return_pct": 28.744169,
+            "value": 26342.15
+          }
+        }
+      }
+    },
+    {
+      "year": 2022,
+      "signal": "2021-12-31",
+      "prior_start": "2020-12-31",
+      "entry": "2022-01-03",
+      "end": "2022-12-30",
+      "partial": false,
+      "member_count": 505,
+      "universe_count": 501,
+      "ranked_count": 500,
+      "unranked": [
+        "OGN"
+      ],
+      "unavailable_at_signal": [],
+      "deduplicated_share_classes": [
+        "FOXA",
+        "GOOGL",
+        "NWSA",
+        "UAA"
+      ],
+      "top_five": [
+        {
+          "ticker": "DVN",
+          "prior_return_pct": 196.085831
+        },
+        {
+          "ticker": "MRO",
+          "prior_return_pct": 149.7495
+        },
+        {
+          "ticker": "BBWI",
+          "prior_return_pct": 144.422019
+        },
+        {
+          "ticker": "MRNA",
+          "prior_return_pct": 143.112848
+        },
+        {
+          "ticker": "FTNT",
+          "prior_return_pct": 141.971315
+        }
+      ],
+      "monkey": [
+        "ATVI",
+        "BXP",
+        "JKHY",
+        "NSC",
+        "YUM"
+      ],
+      "portfolios": {
+        "winner": {
+          "holdings": [
+            {
+              "ticker": "DVN",
+              "entry": "2022-01-03",
+              "exit": "2022-12-30",
+              "return_pct": 46.027621,
+              "valuation_halt_days": 0,
+              "same_close_return_pct": 51.066488
+            }
+          ],
+          "next_close": {
+            "return_pct": 46.027621,
+            "value": 288117.96
+          },
+          "same_close": {
+            "return_pct": 51.066488,
+            "value": 316586.54
+          }
+        },
+        "champions": {
+          "holdings": [
+            {
+              "ticker": "DVN",
+              "entry": "2022-01-03",
+              "exit": "2022-12-30",
+              "return_pct": 46.027621,
+              "valuation_halt_days": 0,
+              "same_close_return_pct": 51.066488
+            },
+            {
+              "ticker": "MRO",
+              "entry": "2022-01-03",
+              "exit": "2022-12-30",
+              "return_pct": 62.466481,
+              "valuation_halt_days": 0,
+              "same_close_return_pct": 66.918973
+            },
+            {
+              "ticker": "BBWI",
+              "entry": "2022-01-03",
+              "exit": "2022-12-30",
+              "return_pct": -38.311045,
+              "valuation_halt_days": 0,
+              "same_close_return_pct": -38.461311
+            },
+            {
+              "ticker": "MRNA",
+              "entry": "2022-01-03",
+              "exit": "2022-12-30",
+              "return_pct": -23.58222,
+              "valuation_halt_days": 0,
+              "same_close_return_pct": -29.277897
+            },
+            {
+              "ticker": "FTNT",
+              "entry": "2022-01-03",
+              "exit": "2022-12-30",
+              "return_pct": -26.618037,
+              "valuation_halt_days": 0,
+              "same_close_return_pct": -31.98386
+            }
+          ],
+          "next_close": {
+            "return_pct": 3.99656,
+            "value": 82936.14
+          },
+          "same_close": {
+            "return_pct": 3.652479,
+            "value": 85519.85
+          }
+        },
+        "silver": {
+          "holdings": [
+            {
+              "ticker": "MRO",
+              "entry": "2022-01-03",
+              "exit": "2022-12-30",
+              "return_pct": 62.466481,
+              "valuation_halt_days": 0,
+              "same_close_return_pct": 66.918973
+            }
+          ],
+          "next_close": {
+            "return_pct": 62.466481,
+            "value": 28196.13
+          },
+          "same_close": {
+            "return_pct": 66.918973,
+            "value": 26458.68
+          }
+        },
+        "monkey": {
+          "holdings": [
+            {
+              "ticker": "ATVI",
+              "entry": "2022-01-03",
+              "exit": "2022-12-30",
+              "return_pct": 14.216625,
+              "valuation_halt_days": 0,
+              "same_close_return_pct": 15.744549
+            },
+            {
+              "ticker": "BXP",
+              "entry": "2022-01-03",
+              "exit": "2022-12-30",
+              "return_pct": -41.018522,
+              "valuation_halt_days": 0,
+              "same_close_return_pct": -38.581016
+            },
+            {
+              "ticker": "JKHY",
+              "entry": "2022-01-03",
+              "exit": "2022-12-30",
+              "return_pct": 3.432347,
+              "valuation_halt_days": 0,
+              "same_close_return_pct": 6.225804
+            },
+            {
+              "ticker": "NSC",
+              "entry": "2022-01-03",
+              "exit": "2022-12-30",
+              "return_pct": -14.036092,
+              "valuation_halt_days": 0,
+              "same_close_return_pct": -15.583791
+            },
+            {
+              "ticker": "YUM",
+              "entry": "2022-01-03",
+              "exit": "2022-12-30",
+              "return_pct": -4.387806,
+              "valuation_halt_days": 0,
+              "same_close_return_pct": -5.992131
+            }
+          ],
+          "next_close": {
+            "return_pct": -8.35869,
+            "value": 18644.18
+          },
+          "same_close": {
+            "return_pct": -7.637317,
+            "value": 18720.41
+          }
+        },
+        "spy": {
+          "holdings": [
+            {
+              "ticker": "SPY",
+              "entry": "2022-01-03",
+              "exit": "2022-12-30",
+              "return_pct": -18.642881,
+              "valuation_halt_days": 0,
+              "same_close_return_pct": -18.171827
+            }
+          ],
+          "next_close": {
+            "return_pct": -18.642881,
+            "value": 21500.33
+          },
+          "same_close": {
+            "return_pct": -18.171827,
+            "value": 21555.3
+          }
+        }
+      }
+    },
+    {
+      "year": 2023,
+      "signal": "2022-12-30",
+      "prior_start": "2021-12-31",
+      "entry": "2023-01-03",
+      "end": "2023-12-29",
+      "partial": false,
+      "member_count": 503,
+      "universe_count": 500,
+      "ranked_count": 499,
+      "unranked": [
+        "CEG"
+      ],
+      "unavailable_at_signal": [],
+      "deduplicated_share_classes": [
+        "FOXA",
+        "GOOGL",
+        "NWSA"
+      ],
+      "top_five": [
+        {
+          "ticker": "OXY",
+          "prior_return_pct": 119.09382
+        },
+        {
+          "ticker": "HES",
+          "prior_return_pct": 94.07138
+        },
+        {
+          "ticker": "XOM",
+          "prior_return_pct": 87.355321
+        },
+        {
+          "ticker": "MPC",
+          "prior_return_pct": 86.587717
+        },
+        {
+          "ticker": "SLB",
+          "prior_return_pct": 81.216048
+        }
+      ],
+      "monkey": [
+        "EXPE",
+        "PLD",
+        "PPL",
+        "YUM",
+        "EXPD"
+      ],
+      "portfolios": {
+        "winner": {
+          "holdings": [
+            {
+              "ticker": "OXY",
+              "entry": "2023-01-03",
+              "exit": "2023-12-29",
+              "return_pct": -1.01933,
+              "valuation_halt_days": 0,
+              "same_close_return_pct": -4.067794
+            }
+          ],
+          "next_close": {
+            "return_pct": -1.01933,
+            "value": 285181.08
+          },
+          "same_close": {
+            "return_pct": -4.067794,
+            "value": 303708.45
+          }
+        },
+        "champions": {
+          "holdings": [
+            {
+              "ticker": "OXY",
+              "entry": "2023-01-03",
+              "exit": "2023-12-29",
+              "return_pct": -1.01933,
+              "valuation_halt_days": 0,
+              "same_close_return_pct": -4.067794
+            },
+            {
+              "ticker": "HES",
+              "entry": "2023-01-03",
+              "exit": "2023-12-29",
+              "return_pct": 8.5005,
+              "valuation_halt_days": 0,
+              "same_close_return_pct": 2.915578
+            },
+            {
+              "ticker": "XOM",
+              "entry": "2023-01-03",
+              "exit": "2023-12-29",
+              "return_pct": -2.90726,
+              "valuation_halt_days": 0,
+              "same_close_return_pct": -6.243448
+            },
+            {
+              "ticker": "MPC",
+              "entry": "2023-01-03",
+              "exit": "2023-12-29",
+              "return_pct": 36.94849,
+              "valuation_halt_days": 0,
+              "same_close_return_pct": 30.512298
+            },
+            {
+              "ticker": "SLB",
+              "entry": "2023-01-03",
+              "exit": "2023-12-29",
+              "return_pct": 2.987869,
+              "valuation_halt_days": 0,
+              "same_close_return_pct": -0.787966
+            }
+          ],
+          "next_close": {
+            "return_pct": 8.902054,
+            "value": 90319.16
+          },
+          "same_close": {
+            "return_pct": 4.465734,
+            "value": 89338.94
+          }
+        },
+        "silver": {
+          "holdings": [
+            {
+              "ticker": "HES",
+              "entry": "2023-01-03",
+              "exit": "2023-12-29",
+              "return_pct": 8.5005,
+              "valuation_halt_days": 0,
+              "same_close_return_pct": 2.915578
+            }
+          ],
+          "next_close": {
+            "return_pct": 8.5005,
+            "value": 30592.94
+          },
+          "same_close": {
+            "return_pct": 2.915578,
+            "value": 27230.11
+          }
+        },
+        "monkey": {
+          "holdings": [
+            {
+              "ticker": "EXPE",
+              "entry": "2023-01-03",
+              "exit": "2023-12-29",
+              "return_pct": 73.118149,
+              "valuation_halt_days": 0,
+              "same_close_return_pct": 73.276251
+            },
+            {
+              "ticker": "PLD",
+              "entry": "2023-01-03",
+              "exit": "2023-12-29",
+              "return_pct": 21.628264,
+              "valuation_halt_days": 0,
+              "same_close_return_pct": 21.585106
+            },
+            {
+              "ticker": "PPL",
+              "entry": "2023-01-03",
+              "exit": "2023-12-29",
+              "return_pct": -3.713958,
+              "valuation_halt_days": 0,
+              "same_close_return_pct": -3.779858
+            },
+            {
+              "ticker": "YUM",
+              "entry": "2023-01-03",
+              "exit": "2023-12-29",
+              "return_pct": 4.853145,
+              "valuation_halt_days": 0,
+              "same_close_return_pct": 3.936251
+            },
+            {
+              "ticker": "EXPD",
+              "entry": "2023-01-03",
+              "exit": "2023-12-29",
+              "return_pct": 22.622916,
+              "valuation_halt_days": 0,
+              "same_close_return_pct": 23.873695
+            }
+          ],
+          "next_close": {
+            "return_pct": 23.701703,
+            "value": 23063.17
+          },
+          "same_close": {
+            "return_pct": 23.778289,
+            "value": 23171.8
+          }
+        },
+        "spy": {
+          "holdings": [
+            {
+              "ticker": "SPY",
+              "entry": "2023-01-03",
+              "exit": "2023-12-29",
+              "return_pct": 26.722802,
+              "valuation_halt_days": 0,
+              "same_close_return_pct": 26.189314
+            }
+          ],
+          "next_close": {
+            "return_pct": 26.722802,
+            "value": 27245.82
+          },
+          "same_close": {
+            "return_pct": 26.189314,
+            "value": 27200.48
+          }
+        }
+      }
+    },
+    {
+      "year": 2024,
+      "signal": "2023-12-29",
+      "prior_start": "2022-12-30",
+      "entry": "2024-01-02",
+      "end": "2024-12-31",
+      "partial": false,
+      "member_count": 503,
+      "universe_count": 500,
+      "ranked_count": 498,
+      "unranked": [
+        "KVUE",
+        "VLTO"
+      ],
+      "unavailable_at_signal": [],
+      "deduplicated_share_classes": [
+        "FOXA",
+        "GOOGL",
+        "NWSA"
+      ],
+      "top_five": [
+        {
+          "ticker": "NVDA",
+          "prior_return_pct": 239.019138
+        },
+        {
+          "ticker": "META",
+          "prior_return_pct": 194.133291
+        },
+        {
+          "ticker": "RCL",
+          "prior_return_pct": 161.966427
+        },
+        {
+          "ticker": "BLDR",
+          "prior_return_pct": 157.30581
+        },
+        {
+          "ticker": "UBER",
+          "prior_return_pct": 148.968867
+        }
+      ],
+      "monkey": [
+        "RTX",
+        "PLD",
+        "BIO",
+        "STT",
+        "MRK"
+      ],
+      "portfolios": {
+        "winner": {
+          "holdings": [
+            {
+              "ticker": "NVDA",
+              "entry": "2024-01-02",
+              "exit": "2024-12-31",
+              "return_pct": 178.8737,
+              "valuation_halt_days": 0,
+              "same_close_return_pct": 171.248906
+            }
+          ],
+          "next_close": {
+            "return_pct": 178.8737,
+            "value": 795295.04
+          },
+          "same_close": {
+            "return_pct": 171.248906,
+            "value": 823805.86
+          }
+        },
+        "champions": {
+          "holdings": [
+            {
+              "ticker": "NVDA",
+              "entry": "2024-01-02",
+              "exit": "2024-12-31",
+              "return_pct": 178.8737,
+              "valuation_halt_days": 0,
+              "same_close_return_pct": 171.248906
+            },
+            {
+              "ticker": "META",
+              "entry": "2024-01-02",
+              "exit": "2024-12-31",
+              "return_pct": 69.724014,
+              "valuation_halt_days": 0,
+              "same_close_return_pct": 66.046253
+            },
+            {
+              "ticker": "RCL",
+              "entry": "2024-01-02",
+              "exit": "2024-12-31",
+              "return_pct": 92.913811,
+              "valuation_halt_days": 0,
+              "same_close_return_pct": 78.9842
+            },
+            {
+              "ticker": "BLDR",
+              "entry": "2024-01-02",
+              "exit": "2024-12-31",
+              "return_pct": -13.574804,
+              "valuation_halt_days": 0,
+              "same_close_return_pct": -14.382418
+            },
+            {
+              "ticker": "UBER",
+              "entry": "2024-01-02",
+              "exit": "2024-12-31",
+              "return_pct": 3.323053,
+              "valuation_halt_days": 0,
+              "same_close_return_pct": -2.03021
+            }
+          ],
+          "next_close": {
+            "return_pct": 66.251955,
+            "value": 150157.37
+          },
+          "same_close": {
+            "return_pct": 59.973346,
+            "value": 142918.49
+          }
+        },
+        "silver": {
+          "holdings": [
+            {
+              "ticker": "META",
+              "entry": "2024-01-02",
+              "exit": "2024-12-31",
+              "return_pct": 69.724014,
+              "valuation_halt_days": 0,
+              "same_close_return_pct": 66.046253
+            }
+          ],
+          "next_close": {
+            "return_pct": 69.724014,
+            "value": 51923.57
+          },
+          "same_close": {
+            "return_pct": 66.046253,
+            "value": 45214.57
+          }
+        },
+        "monkey": {
+          "holdings": [
+            {
+              "ticker": "RTX",
+              "entry": "2024-01-02",
+              "exit": "2024-12-31",
+              "return_pct": 38.979924,
+              "valuation_halt_days": 0,
+              "same_close_return_pct": 40.763838
+            },
+            {
+              "ticker": "PLD",
+              "entry": "2024-01-02",
+              "exit": "2024-12-31",
+              "return_pct": -18.914865,
+              "valuation_halt_days": 0,
+              "same_close_return_pct": -18.111926
+            },
+            {
+              "ticker": "BIO",
+              "entry": "2024-01-02",
+              "exit": "2024-12-31",
+              "return_pct": 0.158547,
+              "valuation_halt_days": 0,
+              "same_close_return_pct": 1.740529
+            },
+            {
+              "ticker": "STT",
+              "entry": "2024-01-02",
+              "exit": "2024-12-31",
+              "return_pct": 29.686759,
+              "valuation_halt_days": 0,
+              "same_close_return_pct": 30.17229
+            },
+            {
+              "ticker": "MRK",
+              "entry": "2024-01-02",
+              "exit": "2024-12-31",
+              "return_pct": -9.75063,
+              "valuation_halt_days": 0,
+              "same_close_return_pct": -6.257212
+            }
+          ],
+          "next_close": {
+            "return_pct": 8.031947,
+            "value": 24915.6
+          },
+          "same_close": {
+            "return_pct": 9.661504,
+            "value": 25410.55
+          }
+        },
+        "spy": {
+          "holdings": [
+            {
+              "ticker": "SPY",
+              "entry": "2024-01-02",
+              "exit": "2024-12-31",
+              "return_pct": 25.588198,
+              "valuation_halt_days": 0,
+              "same_close_return_pct": 24.885362
+            }
+          ],
+          "next_close": {
+            "return_pct": 25.588198,
+            "value": 34217.54
+          },
+          "same_close": {
+            "return_pct": 24.885362,
+            "value": 33969.42
+          }
+        }
+      }
+    },
+    {
+      "year": 2025,
+      "signal": "2024-12-31",
+      "prior_start": "2023-12-29",
+      "entry": "2025-01-02",
+      "end": "2025-12-31",
+      "partial": false,
+      "member_count": 503,
+      "universe_count": 500,
+      "ranked_count": 497,
+      "unranked": [
+        "GEV",
+        "SOLV",
+        "SW"
+      ],
+      "unavailable_at_signal": [],
+      "deduplicated_share_classes": [
+        "FOXA",
+        "GOOGL",
+        "NWSA"
+      ],
+      "top_five": [
+        {
+          "ticker": "PLTR",
+          "prior_return_pct": 340.477559
+        },
+        {
+          "ticker": "VST",
+          "prior_return_pct": 261.326739
+        },
+        {
+          "ticker": "NVDA",
+          "prior_return_pct": 171.248906
+        },
+        {
+          "ticker": "UAL",
+          "prior_return_pct": 135.336894
+        },
+        {
+          "ticker": "AXON",
+          "prior_return_pct": 130.062338
+        }
+      ],
+      "monkey": [
+        "CI",
+        "MET",
+        "ETR",
+        "CHRW",
+        "JNPR"
+      ],
+      "portfolios": {
+        "winner": {
+          "holdings": [
+            {
+              "ticker": "PLTR",
+              "entry": "2025-01-02",
+              "exit": "2025-12-31",
+              "return_pct": 136.401109,
+              "valuation_halt_days": 0,
+              "same_close_return_pct": 135.025792
+            }
+          ],
+          "next_close": {
+            "return_pct": 136.401109,
+            "value": 1880086.3
+          },
+          "same_close": {
+            "return_pct": 135.025792,
+            "value": 1936156.25
+          }
+        },
+        "champions": {
+          "holdings": [
+            {
+              "ticker": "PLTR",
+              "entry": "2025-01-02",
+              "exit": "2025-12-31",
+              "return_pct": 136.401109,
+              "valuation_halt_days": 0,
+              "same_close_return_pct": 135.025792
+            },
+            {
+              "ticker": "VST",
+              "entry": "2025-01-02",
+              "exit": "2025-12-31",
+              "return_pct": 8.382583,
+              "valuation_halt_days": 0,
+              "same_close_return_pct": 17.650963
+            },
+            {
+              "ticker": "NVDA",
+              "entry": "2025-01-02",
+              "exit": "2025-12-31",
+              "return_pct": 34.878083,
+              "valuation_halt_days": 0,
+              "same_close_return_pct": 38.915692
+            },
+            {
+              "ticker": "UAL",
+              "entry": "2025-01-02",
+              "exit": "2025-12-31",
+              "return_pct": 17.174892,
+              "valuation_halt_days": 0,
+              "same_close_return_pct": 15.159631
+            },
+            {
+              "ticker": "AXON",
+              "entry": "2025-01-02",
+              "exit": "2025-12-31",
+              "return_pct": -4.78801,
+              "valuation_halt_days": 0,
+              "same_close_return_pct": -4.440371
+            }
+          ],
+          "next_close": {
+            "return_pct": 38.409731,
+            "value": 207832.42
+          },
+          "same_close": {
+            "return_pct": 40.462341,
+            "value": 200746.66
+          }
+        },
+        "silver": {
+          "holdings": [
+            {
+              "ticker": "VST",
+              "entry": "2025-01-02",
+              "exit": "2025-12-31",
+              "return_pct": 8.382583,
+              "valuation_halt_days": 0,
+              "same_close_return_pct": 17.650963
+            }
+          ],
+          "next_close": {
+            "return_pct": 8.382583,
+            "value": 56276.11
+          },
+          "same_close": {
+            "return_pct": 17.650963,
+            "value": 53195.38
+          }
+        },
+        "monkey": {
+          "holdings": [
+            {
+              "ticker": "CI",
+              "entry": "2025-01-02",
+              "exit": "2025-12-31",
+              "return_pct": 2.321681,
+              "valuation_halt_days": 0,
+              "same_close_return_pct": 1.710276
+            },
+            {
+              "ticker": "MET",
+              "entry": "2025-01-02",
+              "exit": "2025-12-31",
+              "return_pct": -0.681831,
+              "valuation_halt_days": 0,
+              "same_close_return_pct": -0.803126
+            },
+            {
+              "ticker": "ETR",
+              "entry": "2025-01-02",
+              "exit": "2025-12-31",
+              "return_pct": 26.03117,
+              "valuation_halt_days": 0,
+              "same_close_return_pct": 25.333031
+            },
+            {
+              "ticker": "CHRW",
+              "entry": "2025-01-02",
+              "exit": "2025-12-31",
+              "return_pct": 59.792971,
+              "valuation_halt_days": 0,
+              "same_close_return_pct": 58.957815
+            },
+            {
+              "ticker": "JNPR",
+              "entry": "2025-01-02",
+              "exit": "2025-07-01",
+              "return_pct": 7.041968,
+              "valuation_halt_days": 0,
+              "acquisition_date": "2025-07-02",
+              "source": "https://investors.juniper.net/investor-relations/press-releases/press-release-details/2025/Hewlett-Packard-Enterprise-closes-acquisition-of-Juniper-Networks-to-offer-industry-leading-comprehensive-cloud-native-AI-driven-portfolio-2025-vPYowoksZ-/default.aspx",
+              "exit_rule": "Last tradable close, cash thereafter (no merger consideration reinvestment).",
+              "same_close_return_pct": 7.985195
+            }
+          ],
+          "next_close": {
+            "return_pct": 18.901192,
+            "value": 29624.94
+          },
+          "same_close": {
+            "return_pct": 18.636638,
+            "value": 30146.22
+          }
+        },
+        "spy": {
+          "holdings": [
+            {
+              "ticker": "SPY",
+              "entry": "2025-01-02",
+              "exit": "2025-12-31",
+              "return_pct": 18.004978,
+              "valuation_halt_days": 0,
+              "same_close_return_pct": 17.715039
+            }
+          ],
+          "next_close": {
+            "return_pct": 18.004978,
+            "value": 40378.39
+          },
+          "same_close": {
+            "return_pct": 17.715039,
+            "value": 39987.12
+          }
+        }
+      }
+    },
+    {
+      "year": 2026,
+      "signal": "2025-12-31",
+      "prior_start": "2024-12-31",
+      "entry": "2026-01-02",
+      "end": "2026-12-28",
+      "partial": true,
+      "member_count": 503,
+      "universe_count": 500,
+      "ranked_count": 498,
+      "unranked": [
+        "Q",
+        "SNDK"
+      ],
+      "unavailable_at_signal": [],
+      "deduplicated_share_classes": [
+        "FOXA",
+        "GOOGL",
+        "NWSA"
+      ],
+      "top_five": [
+        {
+          "ticker": "WDC",
+          "prior_return_pct": 285.831537
+        },
+        {
+          "ticker": "MU",
+          "prior_return_pct": 240.243302
+        },
+        {
+          "ticker": "STX",
+          "prior_return_pct": 225.153193
+        },
+        {
+          "ticker": "HOOD",
+          "prior_return_pct": 203.542683
+        },
+        {
+          "ticker": "NEM",
+          "prior_return_pct": 172.7838
+        }
+      ],
+      "monkey": [
+        "DELL",
+        "T",
+        "RMD",
+        "FE",
+        "ELV"
+      ],
+      "portfolios": {
+        "winner": {
+          "holdings": [
+            {
+              "ticker": "WDC",
+              "entry": "2026-01-02",
+              "exit": "2026-12-28",
+              "return_pct": 91.294528,
+              "valuation_halt_days": 0,
+              "same_close_return_pct": 108.428521
+            }
+          ],
+          "next_close": {
+            "return_pct": 91.294528,
+            "value": 3596502.21
+          },
+          "same_close": {
+            "return_pct": 108.428521,
+            "value": 4035501.84
+          }
+        },
+        "champions": {
+          "holdings": [
+            {
+              "ticker": "WDC",
+              "entry": "2026-01-02",
+              "exit": "2026-12-28",
+              "return_pct": 91.294528,
+              "valuation_halt_days": 0,
+              "same_close_return_pct": 108.428521
+            },
+            {
+              "ticker": "MU",
+              "entry": "2026-01-02",
+              "exit": "2026-12-28",
+              "return_pct": 136.82525,
+              "valuation_halt_days": 0,
+              "same_close_return_pct": 161.726718
+            },
+            {
+              "ticker": "STX",
+              "entry": "2026-01-02",
+              "exit": "2026-12-28",
+              "return_pct": 111.903927,
+              "valuation_halt_days": 0,
+              "same_close_return_pct": 121.252964
+            },
+            {
+              "ticker": "HOOD",
+              "entry": "2026-01-02",
+              "exit": "2026-12-28",
+              "return_pct": -35.917019,
+              "valuation_halt_days": 0,
+              "same_close_return_pct": -34.721483
+            },
+            {
+              "ticker": "NEM",
+              "entry": "2026-01-02",
+              "exit": "2026-12-28",
+              "return_pct": 7.660653,
+              "valuation_halt_days": 0,
+              "same_close_return_pct": 9.137823
+            }
+          ],
+          "next_close": {
+            "return_pct": 62.353468,
+            "value": 337423.13
+          },
+          "same_close": {
+            "return_pct": 73.164909,
+            "value": 347622.77
+          }
+        },
+        "silver": {
+          "holdings": [
+            {
+              "ticker": "MU",
+              "entry": "2026-01-02",
+              "exit": "2026-12-28",
+              "return_pct": 136.82525,
+              "valuation_halt_days": 0,
+              "same_close_return_pct": 161.726718
+            }
+          ],
+          "next_close": {
+            "return_pct": 136.82525,
+            "value": 133276.03
+          },
+          "same_close": {
+            "return_pct": 161.726718,
+            "value": 139226.52
+          }
+        },
+        "monkey": {
+          "holdings": [
+            {
+              "ticker": "DELL",
+              "entry": "2026-01-02",
+              "exit": "2026-12-28",
+              "return_pct": 182.817572,
+              "valuation_halt_days": 0,
+              "same_close_return_pct": 187.131294
+            },
+            {
+              "ticker": "T",
+              "entry": "2026-01-02",
+              "exit": "2026-12-28",
+              "return_pct": 4.535642,
+              "valuation_halt_days": 0,
+              "same_close_return_pct": 3.357299
+            },
+            {
+              "ticker": "RMD",
+              "entry": "2026-01-02",
+              "exit": "2026-12-28",
+              "return_pct": -0.364157,
+              "valuation_halt_days": 0,
+              "same_close_return_pct": 1.265624
+            },
+            {
+              "ticker": "FE",
+              "entry": "2026-01-02",
+              "exit": "2026-12-28",
+              "return_pct": 5.587055,
+              "valuation_halt_days": 0,
+              "same_close_return_pct": 6.742683
+            },
+            {
+              "ticker": "ELV",
+              "entry": "2026-01-02",
+              "exit": "2026-12-28",
+              "return_pct": 12.226006,
+              "valuation_halt_days": 0,
+              "same_close_return_pct": 13.410538
+            }
+          ],
+          "next_close": {
+            "return_pct": 40.960424,
+            "value": 41759.44
+          },
+          "same_close": {
+            "return_pct": 42.381488,
+            "value": 42922.64
+          }
+        },
+        "spy": {
+          "holdings": [
+            {
+              "ticker": "SPY",
+              "entry": "2026-01-02",
+              "exit": "2026-12-28",
+              "return_pct": 9.306292,
+              "valuation_halt_days": 0,
+              "same_close_return_pct": 9.506657
+            }
+          ],
+          "next_close": {
+            "return_pct": 9.306292,
+            "value": 44136.13
+          },
+          "same_close": {
+            "return_pct": 9.506657,
+            "value": 43788.55
+          }
+        }
+      }
+    }
+  ],
+  "summary": {
+    "winner": {
+      "next_close": {
+        "value": 3596502.21,
+        "total_return_pct": 35865.022124,
+        "max_drawdown_pct": 64.998452
+      },
+      "same_close": {
+        "value": 4035501.84,
+        "total_return_pct": 40255.01839,
+        "max_drawdown_pct": 64.998452
+      }
+    },
+    "champions": {
+      "next_close": {
+        "value": 337423.13,
+        "total_return_pct": 3274.231345,
+        "max_drawdown_pct": 52.885439
+      },
+      "same_close": {
+        "value": 347622.77,
+        "total_return_pct": 3376.227654,
+        "max_drawdown_pct": 53.111163
+      }
+    },
+    "silver": {
+      "next_close": {
+        "value": 133276.03,
+        "total_return_pct": 1232.760311,
+        "max_drawdown_pct": 81.500326
+      },
+      "same_close": {
+        "value": 139226.52,
+        "total_return_pct": 1292.265237,
+        "max_drawdown_pct": 82.027377
+      }
+    },
+    "monkey": {
+      "next_close": {
+        "value": 41759.44,
+        "total_return_pct": 317.594404,
+        "max_drawdown_pct": 47.29304
+      },
+      "same_close": {
+        "value": 42922.64,
+        "total_return_pct": 329.226365,
+        "max_drawdown_pct": 47.27705
+      }
+    },
+    "spy": {
+      "next_close": {
+        "value": 44136.13,
+        "total_return_pct": 341.361259,
+        "max_drawdown_pct": 33.699814
+      },
+      "same_close": {
+        "value": 43788.55,
+        "total_return_pct": 337.885538,
+        "max_drawdown_pct": 33.699814
+      }
+    }
+  }
+}
