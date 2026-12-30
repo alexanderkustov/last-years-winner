@@ -1,0 +1,13 @@
+{
+  "added_on": "2026-12-30",
+  "entry_date": "2026-12-31",
+  "end_date": "2027-12-31",
+  "start_usd": 10000,
+  "benchmark": "SPY",
+  "picks": [
+    {"ticker": "APH", "name": "Amphenol", "color": "#0a7d2c"},
+    {"ticker": "NVT", "name": "nVent", "color": "#245dc1"},
+    {"ticker": "ETN", "name": "Eaton", "color": "#a04b15"}
+  ],
+  "rules": "Separate $10,000 paper position in each stock, compared with $10,000 in SPY. Enter at the exact 31 December 2026 adjusted close, hold through 2027. No real trades, fees or taxes. Common observation dates only; no substituted prices. Not part of the registered four-strategy tournament."
+}

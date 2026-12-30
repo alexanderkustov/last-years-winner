@@ -9,6 +9,7 @@ CORE_TICKERS = ["MRNA", "SPY"]
 BASE = Path(__file__).resolve().parent
 OUT = BASE / "data" / "prices.json"
 CONFIG = BASE / "data" / "strategies.json"
+FRIENDS_CONFIG = BASE / "data" / "friends.json"
 
 def extra_tickers():
     config = json.loads(CONFIG.read_text())
@@ -16,6 +17,16 @@ def extra_tickers():
     if config["benchmark"] != "SPY" or not all(re.fullmatch(r"[A-Z0-9][A-Z0-9.-]{0,9}", t) for t in symbols):
         raise ValueError("Invalid strategy manifest")
     return sorted(symbols.difference(CORE_TICKERS))
+
+
+def friends_tickers():
+    config = json.loads(FRIENDS_CONFIG.read_text())
+    symbols = [p["ticker"] for p in config["picks"]]
+    if (config["benchmark"] != "SPY" or config["entry_date"] != "2026-12-31"
+            or len(symbols) != len(set(symbols))
+            or not all(re.fullmatch(r"[A-Z0-9][A-Z0-9.-]{0,9}", t) for t in symbols)):
+        raise ValueError("Invalid friends manifest")
+    return symbols
 
 
 def fetch(ticker):
@@ -51,7 +62,7 @@ def main():
     for t in CORE_TICKERS:
         prices.setdefault(t, {}).update(fetch(t))
         print(t, "latest:", max(prices[t]), prices[t][max(prices[t])])
-    for t in extra_tickers():
+    for t in dict.fromkeys(extra_tickers() + friends_tickers()):
         try:
             time.sleep(0.35)
             observed = {d: v for d, v in fetch(t).items() if d >= "2026-12-28"}

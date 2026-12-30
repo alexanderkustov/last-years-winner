@@ -36,6 +36,10 @@ The Monkey universe is derived from the [500-company open dataset snapshot at co
 All new portfolios buy and hold initial fractional allocations, without rebalancing, fees, tax or leverage. Adjusted price ratios approximate total returns; providers may restate historical adjusted prices. Missing exact entry prices or quotes are never substituted, and the leaderboard uses a common observation date for every strategy and SPY. No inferred daily prices; drawdown is measured on observed complete dates. The original MRNA/SPY registration remains unchanged. The existing GitHub Actions updater fetches all prices, and GitHub Pages renders them; no backend or paid service.
 
 
+## Friends’ Recs (added 30 December 2026)
+
+[Friends’ Recs](https://alexanderkustov.github.io/last-years-winner/#friends) tracks Amphenol (APH), nVent (NVT) and Eaton (ETN) as three independent $10,000 paper positions, against $10,000 in SPY. These are user-supplied picks, not an additional ranked strategy or a change to the registered tournament. Same exact 31 December 2026 adjusted-close entry and 2027 end date; report common observation dates, cumulative values, total returns and excess return versus SPY in percentage points. No real trades. The daily updater fetches the new symbols after the registered tournament symbols, so a missing Friends quote cannot block the tournament's comparison. See [the separate manifest](data/friends.json).
+
 ## Historical comparison (2000–28 December 2026)
 
 Recomputed from the public [point-in-time S&P 500 price and membership dataset](https://github.com/Johnbrick123/sp500-data/releases/tag/data), using release assets updated 30 December 2026 with SHA-256 digests recorded in [the audit](data/backtest.json). The audit includes all 27 annual selections, eligible universe sizes, stocks lacking rank endpoints, constituent holding returns, verified acquisition exits and cumulative values. No original price records are republished.
