@@ -37,8 +37,10 @@ class FriendsRecs(unittest.TestCase):
             out.write_text(json.dumps({"NVT":{"2026-12-29":100}}))
             with patch.object(fp,"OUT",out),patch.object(fp,"fetch",side_effect=fetch),patch.object(fp.time,"sleep"):
                 fp.main()
-            self.assertEqual(calls,fp.CORE_TICKERS+fp.extra_tickers()+fp.friends_tickers())
+            expected = fp.CORE_TICKERS + fp.extra_tickers() + fp.friends_tickers() + fp.ai_tickers()
+            self.assertEqual(calls, list(dict.fromkeys(expected)))
             prices=json.loads(out.read_text())
+            self.assertIn("BRK-B", prices)
             self.assertEqual(prices["APH"],{"2026-12-31":10})
             self.assertEqual(prices["ETN"],{"2026-12-31":10})
             self.assertEqual(prices["NVT"],{"2026-12-29":100})

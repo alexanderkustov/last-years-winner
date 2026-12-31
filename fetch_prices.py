@@ -29,6 +29,11 @@ def friends_tickers():
     return symbols
 
 
+def ai_tickers():
+    teams = json.loads((BASE / "data" / "ai-picks.json").read_text())
+    return list(dict.fromkeys(h["ticker"] for team in teams for h in team["holdings"]))
+
+
 def fetch(ticker):
     encoded = urllib.parse.quote(ticker, safe="")
     url = f"https://query1.finance.yahoo.com/v8/finance/chart/{encoded}?range=2y&interval=1d&events=div,splits"
@@ -62,7 +67,7 @@ def main():
     for t in CORE_TICKERS:
         prices.setdefault(t, {}).update(fetch(t))
         print(t, "latest:", max(prices[t]), prices[t][max(prices[t])])
-    for t in dict.fromkeys(extra_tickers() + friends_tickers()):
+    for t in dict.fromkeys(extra_tickers() + friends_tickers() + ai_tickers()):
         try:
             time.sleep(0.35)
             observed = {d: v for d, v in fetch(t).items() if d >= "2026-12-28"}

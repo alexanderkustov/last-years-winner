@@ -1,0 +1,158 @@
+[
+  {
+    "name": "Muse",
+    "version": "Model version unconfirmed",
+    "holdings": [
+      {
+        "ticker": "MSFT",
+        "weight": 0.2,
+        "reason": "Diversified cloud, software and AI cash flows with a strong balance sheet."
+      },
+      {
+        "ticker": "BRK-B",
+        "weight": 0.2,
+        "reason": "Diversified compounding with a large cash buffer for dislocations.",
+        "label": "BRK.B"
+      },
+      {
+        "ticker": "V",
+        "weight": 0.2,
+        "reason": "High-margin payments network that earns on volume without taking most credit risk."
+      },
+      {
+        "ticker": "LLY",
+        "weight": 0.2,
+        "reason": "Leading diabetes/obesity franchise with further pipeline optionality."
+      },
+      {
+        "ticker": "ASML",
+        "weight": 0.2,
+        "reason": "Near-monopoly in EUV lithography, leveraged to advanced-chip investment."
+      }
+    ]
+  },
+  {
+    "name": "Grok",
+    "version": "Free tier · model version unconfirmed",
+    "holdings": [
+      {
+        "ticker": "AVGO",
+        "weight": 0.2,
+        "reason": "Leading custom AI ASICs and high-speed networking for hyperscalers; multi-year demand visibility and strong 2027 revenue guidance make it a core AI infrastructure hold."
+      },
+      {
+        "ticker": "MSFT",
+        "weight": 0.2,
+        "reason": "Azure AI/cloud remains one of the cleanest high-growth compounders with fortress cash flow and broad enterprise adoption."
+      },
+      {
+        "ticker": "LLY",
+        "weight": 0.2,
+        "reason": "Dominant obesity/diabetes franchise (Mounjaro/Zepbound) continues rapid expansion with a multi-year runway and defensive healthcare characteristics."
+      },
+      {
+        "ticker": "MU",
+        "weight": 0.2,
+        "reason": "Memory (especially HBM) remains supply-constrained for AI data centers into 2027, positioning it for continued pricing power and earnings upside."
+      },
+      {
+        "ticker": "AMZN",
+        "weight": 0.2,
+        "reason": "AWS growth re-accelerating alongside e-commerce scale gives dual engines for durable revenue and free-cash-flow growth."
+      }
+    ]
+  },
+  {
+    "name": "Claude",
+    "version": "Free tier · model version unconfirmed",
+    "holdings": [
+      {
+        "ticker": "AMZN",
+        "weight": 0.2,
+        "reason": "Cloud growth plus record margins. Evercore projects AWS revenue up 43% in 2027."
+      },
+      {
+        "ticker": "TSM",
+        "weight": 0.2,
+        "reason": "Makes the chips for most AI players, at about 16x forward earnings (7 December). Main risk: Taiwan."
+      },
+      {
+        "ticker": "LLY",
+        "weight": 0.2,
+        "reason": "Obesity and diabetes drug leader, with Q3 revenue up 39%. Main risk: it's expensive, at about 44x trailing earnings."
+      },
+      {
+        "ticker": "V",
+        "weight": 0.2,
+        "reason": "Steady payments business that balances the tech exposure. Main risk: you'd be buying near its record close of $447.41 (24 December)."
+      },
+      {
+        "ticker": "LHX",
+        "weight": 0.2,
+        "reason": "Defence exposure that depends less on the AI cycle. Morningstar still likes it for 2027."
+      }
+    ]
+  },
+  {
+    "name": "ChatGPT",
+    "version": "Codex CLI 0.180.0-alpha.5.1 · submission model unconfirmed",
+    "holdings": [
+      {
+        "ticker": "GOOGL",
+        "weight": 0.2,
+        "reason": "Search revenue grew 12% year over year in Q3. That gives Alphabet room to fund AI expansion, though heavy spending could squeeze free cash flow."
+      },
+      {
+        "ticker": "UNP",
+        "weight": 0.2,
+        "reason": "Freight volume rose 6% and earnings per share rose 16% in Q3. Union Pacific can earn more as traffic grows on its existing rail network."
+      },
+      {
+        "ticker": "CB",
+        "weight": 0.2,
+        "reason": "Chubb spent about 84 cents on claims and expenses per dollar of property and casualty premium earned in Q3. That leaves a cushion for a tougher claims year."
+      },
+      {
+        "ticker": "JNJ",
+        "weight": 0.2,
+        "reason": "Johnson & Johnson raised its sales outlook and reported positive late-stage multiple myeloma results. That gives it a growth opportunity alongside its medical devices business, with talc litigation still a risk."
+      },
+      {
+        "ticker": "PEP",
+        "weight": 0.2,
+        "reason": "PepsiCo sold more food and beverages by volume in Q3. I’d hold it for a recovery in profitability if that demand persists as North American margins stabilise."
+      }
+    ]
+  },
+  {
+    "name": "Antigravity",
+    "version": "App 2.43.1 · submission model unconfirmed",
+    "holdings": [
+      {
+        "ticker": "TSM",
+        "weight": 0.2,
+        "reason": "Indispensable leading-edge foundry with N2 volume capacity set to more than double in 2027, strong pricing power, and mid-to-high 60% gross margins backed by AI and mobile demand (main risk: geopolitics and heavy CapEx)."
+      },
+      {
+        "ticker": "ETN",
+        "weight": 0.2,
+        "reason": "$20B+ electrical backlog (up 46% YoY) and 1.3x book-to-bill give clear multi-year revenue visibility into 2027 across data-center power, liquid cooling, and grid modernization (main risk: execution/supply-chain bottlenecks)."
+      },
+      {
+        "ticker": "AMZN",
+        "weight": 0.2,
+        "reason": "Re-accelerating AWS growth (management guiding 40%+ in 2027 on a massive backlog) paired with high-margin advertising growth from Prime Video and retail media (main risk: near-term free-cash-flow drag from AI CapEx)."
+      },
+      {
+        "ticker": "ISRG",
+        "weight": 0.2,
+        "reason": "da Vinci 5 upgrade cycle (2,000+ dV5 systems installed, higher utilization) feeding ~85% recurring instrument, accessory, and service revenue with double-digit procedure growth (main risk: valuation and international pricing pressure)."
+      },
+      {
+        "ticker": "COST",
+        "weight": 0.2,
+        "reason": "Defensive compounder with 92.4% US/Canada renewal rates, ~10% Executive membership growth, and steady warehouse expansion that holds up across macro regimes (main risk: premium multiple)."
+      }
+    ]
+  }
+]
