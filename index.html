@@ -3,9 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Last Year's Winner — a public experiment</title>
+<title>Stay Broke — Quant Experiments</title>
 <style>
   body{font-family:system-ui,sans-serif;max-width:760px;margin:2rem auto;padding:0 1rem;line-height:1.55;color:#111}
+  .site-brand{margin:0 0 1rem;background:#080808;border-radius:10px;overflow:hidden;display:grid;place-items:center}
+  .site-brand h1{margin:0;line-height:0;width:100%}
+  .site-brand img{display:block;width:100%;height:clamp(138px,28vw,190px);object-fit:contain}
   h1{font-size:1.6rem} table{border-collapse:collapse;width:100%;font-size:.92rem}
   th,td{border-bottom:1px solid #ddd;padding:.35rem .5rem;text-align:right}
   th:first-child,td:first-child{text-align:left}
@@ -64,7 +67,7 @@
 </style>
 </head>
 <body>
-<h1>Last Year's Winner</h1><nav class="experiment-nav" aria-label="Paper experiments"><a href="#winner" data-experiment="winner" aria-current="page">Last Year&#x27;s Winner</a><a href="#champions" data-experiment="champions">Champions League</a><a href="#silver" data-experiment="silver">Silver Medal</a><a href="#monkey" data-experiment="monkey">Monkey</a><a href="#friends" data-experiment="friends">Friends’ Recs</a><a href="#ai-picks" data-experiment="ai-picks">AI Picks 2027</a></nav><section class="chart-card scoreboard" id="tournament-scoreboard" aria-labelledby="score-title"><h3 id="score-title">2027 leaderboard</h3><p class="muted" id="score-status" role="status">Waiting for the common entry close on 31 December 2026.</p><div class="table-wrap"><table><thead><tr><th>Strategy</th><th>Value</th><th>Return</th><th>Max DD</th></tr></thead><tbody id="score-body"><tr data-score="winner"><td>Last Year&#x27;s Winner</td><td>—</td><td>—</td><td>—</td></tr><tr data-score="champions"><td>Champions League</td><td>—</td><td>—</td><td>—</td></tr><tr data-score="silver"><td>Silver Medal</td><td>—</td><td>—</td><td>—</td></tr><tr data-score="monkey"><td>Monkey</td><td>—</td><td>—</td><td>—</td></tr><tr data-score="spy"><td>SPY</td><td>—</td><td>—</td><td>—</td></tr></tbody></table></div><p class="muted">All start at $10,000. Leaderboard values share one complete observation date; drawdown uses the common observed dates.</p></section><noscript><p>JavaScript is required for the live comparison. <a href="data/strategies.json">Read the frozen experiment rules.</a></p></noscript><section id="winner" class="experiment-panel">
+<header class="site-brand"><h1><img src="assets/stay-broke.webp" alt="Stay Broke — Quant Experiments" width="960" height="640" fetchpriority="high"></h1></header><nav class="experiment-nav" aria-label="Paper experiments"><a href="#winner" data-experiment="winner" aria-current="page">Last Year&#x27;s Winner</a><a href="#champions" data-experiment="champions">Champions League</a><a href="#silver" data-experiment="silver">Silver Medal</a><a href="#monkey" data-experiment="monkey">Monkey</a><a href="#friends" data-experiment="friends">Friends’ Recs</a><a href="#ai-picks" data-experiment="ai-picks">AI Picks 2027</a></nav><section class="chart-card scoreboard" id="tournament-scoreboard" aria-labelledby="score-title"><h3 id="score-title">2027 leaderboard</h3><p class="muted" id="score-status" role="status">Waiting for the common entry close on 31 December 2026.</p><div class="table-wrap"><table><thead><tr><th>Strategy</th><th>Value</th><th>Return</th><th>Max DD</th></tr></thead><tbody id="score-body"><tr data-score="winner"><td>Last Year&#x27;s Winner</td><td>—</td><td>—</td><td>—</td></tr><tr data-score="champions"><td>Champions League</td><td>—</td><td>—</td><td>—</td></tr><tr data-score="silver"><td>Silver Medal</td><td>—</td><td>—</td><td>—</td></tr><tr data-score="monkey"><td>Monkey</td><td>—</td><td>—</td><td>—</td></tr><tr data-score="spy"><td>SPY</td><td>—</td><td>—</td><td>—</td></tr></tbody></table></div><p class="muted">All start at $10,000. Leaderboard values share one complete observation date; drawdown uses the common observed dates.</p></section><noscript><p>JavaScript is required for the live comparison. <a href="data/strategies.json">Read the frozen experiment rules.</a></p></noscript><section id="winner" class="experiment-panel">
 <p>Buy the S&amp;P 500's best-performing stock of the previous year, every January.
 A viral claim says $10,000 since 2015 became $5.14 million. The supplied backtest based on
 dividend-adjusted prices reports <b>$4.03 million</b> vs $43,753 for SPY
