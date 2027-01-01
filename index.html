@@ -4,6 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Stay Broke — Quant Experiments</title>
+<script>
+(function(){
+  var theme;
+  try{theme=localStorage.getItem("stay-broke-theme");}catch(e){}
+  if(theme!=="light"&&theme!=="dark")theme=window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";
+  document.documentElement.dataset.theme=theme;
+})();
+</script>
 <style>
   body{font-family:system-ui,sans-serif;max-width:760px;margin:2rem auto;padding:0 1rem;line-height:1.55;color:#111}
   .site-brand{margin:0 0 1rem;background:#080808;border-radius:10px;overflow:hidden;display:grid;place-items:center}
@@ -64,10 +72,34 @@
   .friend-note a{overflow-wrap:anywhere}
   .ai-entry-table{margin:.5rem 0 .8rem}.ai-entry-table th,.ai-entry-table td{white-space:nowrap}.ai-entry-table td:first-child{font-weight:650}
 
+  :root{color-scheme:light;--page:#fff;--surface:#fff;--ink:#111;--muted:#555;--secondary:#444;--border:#ddd;--control-border:#aeb5af;--active:#153c20;--on-active:#fff;--link:#174d28;--empty:#f6f8f6;--empty-ink:#172d1d;--grid:#e5e7e5;--chart-label:#59615b;--gold:#664600;--gold-bg:#fff3cf;--gold-border:#d89400;--focus:#245dc1}
+  :root[data-theme="dark"]{color-scheme:dark;--page:#111412;--surface:#1b201d;--ink:#f0f3f0;--muted:#b3beb7;--secondary:#d0d9d1;--border:#3d4941;--control-border:#65746a;--active:#a3d4ae;--on-active:#112b19;--link:#a8deba;--empty:#253029;--empty-ink:#e0efe2;--grid:#39463e;--chart-label:#bac7bd;--gold:#f5d17d;--gold-bg:#42351c;--gold-border:#bf933c;--focus:#a2c5ff}
+  html{background:var(--page)}
+  body{color:var(--ink);background:var(--page)}
+  a{color:var(--link)}
+  .site-brand{position:relative;background:transparent;border-radius:0;margin:0 0 .5rem;padding-top:28px;overflow:visible}
+  .site-brand img{width:100%;height:clamp(172px,28vw,208px);object-fit:contain;filter:invert(1)}
+  :root[data-theme="dark"] .site-brand img{filter:none}
+  .theme-toggle{position:absolute;right:0;top:0;display:inline-flex;align-items:center;gap:.35rem;min-height:44px;padding:.45rem .7rem;border:1px solid var(--control-border);border-radius:8px;background:var(--surface);color:var(--ink);font:inherit;font-size:.82rem;cursor:pointer}
+  .theme-toggle:focus-visible,button:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid var(--focus);outline-offset:3px}
+  .muted,.chart-summary small,.tab-details{color:var(--muted)}
+  th,td,.friend-note{border-color:var(--border)}
+  .chart-card{background:var(--surface);border-color:var(--border)}
+  .chart-legend{color:var(--secondary)}
+  .chart-empty{background:var(--empty);color:var(--muted)}
+  .chart-empty strong{color:var(--empty-ink)}
+  .scale-toggle button,.experiment-nav a,.friends-legend button{color:var(--ink);background:var(--surface);border-color:var(--control-border)}
+  .scale-toggle button[aria-pressed=true],.experiment-nav a[aria-current="page"]{background:var(--active);color:var(--on-active);border-color:var(--active)}
+  .tab-details summary{color:var(--link)}
+  .btc-toggle{color:var(--gold);background:var(--surface);border-color:var(--control-border)}
+  .btc-toggle[aria-pressed="true"]{background:var(--gold-bg);border-color:var(--gold-border)}
+  :root[data-theme="dark"] .swatch{background:color-mix(in srgb,var(--color),white 32%)}
+  :root[data-theme="dark"] .friends-legend button[aria-pressed="false"]{opacity:.72}
+
 </style>
 </head>
 <body>
-<header class="site-brand"><h1><img src="assets/stay-broke.webp" alt="Stay Broke — Quant Experiments" width="960" height="640" fetchpriority="high"></h1></header><nav class="experiment-nav" aria-label="Paper experiments"><a href="#winner" data-experiment="winner" aria-current="page">Last Year&#x27;s Winner</a><a href="#champions" data-experiment="champions">Champions League</a><a href="#silver" data-experiment="silver">Silver Medal</a><a href="#monkey" data-experiment="monkey">Monkey</a><a href="#friends" data-experiment="friends">Friends’ Recs</a><a href="#ai-picks" data-experiment="ai-picks">AI Picks 2027</a></nav><section class="chart-card scoreboard" id="tournament-scoreboard" aria-labelledby="score-title"><h3 id="score-title">2027 leaderboard</h3><p class="muted" id="score-status" role="status">Waiting for the common entry close on 31 December 2026.</p><div class="table-wrap"><table><thead><tr><th>Strategy</th><th>Value</th><th>Return</th><th>Max DD</th></tr></thead><tbody id="score-body"><tr data-score="winner"><td>Last Year&#x27;s Winner</td><td>—</td><td>—</td><td>—</td></tr><tr data-score="champions"><td>Champions League</td><td>—</td><td>—</td><td>—</td></tr><tr data-score="silver"><td>Silver Medal</td><td>—</td><td>—</td><td>—</td></tr><tr data-score="monkey"><td>Monkey</td><td>—</td><td>—</td><td>—</td></tr><tr data-score="spy"><td>SPY</td><td>—</td><td>—</td><td>—</td></tr></tbody></table></div><p class="muted">All start at $10,000. Leaderboard values share one complete observation date; drawdown uses the common observed dates.</p></section><noscript><p>JavaScript is required for the live comparison. <a href="data/strategies.json">Read the frozen experiment rules.</a></p></noscript><section id="winner" class="experiment-panel">
+<header class="site-brand"><button class="theme-toggle" id="theme-toggle" type="button" aria-label="Dark mode" aria-pressed="false"><span id="theme-icon" aria-hidden="true">☾</span><span id="theme-label">Dark</span></button><h1><img src="assets/stay-broke.webp" alt="Stay Broke — Quant Experiments" width="960" height="640" fetchpriority="high"></h1></header><nav class="experiment-nav" aria-label="Paper experiments"><a href="#winner" data-experiment="winner" aria-current="page">Last Year&#x27;s Winner</a><a href="#champions" data-experiment="champions">Champions League</a><a href="#silver" data-experiment="silver">Silver Medal</a><a href="#monkey" data-experiment="monkey">Monkey</a><a href="#friends" data-experiment="friends">Friends’ Recs</a><a href="#ai-picks" data-experiment="ai-picks">AI Picks 2027</a></nav><section class="chart-card scoreboard" id="tournament-scoreboard" aria-labelledby="score-title"><h3 id="score-title">2027 leaderboard</h3><p class="muted" id="score-status" role="status">Waiting for the common entry close on 31 December 2026.</p><div class="table-wrap"><table><thead><tr><th>Strategy</th><th>Value</th><th>Return</th><th>Max DD</th></tr></thead><tbody id="score-body"><tr data-score="winner"><td>Last Year&#x27;s Winner</td><td>—</td><td>—</td><td>—</td></tr><tr data-score="champions"><td>Champions League</td><td>—</td><td>—</td><td>—</td></tr><tr data-score="silver"><td>Silver Medal</td><td>—</td><td>—</td><td>—</td></tr><tr data-score="monkey"><td>Monkey</td><td>—</td><td>—</td><td>—</td></tr><tr data-score="spy"><td>SPY</td><td>—</td><td>—</td><td>—</td></tr></tbody></table></div><p class="muted">All start at $10,000. Leaderboard values share one complete observation date; drawdown uses the common observed dates.</p></section><noscript><p>JavaScript is required for the live comparison. <a href="data/strategies.json">Read the frozen experiment rules.</a></p></noscript><section id="winner" class="experiment-panel">
 <p>Buy the S&amp;P 500's best-performing stock of the previous year, every January.
 A viral claim says $10,000 since 2015 became $5.14 million. The supplied backtest based on
 dividend-adjusted prices reports <b>$4.03 million</b> vs $43,753 for SPY
@@ -311,6 +343,30 @@ const svgNode = (name, attrs, content) => {
 };
 const add = (root, name, attrs, content) => root.appendChild(svgNode(name, attrs, content));
 const colors = {winner:"#0a7d2c",spy:"#697384"};
+function updateThemeControl(){
+  const dark=document.documentElement.dataset.theme==="dark";
+  el("theme-toggle").setAttribute("aria-pressed",String(dark));
+  el("theme-label").textContent=dark?"Light":"Dark";
+  el("theme-icon").textContent=dark?"☀":"☾";
+}
+function setTheme(theme,{save=true}={}){
+  document.documentElement.dataset.theme=theme;
+  if(save){try{localStorage.setItem("stay-broke-theme",theme);}catch(e){}}
+  updateThemeControl();
+  renderVisibleCharts();
+}
+el("theme-toggle").addEventListener("click",()=>setTheme(document.documentElement.dataset.theme==="dark"?"light":"dark"));
+updateThemeControl();
+if(window.matchMedia){
+  const preference=matchMedia("(prefers-color-scheme: dark)");
+  const applyPreference=e=>{let explicit;try{explicit=localStorage.getItem("stay-broke-theme");}catch(_){}if(explicit!=="light"&&explicit!=="dark")setTheme(e.matches?"dark":"light",{save:false});};
+  if(preference.addEventListener)preference.addEventListener("change",applyPreference);
+  else if(preference.addListener)preference.addListener(applyPreference);
+}
+function displaySeriesColor(hex){
+  if(document.documentElement.dataset.theme!=="dark"||!/^#[0-9a-f]{6}$/i.test(hex))return hex;
+  return "#"+[1,3,5].map(i=>Math.round(parseInt(hex.slice(i,i+2),16)*.68+255*.32).toString(16).padStart(2,"0")).join("");
+}
 // Generate axes and paths using the measured container, so mobile labels keep their size.
 function drawChart(svg, labels, series, {log=false, history=false, benchmark=null}={}) {
   const w = Math.max(230, Math.round(svg.parentElement.getBoundingClientRect().width));
@@ -343,30 +399,30 @@ function drawChart(svg, labels, series, {log=false, history=false, benchmark=nul
   svg.replaceChildren();svg.setAttribute("viewBox",`0 0 ${w} ${h}`);
   for(const t of ticks) {
     const y=py(t);
-    add(svg,"line",{x1:pad.left,y1:y,x2:w-pad.right,y2:y,stroke:"#e5e7e5","stroke-width":1});
-    add(svg,"text",{x:pad.left-7,y:y+4,"text-anchor":"end",fill:"#59615b","font-size":11},shortMoney(t));
+    add(svg,"line",{x1:pad.left,y1:y,x2:w-pad.right,y2:y,stroke:"var(--grid)","stroke-width":1});
+    add(svg,"text",{x:pad.left-7,y:y+4,"text-anchor":"end",fill:"var(--chart-label)","font-size":11},shortMoney(t));
   }
   const maxLabelCount=w<400?4:7;
   const indices=labels.length===1?[0]:[...new Set(Array.from({length:Math.min(maxLabelCount,labels.length)},(_,i)=>Math.round(i*(labels.length-1)/(Math.min(maxLabelCount,labels.length)-1))))];
   for(const i of indices) {
     const x=px(i);
     const label=history?labels[i]:(labels[i].slice(5).replace("-","/"));
-    add(svg,"text",{x,y:h-8,"text-anchor":labels.length===1?"middle":i===0?"start":i===labels.length-1?"end":"middle",fill:"#59615b","font-size":11},label);
+    add(svg,"text",{x,y:h-8,"text-anchor":labels.length===1?"middle":i===0?"start":i===labels.length-1?"end":"middle",fill:"var(--chart-label)","font-size":11},label);
   }
   for(const s of series) {
     const coords=s.values.map((v,i)=>[px(i),py(v)]);
-    if(coords.length>1) add(svg,"path",{d:coords.map(([x,y],i)=>(i?"L":"M")+x.toFixed(2)+" "+y.toFixed(2)).join(" "),fill:"none",stroke:s.color,"stroke-width":2.5,"stroke-linejoin":"round","stroke-linecap":"round"});
+    if(coords.length>1) add(svg,"path",{d:coords.map(([x,y],i)=>(i?"L":"M")+x.toFixed(2)+" "+y.toFixed(2)).join(" "),fill:"none",stroke:displaySeriesColor(s.color),"stroke-width":2.5,"stroke-linejoin":"round","stroke-linecap":"round"});
     // Always render one-point datasets, including the actual entry day.
     coords.forEach(([x,y],i)=>{
       if(history||i===coords.length-1||coords.length===1){
-        const dot=add(svg,"circle",{cx:x,cy:y,r:history?3.5:4,fill:s.color,stroke:"#fff","stroke-width":1});
+        const dot=add(svg,"circle",{cx:x,cy:y,r:history?3.5:4,fill:displaySeriesColor(s.color),stroke:"var(--surface)","stroke-width":1});
         add(dot,"title",{},`${labels[i]} — ${s.name}: ${fmt(s.values[i])}`);
       }
     });
   }
   if(benchmark!==null) {
     // Only the terminal benchmark is known. Do not fabricate a historical SPY path.
-    const dot=add(svg,"circle",{cx:px(labels.length-1),cy:py(benchmark),r:5,fill:colors.spy,stroke:"#fff","stroke-width":1.5});
+    const dot=add(svg,"circle",{cx:px(labels.length-1),cy:py(benchmark),r:5,fill:displaySeriesColor(colors.spy),stroke:"var(--surface)","stroke-width":1.5});
     add(dot,"title",{},`SPY final value: ${fmt(benchmark)} (28 Dec 2026)`);
   }
 }
