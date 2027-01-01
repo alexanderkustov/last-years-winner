@@ -59,6 +59,7 @@
   .friend-note p{font-size:.88rem;margin:.35rem 0}
   .friend-note .muted{font-size:.8rem}
   .friend-note a{overflow-wrap:anywhere}
+  .ai-entry-table{margin:.5rem 0 .8rem}.ai-entry-table th,.ai-entry-table td{white-space:nowrap}.ai-entry-table td:first-child{font-weight:650}
 
 </style>
 </head>
@@ -273,10 +274,16 @@ does not guarantee future results. Not financial advice.</p>
 <p>Each AI starts with $10,000 at the 31 December 2026 close. Its five picks get $2,000 each (20%) and are held through 31 December 2027. Highest ending value wins.</p>
 <section class="chart-card scoreboard"><h3>AI leaderboard</h3>
 <p class="muted" id="ai-status" role="status">Loading adjusted closing prices…</p>
-<table><thead><tr><th>AI</th><th>Portfolio value</th><th>Return</th></tr></thead><tbody id="ai-scores"></tbody></table>
+<div class="table-wrap"><table><thead><tr><th>Portfolio</th><th>Value</th><th>Return</th><th>vs SPY</th></tr></thead><tbody id="ai-scores"></tbody></table></div>
 </section>
-<section class="chart-card"><h3>Stock picks and reasons</h3>
-<p class="muted">Open a portfolio to read the AI’s original case for each stock.</p>
+<section class="chart-card"><h3>AI portfolios vs S&amp;P 500</h3>
+<p class="muted" id="ai-benchmark">SPY benchmark · all start with $10,000 on 31 Dec 2026.</p>
+<div class="friends-legend" id="ai-legend" aria-label="Show or hide AI portfolios"></div>
+<div class="chart-empty new-empty" id="ai-empty"><strong>Waiting for exact entry closes</strong><p>Only observed prices are plotted.</p></div>
+<div id="ai-area" hidden><div class="chart-wrap" id="ai-wrap"><svg id="ai-chart" role="img" aria-label="Cumulative portfolio values compared with SPY"></svg></div><p class="muted" id="ai-chart-note"></p></div>
+</section>
+<section class="chart-card"><h3>Entry prices and stock picks</h3>
+<p class="muted">Adjusted closing prices from 31 December 2026. Expand any portfolio for its five $2,000 allocations and original reasons.</p>
 <div id="ai-notes"></div></section></section>
 <script id="ai-config" type="application/json">[{"name":"Muse","version":"Model version unconfirmed","holdings":[{"ticker":"MSFT","weight":0.2,"reason":"Diversified cloud, software and AI cash flows with a strong balance sheet."},{"ticker":"BRK-B","weight":0.2,"reason":"Diversified compounding with a large cash buffer for dislocations.","label":"BRK.B"},{"ticker":"V","weight":0.2,"reason":"High-margin payments network that earns on volume without taking most credit risk."},{"ticker":"LLY","weight":0.2,"reason":"Leading diabetes/obesity franchise with further pipeline optionality."},{"ticker":"ASML","weight":0.2,"reason":"Near-monopoly in EUV lithography, leveraged to advanced-chip investment."}]},{"name":"Grok","version":"Free tier · model version unconfirmed","holdings":[{"ticker":"AVGO","weight":0.2,"reason":"Leading custom AI ASICs and high-speed networking for hyperscalers; multi-year demand visibility and strong 2027 revenue guidance make it a core AI infrastructure hold."},{"ticker":"MSFT","weight":0.2,"reason":"Azure AI/cloud remains one of the cleanest high-growth compounders with fortress cash flow and broad enterprise adoption."},{"ticker":"LLY","weight":0.2,"reason":"Dominant obesity/diabetes franchise (Mounjaro/Zepbound) continues rapid expansion with a multi-year runway and defensive healthcare characteristics."},{"ticker":"MU","weight":0.2,"reason":"Memory (especially HBM) remains supply-constrained for AI data centers into 2027, positioning it for continued pricing power and earnings upside."},{"ticker":"AMZN","weight":0.2,"reason":"AWS growth re-accelerating alongside e-commerce scale gives dual engines for durable revenue and free-cash-flow growth."}]},{"name":"Claude","version":"Free tier · model version unconfirmed","holdings":[{"ticker":"AMZN","weight":0.2,"reason":"Cloud growth plus record margins. Evercore projects AWS revenue up 43% in 2027."},{"ticker":"TSM","weight":0.2,"reason":"Makes the chips for most AI players, at about 16x forward earnings (7 December). Main risk: Taiwan."},{"ticker":"LLY","weight":0.2,"reason":"Obesity and diabetes drug leader, with Q3 revenue up 39%. Main risk: it's expensive, at about 44x trailing earnings."},{"ticker":"V","weight":0.2,"reason":"Steady payments business that balances the tech exposure. Main risk: you'd be buying near its record close of $447.41 (24 December)."},{"ticker":"LHX","weight":0.2,"reason":"Defence exposure that depends less on the AI cycle. Morningstar still likes it for 2027."}]},{"name":"ChatGPT","version":"Codex CLI 0.180.0-alpha.5.1 · submission model unconfirmed","holdings":[{"ticker":"GOOGL","weight":0.2,"reason":"Search revenue grew 12% year over year in Q3. That gives Alphabet room to fund AI expansion, though heavy spending could squeeze free cash flow."},{"ticker":"UNP","weight":0.2,"reason":"Freight volume rose 6% and earnings per share rose 16% in Q3. Union Pacific can earn more as traffic grows on its existing rail network."},{"ticker":"CB","weight":0.2,"reason":"Chubb spent about 84 cents on claims and expenses per dollar of property and casualty premium earned in Q3. That leaves a cushion for a tougher claims year."},{"ticker":"JNJ","weight":0.2,"reason":"Johnson & Johnson raised its sales outlook and reported positive late-stage multiple myeloma results. That gives it a growth opportunity alongside its medical devices business, with talc litigation still a risk."},{"ticker":"PEP","weight":0.2,"reason":"PepsiCo sold more food and beverages by volume in Q3. I’d hold it for a recovery in profitability if that demand persists as North American margins stabilise."}]},{"name":"Antigravity","version":"App 2.43.1 · submission model unconfirmed","holdings":[{"ticker":"TSM","weight":0.2,"reason":"Indispensable leading-edge foundry with N2 volume capacity set to more than double in 2027, strong pricing power, and mid-to-high 60% gross margins backed by AI and mobile demand (main risk: geopolitics and heavy CapEx)."},{"ticker":"ETN","weight":0.2,"reason":"$20B+ electrical backlog (up 46% YoY) and 1.3x book-to-bill give clear multi-year revenue visibility into 2027 across data-center power, liquid cooling, and grid modernization (main risk: execution/supply-chain bottlenecks)."},{"ticker":"AMZN","weight":0.2,"reason":"Re-accelerating AWS growth (management guiding 40%+ in 2027 on a massive backlog) paired with high-margin advertising growth from Prime Video and retail media (main risk: near-term free-cash-flow drag from AI CapEx)."},{"ticker":"ISRG","weight":0.2,"reason":"da Vinci 5 upgrade cycle (2,000+ dV5 systems installed, higher utilization) feeding ~85% recurring instrument, accessory, and service revenue with double-digit procedure growth (main risk: valuation and international pricing pressure)."},{"ticker":"COST","weight":0.2,"reason":"Defensive compounder with 92.4% US/Canada renewal rates, ~10% Executive membership growth, and steady warehouse expansion that holds up across macro regimes (main risk: premium multiple)."}]}]</script>
 <script id="experiment-config" type="application/json">{"registered_on":"2026-12-29","entry_date":"2026-12-31","end_date":"2027-12-31","start_usd":10000,"benchmark":"SPY","price_method":"Provider-adjusted closes (dividends/splits); historical adjusted prices may be restated.","ranking":{"as_of":"2026-12-28","description":"Published year-to-date ranking at the December 28 close, not the final 2026 ranking. Source uses a December 18 SPY holdings universe and excludes incomplete-history or price-pinned stocks.","source":"https://redstonemarkets.com/learn/best-performing-sp-500-stocks-ytd","cross_check":"https://tickerterminal.com/lists/best-performing-sp500-stocks-2026","top_five":[{"rank":1,"ticker":"MRNA","name":"Moderna"},{"rank":2,"ticker":"SNDK","name":"Sandisk"},{"rank":3,"ticker":"DELL","name":"Dell Technologies"},{"rank":4,"ticker":"PANW","name":"Palo Alto Networks"},{"rank":5,"ticker":"OKTA","name":"Okta"}]},"monkey":{"seed":"90c8c81ecc3bf6f14e67442ba0ac8900970c28fa","seed_reason":"Original public pre-registration commit SHA, predating these new strategies; no redraws.","universe_file":"data/monkey-universe.txt","source":"https://github.com/datasets/s-and-p-500-companies/blob/328d40321202751ccb1ebdd5b906eb0830959b4f/data/constituents.csv","source_commit_date":"2026-12-26","universe_sha256":"bdefa9cb949ea0b81d301dda55b3fc74aeef37903dc85c1e084244bfa6a22040","company_count":500,"method":"One ticker per CIK (alphabetically first share class); sort by SHA-256(seed + \":\" + ticker), break ties by ticker, take first five. No screening or substitutions.","attribution":"datasets/s-and-p-500-companies contributors; source based on Wikipedia List of S&P 500 companies, CC BY-SA 4.0; ticker-only derived list attributed under CC BY-SA 4.0."},"strategies":[{"id":"winner","name":"Last Year's Winner","holdings":[{"ticker":"MRNA","name":"Moderna","weight":1.0}],"rule":"Original pre-registered fixed selection, preserved."},{"id":"champions","name":"Champions League","holdings":[{"ticker":"MRNA","name":"Moderna","weight":0.2,"rank":1},{"ticker":"SNDK","name":"Sandisk","weight":0.2,"rank":2},{"ticker":"DELL","name":"Dell Technologies","weight":0.2,"rank":3},{"ticker":"PANW","name":"Palo Alto Networks","weight":0.2,"rank":4},{"ticker":"OKTA","name":"Okta","weight":0.2,"rank":5}],"rule":"Five highest-ranked stocks in the chosen December 28 snapshot; equal initial dollars, then buy and hold."},{"id":"silver","name":"Silver Medal","holdings":[{"ticker":"SNDK","name":"Sandisk","weight":1.0,"rank":2}],"rule":"Second-ranked stock in the same December 28 snapshot; buy and hold."},{"id":"monkey","name":"Monkey","holdings":[{"ticker":"PLD","name":"Prologis","weight":0.2},{"ticker":"KMB","name":"Kimberly-Clark","weight":0.2},{"ticker":"HUBB","name":"Hubbell Incorporated","weight":0.2},{"ticker":"KMI","name":"Kinder Morgan","weight":0.2},{"ticker":"HUM","name":"Humana","weight":0.2}],"rule":"Five deterministic random picks from the frozen 500-company snapshot; equal initial dollars, then buy and hold."}],"rules":"Each portfolio enters at exactly the 2026-12-31 adjusted close and holds through 2027-12-31. No rebalancing, replacements, leverage, or trading. Initial weights only; fractional shares simulated. No taxes, commissions or slippage. Never invent missing prices. A missing entry or later quote pauses that series at its last complete common date; no substitution. Returns calculated from adjusted-price ratios. Scoreboard uses a common date for all contestants and SPY. Maximum drawdown calculated over observed synchronized dates."}</script>
@@ -509,52 +516,81 @@ for(const toggle of document.querySelectorAll("[data-friend-series]")){
   });
 }
 const aiTeams = JSON.parse(el("ai-config").textContent);
-for (const team of aiTeams) {
-  const details = document.createElement("details");
-  details.className = "friend-note";
-  const summary = document.createElement("summary");
-  summary.textContent = team.name + " · " + team.holdings.map(h => h.label || h.ticker).join(", ");
-  const version = document.createElement("p");
-  version.className = "muted";
-  version.textContent = team.version;
-  details.append(summary, version);
-  for (const holding of team.holdings) {
-    const reason = document.createElement("p");
-    const ticker = document.createElement("strong");
-    ticker.textContent = holding.label || holding.ticker;
-    reason.append(ticker, " — " + holding.reason);
-    details.append(reason);
+const aiColors=["#0a7d2c","#245dc1","#a04b15","#8154a9","#b42338"];
+const aiEntryCells=new Map();
+const aiToggles=new Map();
+const hiddenAiSeries=new Set();
+for (const [index,team] of aiTeams.entries()) {
+  const toggle=document.createElement("button");
+  toggle.type="button";toggle.disabled=true;toggle.setAttribute("aria-pressed","true");
+  const swatch=document.createElement("span");swatch.className="swatch";swatch.style.setProperty("--color",aiColors[index % aiColors.length]);swatch.setAttribute("aria-hidden","true");
+  toggle.append(swatch,team.name);toggle.addEventListener("click",()=>{if(hiddenAiSeries.has(team.name))hiddenAiSeries.delete(team.name);else hiddenAiSeries.add(team.name);renderAiScores();});
+  aiToggles.set(team.name,toggle);el("ai-legend").append(toggle);
+  const details=document.createElement("details");details.className="friend-note";details.open=index===0;
+  const summary=document.createElement("summary");summary.textContent=team.name+" · "+team.holdings.map(h=>h.label||h.ticker).join(", ");
+  const version=document.createElement("p");version.className="muted";version.textContent=team.version;
+  const table=document.createElement("table");table.className="ai-entry-table";
+  const thead=table.createTHead();const header=thead.insertRow();
+  for(const name of ["Stock","Entry price","Allocation"]){const th=document.createElement("th");th.scope="col";th.textContent=name;header.append(th);}
+  const body=table.createTBody();
+  for(const holding of team.holdings){
+    const row=body.insertRow();row.insertCell().textContent=holding.label||holding.ticker;
+    const entry=row.insertCell();entry.textContent="—";entry.dataset.aiEntry=holding.ticker;
+    if(!aiEntryCells.has(holding.ticker))aiEntryCells.set(holding.ticker,[]);
+    aiEntryCells.get(holding.ticker).push(entry);
+    row.insertCell().textContent=fmt(START*holding.weight);
+  }
+  details.append(summary,version,table);
+  for(const holding of team.holdings){
+    const reason=document.createElement("p"),ticker=document.createElement("strong");
+    ticker.textContent=holding.label||holding.ticker;reason.append(ticker," — "+holding.reason);details.append(reason);
   }
   el("ai-notes").append(details);
 }
+const spyLegend=document.createElement("span");
+spyLegend.className="muted";spyLegend.style.alignSelf="center";
+const spySwatch=document.createElement("span");spySwatch.className="swatch";spySwatch.style.setProperty("--color",colors.spy);spySwatch.setAttribute("aria-hidden","true");
+spyLegend.append(spySwatch,"SPY (benchmark)");el("ai-legend").append(spyLegend);
 
-function renderAiScores() {
-  const prices = tournamentPrices || {};
-  const entered = aiTeams.filter(team => team.holdings.every(h => validPrice(quote(prices,h.ticker,ENTRY_DATE))));
-  const symbols = [...new Set(entered.flatMap(team => team.holdings.map(h => h.ticker)))];
-  const dates = commonDates(prices, symbols, symbols[0]);
-  const records = aiTeams.map(team => ({
-    team, value: entered.includes(team) ? portfolioSeries(prices,team,dates)?.at(-1) : null
-  })).sort((a,b) => (b.value || 0) - (a.value || 0));
-  const body = el("ai-scores");
-  body.replaceChildren();
-  for (const {team,value} of records) {
-    const row = body.insertRow();
-    row.insertCell().textContent = team.name;
-    row.insertCell().textContent = value ? fmt(value) : "Pending";
-    row.insertCell().textContent = value ? signedPercent(value / START - 1) : "—";
+function renderAiScores(){
+  if(!tournamentPrices)return;
+  const prices=tournamentPrices;
+  const money=v=>validPrice(v)?"$"+v.toFixed(2):"—";
+  for(const [ticker,cells] of aiEntryCells)for(const cell of cells)cell.textContent=money(quote(prices,ticker,ENTRY_DATE));
+  const entered=aiTeams.filter(team=>team.holdings.every(h=>validPrice(quote(prices,h.ticker,ENTRY_DATE))));
+  const spyReady=validPrice(quote(prices,"SPY",ENTRY_DATE));
+  const symbols=[...new Set(["SPY",...entered.flatMap(team=>team.holdings.map(h=>h.ticker))])];
+  const dates=spyReady?commonDates(prices,symbols):[];
+  const spy=portfolioSeries(prices,benchmarkStrategy,dates);
+  const ready=Boolean(spy);
+  const records=aiTeams.map((team,index)=>({name:team.name,color:aiColors[index%aiColors.length],values:ready&&entered.includes(team)?portfolioSeries(prices,team,dates):null}));
+  const scoreboard=[...records,{name:"SPY",color:colors.spy,values:spy}].sort((a,b)=>(b.values?.at(-1)??-1)-(a.values?.at(-1)??-1));
+  const body=el("ai-scores");body.replaceChildren();
+  for(const record of scoreboard){
+    const v=record.values?.at(-1);
+    const row=body.insertRow();row.dataset.aiPortfolio=record.name;
+    row.insertCell().textContent=record.name;
+    row.insertCell().textContent=v!=null?fmt(v):"Pending";
+    row.insertCell().textContent=v!=null?signedPercent(v/START-1):"—";
+    const gap=v!=null&&spy?(v-spy.at(-1))/START*100:null;
+    row.insertCell().textContent=record.name==="SPY"||gap==null?"—":(gap>=0?"+":"−")+Math.abs(gap).toFixed(2)+" pp";
   }
-  if (tournamentPrices) {
-    el("ai-status").textContent = (entered.length
-      ? "Latest common close " + dates.at(-1) + " · " + entered.length + " of 5 portfolios entered."
-      : "Waiting for the 31 December 2026 closing prices.")
-      + (tournamentFallback ? " Using the published snapshot." : "");
+  for(const record of records){
+    const button=aiToggles.get(record.name);button.disabled=!record.values;button.setAttribute("aria-pressed",String(!hiddenAiSeries.has(record.name)));
   }
+  const suffix=tournamentFallback?" · published snapshot":"";
+  const readyCount=records.filter(r=>r.values).length;
+  el("ai-benchmark").textContent="SPY entry "+money(quote(prices,"SPY",ENTRY_DATE))+" · all portfolios start at $10,000 on 31 Dec 2026.";
+  el("ai-status").textContent=ready?"Latest common close "+dates.at(-1)+" · "+readyCount+" of "+aiTeams.length+" portfolios entered"+suffix:"Waiting for the exact 31 December 2026 benchmark and holding closes."+suffix;
+  el("ai-empty").hidden=ready;el("ai-area").hidden=!ready;
+  if(!ready)return;
+  el("ai-chart-note").textContent=dates.length===1?"All entered portfolios overlap at $10,000 on entry day. Lines diverge when the next trading session is captured.":"Daily values use the latest common observed trading dates, including SPY. Toggle AI portfolios to compare them.";
+  if(activeExperiment==="ai-picks")drawChart(el("ai-chart"),dates,[{name:"SPY",color:colors.spy,values:spy},...records.filter(r=>r.values&&!hiddenAiSeries.has(r.name))]);
 }
 renderAiScores();
 
 function renderVisibleCharts(){
-  if(activeExperiment==="ai-picks")return;
+  if(activeExperiment==="ai-picks"){renderAiScores();return;}
   if(activeExperiment==="winner")renderLive();
   else if(activeExperiment==="friends")renderFriends();
   else renderTournament();
@@ -628,7 +664,7 @@ loadPrices();
 if(typeof ResizeObserver!=="undefined"){
   let pending=false;
   const observer=new ResizeObserver(()=>{if(!pending){pending=true;requestAnimationFrame(()=>{pending=false;renderVisibleCharts();});}});
-  observer.observe(el("live-wrap"));observer.observe(el("friends-wrap"));for(const strategy of config.strategies){observer.observe(el("hist-wrap-"+strategy.id));if(strategy.id!=="winner")observer.observe(el(strategy.id+"-wrap"));}
+  observer.observe(el("live-wrap"));observer.observe(el("friends-wrap"));observer.observe(el("ai-wrap"));for(const strategy of config.strategies){observer.observe(el("hist-wrap-"+strategy.id));if(strategy.id!=="winner")observer.observe(el(strategy.id+"-wrap"));}
 }else window.addEventListener("resize",()=>{renderVisibleCharts();});
 </script>
 </body>
